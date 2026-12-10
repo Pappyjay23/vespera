@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-wine: #491b2c;
+  --color-burgundy: #211117;
+  --color-obsidian: #100d0f;
+  --color-champagne: #a88768;
+  --color-stone: #b9a99a;
+  --color-ivory: #f0e9df;
+}
+
+@theme inline {
+  --font-display: var(--font-bodoni-moda);
+  --font-sans: var(--font-manrope);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-obsidian font-sans text-ivory antialiased;
+  }
+
+  ::selection {
+    @apply bg-wine text-ivory;
+  }
+}
