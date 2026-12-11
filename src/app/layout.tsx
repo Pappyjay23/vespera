@@ -5,6 +5,7 @@ import "./globals.css";
 const bodoniModa = Bodoni_Moda({
   variable: "--font-bodoni-moda",
   subsets: ["latin"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
