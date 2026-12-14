@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VESPERA — Master 01 · Night to First Light</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=JetBrains+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --obsidian: #0B0A0C;
+      --panel: #0E0D10;
+      --ink: #F3EFEA;
+      --brass: #B08D57;
+      --hairline: rgba(176, 141, 87, 0.28);
+      --oxblood: #5A141E;
+      --oxblood-bright: #8C1D2D;
+      --amber: #D4842A;
+      --twilight: #D4B475;
+      --dawn: #F0C98A;
+    }
+
+    * { box-sizing: border-box; border-radius: 0 !important; }
+
+    html, body { margin: 0; padding: 0; background: var(--obsidian); }
+
+    body {
+      color: var(--ink);
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    .display { font-family: 'Bodoni Moda', serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .page {
+      width: 100%;
+      max-width: 1728px;
+      margin: 0 auto;
+      padding: 64px 48px 96px;
+    }
+
+    .rule { height: 1px; background: linear-gradient(90deg, transparent, var(--hairline) 12%, var(--hairline) 88%, transparent); }
+
+    /* HEADER */
+    .master-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .master-head .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 10px;
+    }
+
+    .master-head h1 {
+      margin: 0;
+      font-family: 'Bodoni Moda', serif;
+      font-weight: 400;
+      font-size: clamp(34px, 4.2vw, 64px);
+      line-height: 0.95;
+      letter-spacing: 0.055em;
+      white-space: nowrap;
+    }
+
+    .master-head .head-meta {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      line-height: 1.8;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(243, 239, 234, 0.5);
+      max-width: 300px;
+    }
+
+    .master-head .head-meta strong { color: var(--ink); font-weight: 400; }
+
+    /* TONE BAR */
+    .tone-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .tone-card {
+      border: 1px solid rgba(176, 141, 87, 0.16);
+      background: var(--panel);
+      padding: 12px 14px 14px;
+    }
+
+    .tone-chip { height: 5px; margin: -12px -14px 12px; }
+    .tone-card .idx { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.16em; color: var(--brass); text-transform: uppercase; }
+    .tone-card .name { font-family: 'Bodoni Moda', serif; font-size: 20px; line-height: 1.1; margin-top: 4px; }
+    .tone-card .purpose { margin-top: 6px; font-size: 11px; line-height: 1.5; color: rgba(243, 239, 234, 0.55); }
+
+    /* SECTION HEAD */
+    .chapter { margin-top: 72px; }
+
+    .chapter-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(176, 141, 87, 0.2);
+      margin-bottom: 18px;
+    }
+
+    .chapter-head .left { display: flex; align-items: baseline; gap: 16px; }
+    .chapter-head .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: var(--brass); }
+    .chapter-head h2 { margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(24px, 2.4vw, 36px); line-height: 1; letter-spacing: 0.04em; }
+    .chapter-head .meta { font-family: 'JetBrains Mono', monospace; font-size: 9px; line-height: 1.7; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(243, 239, 234, 0.45); text-align: right; max-width: 340px; }
+
+    /* HERO FRAME */
+    .hero-frame {
+      position: relative;
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      aspect-ratio: 16 / 9;
+      background: #050406;
+      border: 1px solid rgba(176, 141, 87, 0.18);
+      overflow: hidden;
+      container-type: inline-size;
+    }
+
+    .hero-bg { position: absolute; inset: 0; background: radial-gradient(120% 100% at 76% 42%, #141B26 0%, #0B0A0C 58%, #08070A 100%); }
+    .hero-glow { position: absolute; inset: 0; background: radial-gradient(42% 55% at 78% 46%, rgba(212, 132, 42, 0.18) 0%, transparent 70%); }
+
+    .hero-image {
+      position: absolute;
+      right: 0;
+      top: 0;
+      height: 100%;
+      aspect-ratio: 896 / 1200;
+      width: auto;
+      background-image: url('assets/stitch-hero.jpg');
+      background-size: cover;
+      background-position: center;
+      z-index: 1;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
+    }
+
+    .hero-fade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(5, 4, 6, 0.68) 0%, rgba(5, 4, 6, 0.28) 42%, transparent 66%); }
+    .hero-grain::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.045;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+
+    .hero-wordmark {
+      position: absolute;
+      top: 4.2%;
+      left: 5%;
+      z-index: 3;
+      pointer-events: none;
+      font-family: 'Bodoni Moda', serif;
+      font-size: 9.6cqw;
+      line-height: 0.9;
+      letter-spacing: 0.07em;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .hero-copy {
+      position: absolute;
+      bottom: 8.5%;
+      left: 5%;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 0.83cqw;
+      max-width: 29.86cqw;
+    }
+
+    .hero-copy .overline { font-family: 'JetBrains Mono', monospace; font-size: 0.69cqw; letter-spacing: 0.28em; color: rgba(176, 141, 87, 0.95); text-transform: uppercase; }
+    .hero-copy .line { font-size: 1.46cqw; line-height: 1.35; font-weight: 300; color: var(--ink); letter-spacing: 0.01em; }
+    .hero-copy .cta { margin-top: 0.55cqw; display: inline-flex; align-items: center; gap: 0.97cqw; width: fit-content; padding-bottom: 0.42cqw; border-bottom: 1px solid rgba(176, 141, 87, 0.65); font-size: 0.9cqw; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
+    .hero-copy .cta .arrow { color: var(--brass); font-size: 0.97cqw; line-height: 1; }
+
+    .hero-index {
+      position: absolute;
+      bottom: 8.5%;
+      right: 4.5%;
+      z-index: 3;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69cqw;
+      letter-spacing: 0.24em;
+      color: rgba(243, 239, 234, 0.62);
+      text-transform: uppercase;
+    }
+
+    .hero-shutter {
+      position: absolute;
+      bottom: 0;
+      z-index: 4;
+      width: 47.5%;
+      height: 1.53cqw;
+      background: linear-gradient(180deg, rgba(11, 10, 12, 0.62) 0%, rgba(11, 10, 12, 0.86) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .hero-shutter.left { left: 0; border-top: 1px solid rgba(176, 141, 87, 0.3); border-right: 1px solid rgba(176, 141, 87, 0.3); }
+    .hero-shutter.right { right: 0; border-top: 1px solid rgba(176, 141, 87, 0.3); border-left: 1px solid rgba(176, 141, 87, 0.3); }
+
+    .entry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 1440px;
+      margin: 14px auto 0;
+    }
+
+    .entry-card { border: 1px solid rgba(176, 141, 87, 0.18); background: var(--panel); }
+    .entry-img { aspect-ratio: 16 / 9; background-size: cover; background-position: center; }
+    .entry-card .entry-label { display: flex; justify-content: space-between; gap: 12px; padding: 9px 12px; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(243, 239, 234, 0.55); }
+    .entry-card .entry-label strong { color: var(--brass); font-weight: 400; }
+
+    /* OBJECT */
+    .object-frame {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      border: 1px solid rgba(176, 141, 87, 0.18);
+      background: #0B0A0C;
+    }
+
+    .object-frame iframe { display: block; width: 100%; height: 1420px; border: 0; background: #0B0A0C; }
+
+    .object-notes {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 1440px;
+      margin: 16px auto 0;
+    }
+
+    .object-note { border: 1px solid rgba(176, 141, 87, 0.16); background: var(--panel); padding: 12px 14px; }
+    .object-note .label { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); margin-bottom: 6px; }
+    .object-note .value { font-size: 11px; line-height: 1.6; color: rgba(243, 239, 234, 0.7); }
+
+    /* KINETIC */
+    .kinetic-stage {
+      position: relative;
+      border: 1px solid rgba(176, 141, 87, 0.18);
+      background: linear-gradient(120deg, #0B0A0C 0%, #120C10 55%, #1A0D12 100%);
+      padding: 32px 28px 26px;
+      overflow: hidden;
+    }
+
+    .kinetic-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/stitch-hero.jpg');
+      background-size: auto 130%;
+      background-position: 92% 46%;
+      background-repeat: no-repeat;
+      opacity: 0.10;
+      filter: saturate(0.8);
+      mask-image: linear-gradient(90deg, transparent 35%, #000 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000 100%);
+      pointer-events: none;
+    }
+
+    .kinetic-inner { position: relative; z-index: 1; }
+
+    .kinetic-rail { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; }
+    .kinetic-rail .dot { width: 7px; height: 7px; border: 1px solid var(--brass); }
+    .kinetic-rail .track { flex: 1; height: 1px; background: rgba(176, 141, 87, 0.22); }
+    .kinetic-rail .label { font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.18em; color: rgba(243, 239, 234, 0.4); text-transform: uppercase; }
+
+    .acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+    .act { padding: 4px 26px 4px 0; border-right: 1px solid rgba(176, 141, 87, 0.2); }
+    .act:last-child { border-right: 0; padding-right: 0; }
+    .act + .act { padding-left: 26px; }
+    .act .act-top { display: flex; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); }
+    .act .act-top .time { color: rgba(243, 239, 234, 0.42); }
+    .act h3 { margin: 12px 0 8px; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(20px, 2vw, 28px); line-height: 1.1; max-width: 280px; }
+    .act p { margin: 0; font-size: 12px; line-height: 1.65; color: rgba(243, 239, 234, 0.58); max-width: 320px; }
+    .act .aura { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(243, 239, 234, 0.55); }
+    .act .aura i { display: block; width: 8px; height: 8px; border-radius: 50%; }
+    .act-1 .aura i { background: var(--twilight); }
+    .act-2 .aura i { background: var(--oxblood-bright); }
+    .act-3 .aura i { background: var(--amber); }
+
+    .kinetic-foot { display: flex; justify-content: space-between; gap: 24px; margin-top: 26px; padding-top: 12px; border-top: 1px solid rgba(176, 141, 87, 0.18); font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243, 239, 234, 0.4); }
+
+    /* ATELIER */
+    .atelier {
+      border: 1px solid rgba(176, 141, 87, 0.18);
+      background: radial-gradient(80% 60% at 18% 0%, rgba(90, 20, 30, 0.28) 0%, transparent 70%), #0B0A0C;
+      padding: 34px 30px 28px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+    }
+
+    .atelier .kicker { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); }
+    .atelier h3 { margin: 10px 0 12px; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(38px, 4vw, 66px); line-height: 0.94; letter-spacing: 0.01em; }
+    .atelier h3 em { font-style: italic; color: var(--twilight); }
+    .atelier .lede { max-width: 560px; font-size: 13px; line-height: 1.7; color: rgba(243, 239, 234, 0.6); margin-bottom: 28px; }
+
+    .timeline { border-top: 1px solid rgba(176, 141, 87, 0.24); }
+    .tl-row { display: grid; grid-template-columns: 26px 84px 1.1fr 1.4fr 56px; gap: 12px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(176, 141, 87, 0.16); }
+    .tl-row .idx { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--brass); }
+    .tl-row .time { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.08em; color: rgba(243, 239, 234, 0.45); text-transform: uppercase; }
+    .tl-row .name { font-family: 'Bodoni Moda', serif; font-size: 19px; line-height: 1.15; }
+    .tl-row .desc { font-size: 11px; line-height: 1.6; color: rgba(243, 239, 234, 0.52); }
+    .tl-row .vol { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--twilight); text-align: right; }
+
+    .atelier-side { border-left: 1px solid rgba(176, 141, 87, 0.22); padding-left: 28px; }
+    .data-row { display: flex; justify-content: space-between; gap: 18px; padding: 10px 0; border-bottom: 1px solid rgba(176, 141, 87, 0.16); font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase; }
+    .data-row .k { color: rgba(243, 239, 234, 0.4); }
+    .data-row .v { color: rgba(243, 239, 234, 0.8); text-align: right; }
+    .atelier-side .note { margin-top: 18px; font-size: 10px; line-height: 1.65; color: rgba(243, 239, 234, 0.42); }
+    .atelier-side .note strong { color: var(--twilight); font-weight: 400; }
+
+    /* FIRST LIGHT */
+    .dawn-frame {
+      position: relative;
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      aspect-ratio: 16 / 9;
+      background: radial-gradient(90% 100% at 20% 30%, #1C1512 0%, #0B0A0C 58%, #08070A 100%);
+      border: 1px solid rgba(176, 141, 87, 0.18);
+      overflow: hidden;
+      container-type: inline-size;
+    }
+
+    .dawn-glow { position: absolute; inset: 0; background: radial-gradient(55% 65% at 18% 24%, rgba(240, 201, 138, 0.20) 0%, transparent 70%); }
+    .dawn-shaft { position: absolute; top: -20%; left: -10%; width: 80%; height: 150%; background: linear-gradient(112deg, transparent 30%, rgba(240, 201, 138, 0.16) 48%, transparent 64%); filter: blur(18px); transform: rotate(-6deg); mix-blend-mode: screen; pointer-events: none; }
+    .dawn-image {
+      position: absolute;
+      right: 0;
+      top: 0;
+      height: 100%;
+      aspect-ratio: 896 / 1200;
+      width: auto;
+      background-image: url('assets/stitch-hero.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: sepia(0.12) saturate(1.06) brightness(1.03);
+      z-index: 1;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 20%, #000 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 20%, #000 100%);
+    }
+    .dawn-plinth { position: absolute; left: 0; right: 0; bottom: 0; height: 18%; background: linear-gradient(180deg, transparent 0%, rgba(20, 16, 14, 0.55) 55%, rgba(11, 10, 12, 0.9) 100%); z-index: 2; }
+    .dawn-copy { position: absolute; left: 5%; top: 12%; z-index: 3; max-width: 42cqw; }
+    .dawn-copy .brand { font-family: 'Bodoni Moda', serif; font-size: 1.9cqw; letter-spacing: 0.18em; color: rgba(243, 239, 234, 0.72); }
+    .dawn-copy h3 { margin: 1.6cqw 0 1.2cqw; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: 8.4cqw; line-height: 0.88; letter-spacing: 0.04em; }
+    .dawn-copy p { margin: 0; font-size: 1.45cqw; line-height: 1.45; color: rgba(243, 239, 234, 0.66); max-width: 26cqw; }
+    .dawn-copy .note { margin-top: 1.6cqw; font-family: 'JetBrains Mono', monospace; font-size: 0.66cqw; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(240, 201, 138, 0.6); }
+    .dawn-index { position: absolute; right: 4.5%; bottom: 8%; z-index: 3; writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'JetBrains Mono', monospace; font-size: 0.66cqw; letter-spacing: 0.2em; color: rgba(243, 239, 234, 0.5); text-transform: uppercase; }
+
+    /* MOBILE */
+    .mobile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 900px; margin: 0 auto; }
+    .mobile-col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .phone {
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 390 / 844;
+      border: 1px solid rgba(176, 141, 87, 0.4);
+      background: #050406;
+      overflow: hidden;
+      container-type: inline-size;
+    }
+    .phone .screen { position: absolute; inset: 0; }
+    .phone-entry .screen { background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB4S_HrHxkJko7BFay1IzjstD5Fe9qvG5ZVCqjdzvWPoiCLEFVCaLjpU0OGn1gw4kx8CqeFS311C91uN4aOFFK7ZCyJLjdzygPIyU6Ej6HTmOBcaERhSLT49n1xsfbMCeI5u3Bu9gFXcWxI3DV-45Vr6GrQjEIL-vRx3DwGQp-KzvRCKUdSHbmSqhTEaeIgvu59fE0QRDRyG1bYLY2GMPfZV1WXCuEDBRPMjP8olrx8vX85YzN9BmWVsyT2odj-COM'); background-size: cover; background-position: center; }
+    .phone-entry .entry-foot { position: absolute; left: 20px; right: 20px; bottom: 22px; display: flex; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 7px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243, 239, 234, 0.72); }
+    .phone-hero .screen { background-image: url('assets/stitch-hero.jpg'); background-size: cover; background-position: center 28%; }
+    .phone-hero .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 4, 6, 0.55) 0%, transparent 30%, transparent 60%, rgba(5, 4, 6, 0.82) 100%); }
+    .phone-hero .wordmark { position: absolute; top: 7%; left: 8%; z-index: 2; font-family: 'Bodoni Moda', serif; font-size: 14cqw; line-height: 0.9; letter-spacing: 0.07em; color: var(--ink); }
+    .phone-hero .top-label { position: absolute; top: 7.6%; right: 8%; z-index: 2; font-family: 'JetBrains Mono', monospace; font-size: 2.3cqw; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(243, 239, 234, 0.5); text-align: right; }
+    .phone-hero .sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; height: 31%; padding: 6cqw 7cqw 5cqw; background: rgba(11, 10, 12, 0.84); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid rgba(176, 141, 87, 0.32); display: flex; flex-direction: column; gap: 2.2cqw; }
+    .phone-hero .sheet .overline { font-family: 'JetBrains Mono', monospace; font-size: 2.4cqw; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(176, 141, 87, 0.9); }
+    .phone-hero .sheet .line { font-size: 4.6cqw; line-height: 1.25; font-weight: 300; color: var(--ink); }
+    .phone-hero .sheet .cta { margin-top: 0.6cqw; display: inline-flex; align-items: center; gap: 2cqw; font-family: 'Manrope', sans-serif; font-size: 2.8cqw; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid rgba(176, 141, 87, 0.55); padding-bottom: 1.2cqw; width: fit-content; }
+    .phone-hero .shutter { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; height: 1.2cqw; background: rgba(11, 10, 12, 0.9); border-top: 1px solid rgba(176, 141, 87, 0.3); }
+    .mobile-caption { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(243, 239, 234, 0.5); text-align: center; }
+    .mobile-caption strong { color: var(--brass); font-weight: 400; }
+    .mobile-notes { max-width: 900px; margin: 18px auto 0; display: flex; justify-content: space-between; gap: 18px; font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(243, 239, 234, 0.38); }
+
+    /* FOOT */
+    .master-foot { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--hairline); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 1.2fr; gap: 24px; }
+    .foot-col .label { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); margin-bottom: 8px; }
+    .foot-col p { margin: 0; font-size: 10.5px; line-height: 1.7; color: rgba(243, 239, 234, 0.52); }
+    .foot-note { border: 1px solid rgba(176, 141, 87, 0.18); background: var(--panel); padding: 14px 16px; font-size: 10px; line-height: 1.7; color: rgba(243, 239, 234, 0.5); }
+    .foot-note strong { color: var(--ink); font-weight: 400; }
+    .signoff { margin-top: 42px; padding-top: 14px; border-top: 1px solid rgba(176, 141, 87, 0.18); display: flex; justify-content: space-between; gap: 24px; font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243, 239, 234, 0.35); }
+
+    @media (max-width: 1100px) {
+      .page { padding: 48px 28px 72px; }
+      .master-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .master-head .head-meta { text-align: left; }
+      .tone-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .atelier { grid-template-columns: 1fr; gap: 32px; }
+      .atelier-side { border-left: 0; padding-left: 0; border-top: 1px solid rgba(176, 141, 87, 0.22); padding-top: 22px; }
+      .object-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .acts { grid-template-columns: 1fr; gap: 20px; }
+      .act { border-right: 0; padding: 0 0 18px; border-bottom: 1px solid rgba(176, 141, 87, 0.2); }
+      .act:last-child { border-bottom: 0; padding-bottom: 0; }
+      .act + .act { padding-left: 0; }
+      .tl-row { grid-template-columns: 22px 72px 1fr; }
+      .tl-row .desc { grid-column: 3; }
+      .tl-row .vol { grid-column: 3; text-align: left; }
+    }
+
+    @media (max-width: 720px) {
+      .page { padding: 36px 18px 56px; }
+      .master-head h1 { white-space: normal; font-size: 38px; }
+      .tone-grid, .entry-grid, .object-notes, .mobile-grid, .master-foot { grid-template-columns: 1fr; }
+      .object-frame iframe { height: 1200px; }
+      .mobile-notes { flex-direction: column; gap: 6px; }
+      .kinetic-stage, .atelier { padding: 22px 18px; }
+      .chapter-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .chapter-head .meta { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="master-head">
+      <div>
+        <div class="kicker">Vespera — Master 01 · Concept only</div>
+        <h1>NIGHT TO FIRST LIGHT</h1>
+      </div>
+      <div class="head-meta">
+        Four chapters · one palette<br />
+        Extrait 32% · 50 / 100 ML<br />
+        Hero direction locked · production assets open
+      </div>
+    </header>
+
+    <div class="tone-grid">
+      <div class="tone-card">
+        <div class="tone-chip" style="background:linear-gradient(90deg,#0B0A0C,#D4842A);"></div>
+        <div class="idx">01 / Within</div>
+        <div class="name">From Within</div>
+        <div class="purpose">Optical depth. The camera starts inside the glass.</div>
+      </div>
+      <div class="tone-card">
+        <div class="tone-chip" style="background:linear-gradient(90deg,#0B0A0C,#5A141E,#B08D57);"></div>
+        <div class="idx">02 / Three Acts</div>
+        <div class="name">Kinetic Horizon</div>
+        <div class="purpose">Structural depth. The scent as a horizontal stage.</div>
+      </div>
+      <div class="tone-card">
+        <div class="tone-chip" style="background:linear-gradient(90deg,#5A141E,#F3EFEA);"></div>
+        <div class="idx">03 / Atelier</div>
+        <div class="name">Dossier</div>
+        <div class="purpose">Process depth. The formulation, exposed.</div>
+      </div>
+      <div class="tone-card">
+        <div class="tone-chip" style="background:linear-gradient(90deg,#0B0A0C,#F0C98A);"></div>
+        <div class="idx">04 / Coda</div>
+        <div class="name">First Light</div>
+        <div class="purpose">Contextual depth. The same room at dawn.</div>
+      </div>
+    </div>
+
+    <!-- 01 HERO -->
+    <section class="chapter">
+      <div class="chapter-head">
+        <div class="left">
+          <span class="num">01</span>
+          <h2>From Within — The Hero</h2>
+        </div>
+        <div class="meta">Entry 3.2s · no scroll · type above / bottle right<br />Clear amber · four-facet brass · mirror plinth</div>
+      </div>
+
+      <div class="hero-frame hero-grain">
+        <div class="hero-bg"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-image"></div>
+        <div class="hero-fade"></div>
+        <div class="hero-wordmark display">VESPERA</div>
+        <div class="hero-copy">
+          <div class="overline">VESPERA UNO · EXTRAIT DE PARFUM</div>
+          <div class="line">Subtlety that commands the room.</div>
+          <div class="cta">Explore the fragrance <span class="arrow">→</span></div>
+        </div>
+        <div class="hero-index">32% EXTRAIT / 12+ HRS</div>
+        <div class="hero-shutter left"></div>
+        <div class="hero-shutter right"></div>
+      </div>
+
+      <div class="entry-grid">
+        <div class="entry-card">
+          <div class="entry-img" style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuB4S_HrHxkJko7BFay1IzjstD5Fe9qvG5ZVCqjdzvWPoiCLEFVCaLjpU0OGn1gw4kx8CqeFS311C91uN4aOFFK7ZCyJLjdzygPIyU6Ej6HTmOBcaERhSLT49n1xsfbMCeI5u3Bu9gFXcWxI3DV-45Vr6GrQjEIL-vRx3DwGQp-KzvRCKUdSHbmSqhTEaeIgvu59fE0QRDRyG1bYLY2GMPfZV1WXCuEDBRPMjP8olrx8vX85YzN9BmWVsyT2odj-COM');"></div>
+          <div class="entry-label"><strong>Within</strong><span>0.0s</span></div>
+        </div>
+        <div class="entry-card">
+          <div class="entry-img" style="background-image:url('assets/stitch-hero.jpg');background-size:260%;background-position:50% 18%;"></div>
+          <div class="entry-label"><strong>Emergence</strong><span>1.6s</span></div>
+        </div>
+        <div class="entry-card">
+          <div class="entry-img" style="background-image:url('assets/stitch-hero.jpg');background-size:145%;background-position:62% 50%;"></div>
+          <div class="entry-label"><strong>The Flacon</strong><span>3.2s</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 OBJECT -->
+    <section class="chapter">
+      <div class="chapter-head">
+        <div class="left">
+          <span class="num">02</span>
+          <h2>The Object — Flacon Study</h2>
+        </div>
+        <div class="meta">118 × 52 × 40 MM · 30MM four-facet cap<br />6MM wall · 14MM base · etched wordmark · no paper label</div>
+      </div>
+
+      <div class="object-frame">
+        <iframe src="flacon-study-v2.html" title="Vespera flacon study: front, profile and detail"></iframe>
+      </div>
+
+      <div class="object-notes">
+        <div class="object-note">
+          <div class="label">Glass</div>
+          <div class="value">Clear, 6 mm wall, 14 mm base. The amber is the volume; the glass stays quiet.</div>
+        </div>
+        <div class="object-note">
+          <div class="label">Cap</div>
+          <div class="value">30 mm four-facet brushed brass on a 16 mm neck. The only metal.</div>
+        </div>
+        <div class="object-note">
+          <div class="label">Mark</div>
+          <div class="value">Etched VESPERA / UNO low on the body. No paper label.</div>
+        </div>
+        <div class="object-note">
+          <div class="label">Locked</div>
+          <div class="value">Cut shoulder · 10 mm chamfer · 6 mm vertical bevels. 2K render next.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 KINETIC -->
+    <section class="chapter">
+      <div class="chapter-head">
+        <div class="left">
+          <span class="num">03</span>
+          <h2>Kinetic Horizon — Three Acts</h2>
+        </div>
+        <div class="meta">Chapter 02 · horizontal stage<br />No snapping · reversible · scroll-linked</div>
+      </div>
+
+      <div class="kinetic-stage">
+        <div class="kinetic-bg"></div>
+        <div class="kinetic-inner">
+          <div class="kinetic-rail">
+            <span class="dot"></span><span class="track"></span><span class="label">One stage · three acts</span><span class="track"></span><span class="dot"></span>
+          </div>
+          <div class="acts">
+            <article class="act act-1">
+              <div class="act-top"><span>Act 01 · Top</span><span class="time">0–15 Mins</span></div>
+              <h3>Calabrian Bergamot &amp; Pink Peppercorn</h3>
+              <p>Crisp twilight-gold citrus fractured by crushed pink peppercorn — an effortless, magnetic opening.</p>
+              <div class="aura"><i></i>Aura: Twilight Gold</div>
+            </article>
+            <article class="act act-2">
+              <div class="act-top"><span>Act 02 · Heart</span><span class="time">15 Mins–3 Hrs</span></div>
+              <h3>Dark Florentine Iris &amp; Crimson Saffron</h3>
+              <p>Velvety iris pallida and spiced crimson saffron bloom into a deep oxblood core as skin warms.</p>
+              <div class="aura"><i></i>Aura: Oxblood Crimson</div>
+            </article>
+            <article class="act act-3">
+              <div class="act-top"><span>Act 03 · Base</span><span class="time">3–12+ Hrs</span></div>
+              <h3>Smoked Amber Resin &amp; Aged Oud Wood</h3>
+              <p>Glowing amber resin and charred oud wood linger for twelve hours — subtlety that commands the room.</p>
+              <div class="aura"><i></i>Aura: Warm Amber</div>
+            </article>
+          </div>
+          <div class="kinetic-foot">
+            <span>Three acts · one breath · no cuts</span>
+            <span>Pinned stage / light shift / reversible</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 ATELIER -->
+    <section class="chapter">
+      <div class="chapter-head">
+        <div class="left">
+          <span class="num">04</span>
+          <h2>Atelier Dossier — Anatomie d’une Ombre</h2>
+        </div>
+        <div class="meta">Chapter 03 · craft / formulation<br />32% Extrait · 12-week maceration</div>
+      </div>
+
+      <div class="atelier">
+        <div>
+          <div class="kicker">Batch № 042 · Grasse</div>
+          <h3>Anatomie<br /><em>d’une Ombre.</em></h3>
+          <p class="lede">Subtlety engineered as architecture. Vespera unfolds across three precisely timed chapters — never announcing itself at the door, yet impossible to forget hours after departure.</p>
+
+          <div class="timeline">
+            <div class="tl-row">
+              <span class="idx">I.</span>
+              <span class="time">0–15 min</span>
+              <span class="name">Top Notes</span>
+              <span class="desc">Cold-pressed Calabrian bergamot rind fractured by crushed pink peppercorn. Crisp, luminous, restrained.</span>
+              <span class="vol">18% VOL</span>
+            </div>
+            <div class="tl-row">
+              <span class="idx">II.</span>
+              <span class="time">15 min–3 hr</span>
+              <span class="name">Heart Notes</span>
+              <span class="desc">Three-year aged iris pallida butter steeped with crimson saffron. A velvet, oxblood-toned warmth close to skin.</span>
+              <span class="vol">38% VOL</span>
+            </div>
+            <div class="tl-row">
+              <span class="idx">III.</span>
+              <span class="time">3–12+ hr</span>
+              <span class="name">Base Notes</span>
+              <span class="desc">Molten labdanum resin and charred agarwood anchor the composition for twelve hours.</span>
+              <span class="vol">44% VOL</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="atelier-side">
+          <div class="data-row"><span class="k">House</span><span class="v">Vespera</span></div>
+          <div class="data-row"><span class="k">Batch</span><span class="v">№ 042</span></div>
+          <div class="data-row"><span class="k">Concentration</span><span class="v">32% Extrait</span></div>
+          <div class="data-row"><span class="k">Maceration</span><span class="v">12 Weeks</span></div>
+          <div class="data-row"><span class="k">Format</span><span class="v">50 / 100 ML</span></div>
+          <div class="data-row"><span class="k">Origins</span><span class="v">Calabria · Florence · Khorasan</span></div>
+          <div class="data-row"><span class="k">Glass</span><span class="v">Clear · 6 MM wall</span></div>
+          <p class="note"><strong>Note:</strong> 18 / 38 / 44% are composition volumes, not concentration. The extrait is 32%.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 05 FIRST LIGHT -->
+    <section class="chapter">
+      <div class="chapter-head">
+        <div class="left">
+          <span class="num">05</span>
+          <h2>First Light — The Coda</h2>
+        </div>
+        <div class="meta">Chapter 04 · dawn light state<br />Same obsidian ground · not a light theme</div>
+      </div>
+
+      <div class="dawn-frame">
+        <div class="dawn-glow"></div>
+        <div class="dawn-shaft"></div>
+        <div class="dawn-image"></div>
+        <div class="dawn-plinth"></div>
+        <div class="dawn-copy">
+          <div class="brand">VESPERA</div>
+          <h3>First<br />Light.</h3>
+          <p>Composed to linger into daylight. The room stays dark; the light arrives.</p>
+          <div class="note">04 / Coda · dawn light state</div>
+        </div>
+        <div class="dawn-index">32% EXTRAIT / FIRST LIGHT</div>
+      </div>
+    </section>
+
+    <!-- 06 MOBILE -->
+    <section class="chapter">
+      <div class="chapter-head">
+        <div class="left">
+          <span class="num">06</span>
+          <h2>Mobile — 390 × 844</h2>
+        </div>
+        <div class="meta">Entry + hero · first pass<br />Bottom sheet · 44px targets · reduced motion static</div>
+      </div>
+
+      <div class="mobile-grid">
+        <div class="mobile-col">
+          <div class="phone phone-entry">
+            <div class="screen"></div>
+            <div class="entry-foot"><span>00 / The Entrance</span><span>Within · 0.0s</span></div>
+          </div>
+          <div class="mobile-caption"><strong>01 / Entry</strong> — within the glass</div>
+        </div>
+        <div class="mobile-col">
+          <div class="phone phone-hero">
+            <div class="screen"></div>
+            <div class="shade"></div>
+            <div class="wordmark display">VESPERA</div>
+            <div class="top-label">Extrait<br />No. 01</div>
+            <div class="sheet">
+              <div class="overline">VESPERA UNO · EXTRAIT DE PARFUM</div>
+              <div class="line">Subtlety that commands the room.</div>
+              <div class="cta">Explore the fragrance →</div>
+            </div>
+            <div class="shutter"></div>
+          </div>
+          <div class="mobile-caption"><strong>02 / Hero</strong> — the flacon</div>
+        </div>
+      </div>
+
+      <div class="mobile-notes">
+        <span>Entry: vertical crop of the pull-back</span>
+        <span>Hero: full-bleed bottle + smoked-glass sheet</span>
+        <span>Reduced motion: static hero</span>
+        <a href="mobile-hero-v1.html" style="color:var(--brass);text-decoration:none;border-bottom:1px solid rgba(176,141,87,.5);padding-bottom:1px;">Open the dedicated 390 study →</a>
+      </div>
+    </section>
+
+    <!-- FOOT -->
+    <footer class="master-foot">
+      <div class="foot-col">
+        <div class="label">Entry / Motion</div>
+        <p>0.0 Within · 1.6 Emergence · 3.2 Flacon. One <span class="mono">power3.inOut</span> camera. Click or key skips; replay in header. Reduced motion shows the static hero.</p>
+      </div>
+      <div class="foot-col">
+        <div class="label">Product</div>
+        <p>VESPERA UNO / No. 01. Extrait 32%. 50 ml + 100 ml. 118 × 52 × 40 mm. 6 mm wall · 14 mm base · 75% fill. Etched wordmark, no paper label.</p>
+      </div>
+      <div class="foot-col">
+        <div class="label">Still Open</div>
+        <p>2K production render. Mobile refinement. Motion prototype. Implementation scope.</p>
+      </div>
+      <div class="foot-note">
+        <strong>The shipped build remains the old red-bottle / 18% EDP direction until the new assets are produced.</strong> This master is a concept and production brief, not the live site. The Stitch files remain the editable variant source.
+      </div>
+    </footer>
+
+    <div class="signoff">
+      <span>VESPERA — Master 01 · Night to First Light</span>
+      <a href="site-v1.html" style="color:var(--brass);border-bottom:1px solid rgba(176,141,87,.5);padding-bottom:1px;">Open the full-page design →</a>
+      <a href="entry-prototype.html" style="color:var(--brass);border-bottom:1px solid rgba(176,141,87,.5);padding-bottom:1px;">Watch the entry prototype →</a>
+      <span>Concept only · 2026-12-14</span>
+    </div>
+  </main>
+</body>
+</html>

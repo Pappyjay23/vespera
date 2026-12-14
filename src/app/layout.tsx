@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Manrope } from "next/font/google";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
-const bodoniModa = Bodoni_Moda({
-  variable: "--font-bodoni-moda",
+const bodoni = Bodoni_Moda({
+  variable: "--font-bodoni",
   subsets: ["latin"],
   style: ["normal", "italic"],
   display: "swap",
@@ -16,21 +17,30 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "VESPERA — The Art of Being Remembered",
-    template: "%s — VESPERA",
-  },
+  title: "VESPERA UNO — Quiet Magnetism",
   description:
-    "VESPERA is a contemporary independent niche fragrance house. The Art of Being Remembered.",
+    "An evening smoky-amber eau de parfum. Bergamot, Florentine iris, smoked amber resin. A presence that lingers.",
+  applicationName: "VESPERA",
+  appleWebApp: {
+    title: "VESPERA UNO",
+    statusBarStyle: "black-translucent",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0B0909",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${bodoniModa.variable} ${manrope.variable} h-full`}
+      className={`${bodoni.variable} ${manrope.variable} h-full`}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="min-h-full bg-obsidian font-sans text-ink antialiased">
+        {children}
+      </body>
     </html>
   );
 }

@@ -1,0 +1,144 @@
+  <!-- Shared flacon drawings: front, profile, three-quarter -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <linearGradient id="glassBody" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#F3EFEA" stop-opacity=".22"/>
+        <stop offset=".16" stop-color="#F3EFEA" stop-opacity=".05"/>
+        <stop offset=".5" stop-color="#D4842A" stop-opacity=".10"/>
+        <stop offset=".84" stop-color="#F3EFEA" stop-opacity=".05"/>
+        <stop offset="1" stop-color="#F3EFEA" stop-opacity=".18"/>
+      </linearGradient>
+      <linearGradient id="amber" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F0B45A"/>
+        <stop offset=".35" stop-color="#D4842A"/>
+        <stop offset=".75" stop-color="#8A3A12"/>
+        <stop offset="1" stop-color="#4A1608"/>
+      </linearGradient>
+      <linearGradient id="amberSide" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#C47A2A"/>
+        <stop offset=".4" stop-color="#8A3A12"/>
+        <stop offset="1" stop-color="#3A0E06"/>
+      </linearGradient>
+      <linearGradient id="glassSide" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#F3EFEA" stop-opacity=".14"/>
+        <stop offset=".5" stop-color="#D4842A" stop-opacity=".10"/>
+        <stop offset="1" stop-color="#F3EFEA" stop-opacity=".06"/>
+      </linearGradient>
+      <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F3E3C2"/>
+        <stop offset=".25" stop-color="#D4B475"/>
+        <stop offset=".55" stop-color="#A87C3E"/>
+        <stop offset=".8" stop-color="#E8C98F"/>
+        <stop offset="1" stop-color="#8A5A28"/>
+      </linearGradient>
+      <linearGradient id="goldSide" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#6F4A20"/>
+        <stop offset=".5" stop-color="#D4B475"/>
+        <stop offset="1" stop-color="#6F4A20"/>
+      </linearGradient>
+      <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#F3EFEA" stop-opacity=".55"/>
+        <stop offset=".12" stop-color="#F3EFEA" stop-opacity=".04"/>
+        <stop offset=".88" stop-color="#F3EFEA" stop-opacity=".04"/>
+        <stop offset="1" stop-color="#F3EFEA" stop-opacity=".40"/>
+      </linearGradient>
+      <radialGradient id="glow" cx=".5" cy=".55" r=".55">
+        <stop offset="0" stop-color="#F0B45A" stop-opacity=".38"/>
+        <stop offset="1" stop-color="#F0B45A" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <symbol id="flacon" viewBox="0 0 440 720">
+      <ellipse cx="220" cy="700" rx="136" ry="13" fill="url(#amber)" opacity=".16"/>
+      <polygon points="130,36 310,36 321,56 119,56" fill="url(#gold)"/>
+      <polygon points="136,38 232,38 242,54 126,54" fill="#F3EFEA" opacity=".18"/>
+      <polygon points="119,56 321,56 321,204 119,204" fill="url(#gold)"/>
+      <line x1="160" y1="56" x2="160" y2="204" stroke="#6F4A20" stroke-opacity=".35" stroke-width="1"/>
+      <line x1="220" y1="56" x2="220" y2="204" stroke="#6F4A20" stroke-opacity=".22" stroke-width="1"/>
+      <line x1="280" y1="56" x2="280" y2="204" stroke="#6F4A20" stroke-opacity=".35" stroke-width="1"/>
+      <polygon points="121,58 145,56 145,204 121,204" fill="#F3EFEA" opacity=".15"/>
+      <polygon points="119,204 321,204 312,218 128,218" fill="#6F4A20"/>
+      <rect x="170" y="218" width="100" height="17" fill="url(#goldSide)"/>
+      <rect x="170" y="235" width="100" height="4" fill="#3A2A18"/>
+      <rect x="175" y="239" width="90" height="38" fill="url(#glassBody)" stroke="#F3EFEA" stroke-opacity=".18"/>
+      <rect x="175" y="239" width="90" height="8" fill="#F3EFEA" opacity=".08"/>
+      <path d="M 114 277 L 326 277 L 365 315 L 365 660 L 335 697 L 104 697 L 74 660 L 74 315 Z" fill="url(#glassBody)" stroke="#F3EFEA" stroke-opacity=".22" stroke-width="1.5"/>
+      <path d="M 114 277 L 94 315 L 74 315 L 74 660 L 94 650 L 94 315 Z" fill="#F3EFEA" opacity=".06"/>
+      <path d="M 326 277 L 345 315 L 365 315 L 365 660 L 345 650 L 345 315 Z" fill="#F3EFEA" opacity=".04"/>
+      <path d="M 114 277 L 326 277 L 326 295 L 114 295 Z" fill="#F3EFEA" opacity=".08"/>
+      <path d="M 74 660 L 94 650 L 345 650 L 365 660 L 335 697 L 104 697 Z" fill="#F3EFEA" opacity=".09"/>
+      <path d="M 114 277 L 94 315" stroke="#F3EFEA" stroke-opacity=".16"/>
+      <path d="M 326 277 L 345 315" stroke="#F3EFEA" stroke-opacity=".16"/>
+      <path d="M 114 295 L 326 295 L 326 650 L 104 650 L 104 315 Z" fill="#0B0A0C" opacity=".34"/>
+      <path d="M 124 330 L 316 330 L 316 640 L 114 640 L 114 345 Z" fill="url(#amber)"/>
+      <path d="M 124 330 Q 220 322 316 330" fill="none" stroke="#F3EFEA" stroke-opacity=".35" stroke-width="1"/>
+      <ellipse cx="220" cy="500" rx="90" ry="120" fill="url(#glow)"/>
+      <rect x="74" y="300" width="20" height="360" fill="url(#edge)" opacity=".55"/>
+      <rect x="345" y="300" width="20" height="360" fill="url(#edge)" opacity=".35"/>
+      <line x1="104" y1="650" x2="326" y2="650" stroke="#F3EFEA" stroke-opacity=".18"/>
+      <path d="M 74 660 L 94 650 L 345 650 L 365 660 L 335 697 L 104 697 Z" fill="#F3EFEA" opacity=".06"/>
+      <text x="220" y="595" text-anchor="middle" font-family="'Bodoni Moda', serif" font-size="15" letter-spacing="5" fill="#F3EFEA" fill-opacity=".62">VESPERA</text>
+      <text x="220" y="611" text-anchor="middle" font-family="'Manrope', sans-serif" font-size="7" letter-spacing="3" fill="#F3EFEA" fill-opacity=".45">UNO</text>
+    </symbol>
+
+    <symbol id="flacon-profile" viewBox="0 0 300 720">
+      <ellipse cx="150" cy="700" rx="92" ry="12" fill="url(#amber)" opacity=".14"/>
+      <polygon points="60,36 240,36 250,56 50,56" fill="url(#gold)"/>
+      <polygon points="50,56 250,56 250,204 50,204" fill="url(#gold)"/>
+      <line x1="90" y1="56" x2="90" y2="204" stroke="#6F4A20" stroke-opacity=".3" stroke-width="1"/>
+      <line x1="150" y1="56" x2="150" y2="204" stroke="#6F4A20" stroke-opacity=".2" stroke-width="1"/>
+      <line x1="210" y1="56" x2="210" y2="204" stroke="#6F4A20" stroke-opacity=".3" stroke-width="1"/>
+      <polygon points="52,58 76,56 76,204 52,204" fill="#F3EFEA" opacity=".12"/>
+      <polygon points="50,204 250,204 240,218 60,218" fill="#6F4A20"/>
+      <rect x="110" y="218" width="80" height="17" fill="url(#goldSide)"/>
+      <rect x="110" y="235" width="80" height="4" fill="#3A2A18"/>
+      <rect x="128" y="239" width="44" height="38" fill="url(#glassBody)" stroke="#F3EFEA" stroke-opacity=".18"/>
+      <path d="M 76 277 L 224 277 L 260 315 L 260 660 L 224 697 L 76 697 L 40 660 L 40 315 Z" fill="url(#glassBody)" stroke="#F3EFEA" stroke-opacity=".22" stroke-width="1.5"/>
+      <path d="M 76 277 L 56 315 L 40 315 L 40 660 L 56 650 L 56 315 Z" fill="#F3EFEA" opacity=".05"/>
+      <path d="M 224 277 L 244 315 L 260 315 L 260 660 L 244 650 L 244 315 Z" fill="#F3EFEA" opacity=".04"/>
+      <path d="M 76 277 L 224 277 L 224 295 L 76 295 Z" fill="#F3EFEA" opacity=".08"/>
+      <path d="M 40 660 L 56 650 L 244 650 L 260 660 L 224 697 L 76 697 Z" fill="#F3EFEA" opacity=".07"/>
+      <path d="M 56 295 L 244 295 L 244 650 L 56 650 Z" fill="#0B0A0C" opacity=".35"/>
+      <path d="M 62 330 L 238 330 L 238 640 L 62 640 Z" fill="url(#amber)"/>
+      <path d="M 62 330 Q 150 322 238 330" fill="none" stroke="#F3EFEA" stroke-opacity=".3" stroke-width="1"/>
+      <rect x="40" y="300" width="16" height="360" fill="url(#edge)" opacity=".45"/>
+      <rect x="244" y="300" width="16" height="360" fill="url(#edge)" opacity=".3"/>
+      <line x1="62" y1="650" x2="238" y2="650" stroke="#F3EFEA" stroke-opacity=".18"/>
+    </symbol>
+
+    <symbol id="flacon-3q" viewBox="0 0 440 720">
+      <ellipse cx="215" cy="696" rx="146" ry="14" fill="url(#amber)" opacity=".16"/>
+      <polygon points="130,70 290,70 335,50 165,50" fill="url(#gold)"/>
+      <polygon points="130,70 290,70 290,210 130,210" fill="url(#gold)"/>
+      <polygon points="290,70 335,50 335,190 290,210" fill="#8A5A28"/>
+      <polygon points="165,52 290,52 325,68 140,68" fill="#F3EFEA" opacity=".14"/>
+      <line x1="170" y1="70" x2="170" y2="210" stroke="#6F4A20" stroke-opacity=".3" stroke-width="1"/>
+      <line x1="220" y1="70" x2="220" y2="210" stroke="#6F4A20" stroke-opacity=".2" stroke-width="1"/>
+      <line x1="260" y1="70" x2="260" y2="210" stroke="#6F4A20" stroke-opacity=".3" stroke-width="1"/>
+      <line x1="312" y1="92" x2="312" y2="196" stroke="#5A3A18" stroke-opacity=".5" stroke-width="1"/>
+      <polygon points="132,72 152,70 152,210 132,210" fill="#F3EFEA" opacity=".14"/>
+      <polygon points="130,210 290,210 302,224 142,224" fill="#6F4A20"/>
+      <polygon points="290,210 335,190 347,204 302,224" fill="#5A3A18"/>
+      <rect x="170" y="224" width="100" height="16" fill="url(#goldSide)"/>
+      <rect x="170" y="240" width="100" height="4" fill="#3A2A18"/>
+      <rect x="190" y="244" width="70" height="26" fill="url(#glassBody)" stroke="#F3EFEA" stroke-opacity=".16"/>
+      <path d="M 70 315 C 70 288 88 270 118 270 L 300 270 L 300 690 L 118 690 C 86 690 70 674 70 642 Z" fill="url(#glassBody)" stroke="#F3EFEA" stroke-opacity=".22" stroke-width="1.5"/>
+      <path d="M 300 285 L 360 305 L 360 675 L 300 690 Z" fill="url(#glassSide)" stroke="#F3EFEA" stroke-opacity=".18" stroke-width="1.2"/>
+      <path d="M 118 270 L 150 315" stroke="#F3EFEA" stroke-opacity=".10"/>
+      <path d="M 300 270 L 340 295" stroke="#F3EFEA" stroke-opacity=".14"/>
+      <path d="M 96 318 C 96 296 110 286 136 286 L 300 286 L 300 664 L 136 664 C 110 664 96 654 96 630 Z" fill="#0B0A0C" opacity=".35"/>
+      <path d="M 300 300 L 344 318 L 344 650 L 300 664 Z" fill="#0B0A0C" opacity=".30"/>
+      <path d="M 104 372 L 300 372 L 300 656 L 136 656 C 114 656 104 648 104 626 Z" fill="url(#amber)"/>
+      <path d="M 300 384 L 344 400 L 344 648 L 300 656 Z" fill="url(#amberSide)"/>
+      <path d="M 104 372 Q 200 364 300 372" fill="none" stroke="#F3EFEA" stroke-opacity=".35" stroke-width="1"/>
+      <path d="M 300 384 Q 322 390 344 400" fill="none" stroke="#F3EFEA" stroke-opacity=".22" stroke-width="1"/>
+      <rect x="70" y="300" width="16" height="360" fill="url(#edge)" opacity=".55"/>
+      <rect x="344" y="318" width="16" height="330" fill="url(#edge)" opacity=".35"/>
+      <line x1="300" y1="286" x2="300" y2="664" stroke="#F3EFEA" stroke-opacity=".28" stroke-width="1.2"/>
+      <path d="M 70 642 C 70 674 86 690 118 690 L 300 690 L 300 664 L 96 664 C 82 664 70 654 70 642 Z" fill="#F3EFEA" opacity=".10"/>
+      <line x1="96" y1="638" x2="300" y2="638" stroke="#F3EFEA" stroke-opacity=".16"/>
+      <line x1="300" y1="638" x2="360" y2="650" stroke="#F3EFEA" stroke-opacity=".10"/>
+      <text x="195" y="600" text-anchor="middle" font-family="'Bodoni Moda', serif" font-size="15" letter-spacing="5" fill="#F3EFEA" fill-opacity=".62">VESPERA</text>
+      <text x="195" y="616" text-anchor="middle" font-family="'Manrope', sans-serif" font-size="7" letter-spacing="3" fill="#F3EFEA" fill-opacity=".45">UNO</text>
+    </symbol>
+  </svg>

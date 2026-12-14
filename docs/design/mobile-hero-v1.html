@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VESPERA — Mobile Hero · 390 × 844</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=JetBrains+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --obsidian: #0B0A0C;
+      --panel: #0E0D10;
+      --ink: #F3EFEA;
+      --brass: #B08D57;
+      --hairline: rgba(176, 141, 87, 0.28);
+      --oxblood: #5A141E;
+      --amber: #D4842A;
+      --twilight: #D4B475;
+      --dawn: #F0C98A;
+    }
+
+    * { box-sizing: border-box; border-radius: 0 !important; }
+    html, body { margin: 0; padding: 0; background: var(--obsidian); }
+    body { color: var(--ink); font-family: 'Manrope', sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    .display { font-family: 'Bodoni Moda', serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .page { width: 100%; max-width: 1440px; margin: 0 auto; padding: 56px 48px 80px; }
+
+    .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--hairline); }
+    .head .kicker { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass); margin-bottom: 8px; }
+    .head h1 { margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(30px, 3.4vw, 48px); line-height: 1; letter-spacing: 0.05em; }
+    .head .meta { text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 9px; line-height: 1.8; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(243, 239, 234, 0.48); max-width: 300px; }
+
+    .stage { display: flex; justify-content: center; align-items: flex-start; gap: clamp(28px, 6vw, 72px); margin-top: 40px; }
+
+    .phone {
+      position: relative;
+      width: min(390px, 40vw);
+      aspect-ratio: 390 / 844;
+      border: 1px solid rgba(176, 141, 87, 0.45);
+      background: #050406;
+      overflow: hidden;
+      container-type: inline-size;
+      flex: 0 0 auto;
+    }
+
+    .phone-screen { position: absolute; inset: 0; overflow: hidden; }
+
+    .top-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 11.3cqw;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6cqw;
+      background: linear-gradient(180deg, rgba(5, 4, 6, 0.72) 0%, transparent 100%);
+    }
+
+    .monogram { width: 7.2cqw; height: 7.2cqw; border: 1px solid rgba(176, 141, 87, 0.55); display: flex; align-items: center; justify-content: center; font-family: 'Bodoni Moda', serif; font-size: 4.2cqw; color: var(--ink); line-height: 1; position: relative; }
+    .monogram::after { content: ""; position: absolute; inset: -2.05cqw; }
+    .top-action { align-self: stretch; display: flex; align-items: center; padding: 0 2cqw; margin-right: -2cqw; font-family: 'JetBrains Mono', monospace; font-size: 2.5cqw; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243, 239, 234, 0.62); }
+
+    /* ENTRY */
+    .entry-screen { background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB4S_HrHxkJko7BFay1IzjstD5Fe9qvG5ZVCqjdzvWPoiCLEFVCaLjpU0OGn1gw4kx8CqeFS311C91uN4aOFFK7ZCyJLjdzygPIyU6Ej6HTmOBcaERhSLT49n1xsfbMCeI5u3Bu9gFXcWxI3DV-45Vr6GrQjEIL-vRx3DwGQp-KzvRCKUdSHbmSqhTEaeIgvu59fE0QRDRyG1bYLY2GMPfZV1WXCuEDBRPMjP8olrx8vX85YzN9BmWVsyT2odj-COM'); background-size: cover; background-position: center; }
+    .entry-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 4, 6, 0.45) 0%, transparent 22%, transparent 62%, rgba(5, 4, 6, 0.92) 100%); }
+    .entry-foot { position: absolute; left: 6cqw; right: 6cqw; bottom: 8.2cqw; z-index: 4; display: flex; flex-direction: column; gap: 2.2cqw; }
+    .entry-foot .kicker { font-family: 'JetBrains Mono', monospace; font-size: 2.55cqw; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(176, 141, 87, 0.95); }
+    .entry-foot .title { font-family: 'Bodoni Moda', serif; font-size: 7.4cqw; line-height: 1; letter-spacing: 0.04em; }
+    .entry-progress { height: 1px; background: rgba(243, 239, 234, 0.18); margin-top: 2.4cqw; position: relative; }
+    .entry-progress span { position: absolute; left: 0; top: 0; height: 1px; width: 22%; background: var(--brass); }
+    .entry-meta { display: flex; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 2.2cqw; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(243, 239, 234, 0.45); margin-top: 1.6cqw; }
+
+    /* HERO */
+    .hero-screen { background-image: url('assets/stitch-hero.jpg'); background-size: cover; background-position: center 26%; }
+    .hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 4, 6, 0.62) 0%, transparent 26%, transparent 54%, rgba(5, 4, 6, 0.86) 100%); }
+    .hero-wm { position: absolute; top: 14.5%; left: 6cqw; right: 6cqw; z-index: 4; font-family: 'Bodoni Moda', serif; font-size: 14cqw; line-height: 0.88; letter-spacing: 0.06em; color: var(--ink); }
+    .hero-overline { position: absolute; top: 14.8%; right: 6cqw; z-index: 4; font-family: 'JetBrains Mono', monospace; font-size: 2.3cqw; line-height: 1.7; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(243, 239, 234, 0.52); text-align: right; }
+    .hero-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; height: 31%; padding: 5.6cqw 6.4cqw 7.4cqw; background: rgba(11, 10, 12, 0.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid rgba(176, 141, 87, 0.34); display: flex; flex-direction: column; gap: 2.1cqw; }
+    .hero-sheet .overline { font-family: 'JetBrains Mono', monospace; font-size: 2.35cqw; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(176, 141, 87, 0.95); }
+    .hero-sheet .line { font-size: 5.1cqw; line-height: 1.25; font-weight: 300; color: var(--ink); letter-spacing: 0.005em; }
+    .hero-sheet .cta { margin-top: 1.1cqw; min-height: 11.28cqw; display: inline-flex; align-items: center; justify-content: space-between; gap: 3cqw; width: 100%; padding: 3.2cqw 0 2.4cqw; border-top: 1px solid rgba(176, 141, 87, 0.3); font-family: 'Manrope', sans-serif; font-size: 2.9cqw; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
+    .hero-sheet .cta .arrow { color: var(--brass); font-size: 3.4cqw; line-height: 1; }
+    .hero-sheet .meta-row { display: flex; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 2.1cqw; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(243, 239, 234, 0.4); }
+    .hero-shutter { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; height: 1.2cqw; background: rgba(11, 10, 12, 0.94); border-top: 1px solid rgba(176, 141, 87, 0.45); }
+
+    .phone-label { display: flex; justify-content: space-between; gap: 14px; margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(243, 239, 234, 0.45); }
+    .phone-label strong { color: var(--brass); font-weight: 400; }
+    .phone-col { display: flex; flex-direction: column; }
+
+    .state-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 42px; max-width: 1000px; margin-left: auto; margin-right: auto; }
+    .state-card { border: 1px solid rgba(176, 141, 87, 0.18); background: var(--panel); }
+    .state-img { aspect-ratio: 16 / 9; background-size: cover; background-position: center; }
+    .state-label { display: flex; justify-content: space-between; gap: 10px; padding: 8px 11px; font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(243, 239, 234, 0.5); }
+    .state-label strong { color: var(--brass); font-weight: 400; }
+
+    .specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+    .spec { border: 1px solid rgba(176, 141, 87, 0.16); background: var(--panel); padding: 13px 15px; }
+    .spec .label { font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); margin-bottom: 6px; }
+    .spec .value { font-size: 10.5px; line-height: 1.65; color: rgba(243, 239, 234, 0.62); }
+
+    .foot { display: flex; justify-content: space-between; gap: 24px; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--hairline); font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243, 239, 234, 0.38); }
+
+    @media (max-width: 900px) {
+      .page { padding: 36px 22px 56px; }
+      .head { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .head .meta { text-align: left; }
+      .stage { gap: 24px; }
+      .phone { width: min(390px, 43vw); }
+      .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 620px) {
+      .stage { flex-direction: column; align-items: center; gap: 34px; }
+      .phone { width: min(390px, 82vw); }
+      .state-strip, .specs { grid-template-columns: 1fr; }
+      .foot { flex-direction: column; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="head">
+      <div>
+        <div class="kicker">VESPERA — Mobile Hero · First pass</div>
+        <h1>390 × 844</h1>
+      </div>
+      <div class="meta">
+        Entry + hero · locked flacon study 02<br />
+        Placeholder image · 2K render pending<br />
+        Bottom sheet · 44px targets · reduced motion static
+      </div>
+    </header>
+
+    <div class="stage">
+      <div class="phone-col">
+        <div class="phone">
+          <div class="phone-screen entry-screen"></div>
+          <div class="entry-shade"></div>
+          <div class="top-bar">
+            <div class="monogram display">V</div>
+            <div class="top-action">Skip</div>
+          </div>
+          <div class="entry-foot">
+            <div class="kicker">00 / The Entrance</div>
+            <div class="title display">Within.</div>
+            <div class="entry-progress"><span></span></div>
+            <div class="entry-meta"><span>With the glass · 0.0s</span><span>1 / 3</span></div>
+          </div>
+        </div>
+        <div class="phone-label"><strong>01 / Entry</strong><span>Within · 0.0–1.6s</span></div>
+      </div>
+
+      <div class="phone-col">
+        <div class="phone">
+          <div class="phone-screen hero-screen"></div>
+          <div class="hero-shade"></div>
+          <div class="top-bar">
+            <div class="monogram display">V</div>
+            <div class="top-action">Sound off</div>
+          </div>
+          <div class="hero-wm display">VESPERA</div>
+          <div class="hero-overline">Extrait<br />No. 01</div>
+          <div class="hero-sheet">
+            <div class="overline">VESPERA UNO · EXTRAIT DE PARFUM</div>
+            <div class="line">Subtlety that commands the room.</div>
+            <div class="cta"><span>Explore the fragrance</span><span class="arrow">→</span></div>
+            <div class="meta-row"><span>32% Extrait</span><span>50 / 100 ML</span></div>
+          </div>
+          <div class="hero-shutter"></div>
+        </div>
+        <div class="phone-label"><strong>02 / Hero</strong><span>The Flacon · 3.2s</span></div>
+      </div>
+    </div>
+
+    <div class="state-strip">
+      <div class="state-card">
+        <div class="state-img" style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuB4S_HrHxkJko7BFay1IzjstD5Fe9qvG5ZVCqjdzvWPoiCLEFVCaLjpU0OGn1gw4kx8CqeFS311C91uN4aOFFK7ZCyJLjdzygPIyU6Ej6HTmOBcaERhSLT49n1xsfbMCeI5u3Bu9gFXcWxI3DV-45Vr6GrQjEIL-vRx3DwGQp-KzvRCKUdSHbmSqhTEaeIgvu59fE0QRDRyG1bYLY2GMPfZV1WXCuEDBRPMjP8olrx8vX85YzN9BmWVsyT2odj-COM');"></div>
+        <div class="state-label"><strong>Within</strong><span>0.0s</span></div>
+      </div>
+      <div class="state-card">
+        <div class="state-img" style="background-image:url('assets/stitch-hero.jpg');background-size:260%;background-position:50% 18%;"></div>
+        <div class="state-label"><strong>Emergence</strong><span>1.6s</span></div>
+      </div>
+      <div class="state-card">
+        <div class="state-img" style="background-image:url('assets/stitch-hero.jpg');background-size:145%;background-position:62% 50%;"></div>
+        <div class="state-label"><strong>The Flacon</strong><span>3.2s</span></div>
+      </div>
+    </div>
+
+    <div class="specs">
+      <div class="spec">
+        <div class="label">Frame</div>
+        <div class="value">390 × 844. 44px top bar, 34px home area. No horizontal overflow; content respects safe areas.</div>
+      </div>
+      <div class="spec">
+        <div class="label">Type</div>
+        <div class="value">Wordmark 14cqw (~55px). Sheet line 5.1cqw (~20px). Labels 2.4cqw. CTA 2.9cqw with 44px touch height.</div>
+      </div>
+      <div class="spec">
+        <div class="label">Motion</div>
+        <div class="value">Entry 0.0 / 1.6 / 3.2, one pull-back. Skip always visible. Reduced motion opens on the static hero. Sound off by default.</div>
+      </div>
+      <div class="spec">
+        <div class="label">Assets</div>
+        <div class="value">Final 3:4 hero at 2400 × 3200; 9:16 interior macro for the entry; mobile crop of the botanical plates. Current image is the Stitch placeholder.</div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span>Mobile hero first pass · locked Flacon Study 02 · not production</span>
+      <span>Next: render brief · motion spec · implementation scope</span>
+    </div>
+  </main>
+</body>
+</html>

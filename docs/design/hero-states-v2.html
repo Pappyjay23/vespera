@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VESPERA — From Within | Film Treatment Board v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=JetBrains+Mono:wght@300;400;500&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --obsidian: #0B0A0C;
+      --ivory: #F3EFEA;
+      --brass: #B08D57;
+      --brass-hairline: rgba(176, 141, 87, 0.35);
+    }
+
+    * { box-sizing: border-box; border-radius: 0 !important; }
+
+    body {
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      font-family: 'Manrope', sans-serif;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-display { font-family: 'Bodoni Moda', serif; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+    .font-body { font-family: 'Manrope', sans-serif; }
+
+    .board-container {
+      width: 100%;
+      max-width: 1728px;
+      margin: 0 auto;
+      padding: 72px 48px 112px 48px;
+      background-color: var(--obsidian);
+    }
+
+    .board-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      padding-bottom: 22px;
+      margin-bottom: 56px;
+      border-bottom: 1px solid var(--brass-hairline);
+    }
+
+    .board-head h1 {
+      margin: 0;
+      font-family: 'Bodoni Moda', serif;
+      font-weight: 400;
+      font-size: 40px;
+      line-height: 1;
+      letter-spacing: 0.09em;
+      color: var(--ivory);
+    }
+
+    .board-head .head-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      line-height: 1.7;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(243, 239, 234, 0.48);
+      text-align: right;
+    }
+
+    .frame-row {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1440px);
+      gap: 32px;
+      align-items: start;
+      justify-content: center;
+    }
+
+    @media (min-width: 1728px) {
+      .frame-row { grid-template-columns: 160px 1440px; }
+    }
+
+    .annotation-rail {
+      padding-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      color: rgba(243, 239, 234, 0.55);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      line-height: 1.5;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .annotation-rail .frame-id {
+      color: var(--brass);
+      font-weight: 500;
+      letter-spacing: 0.18em;
+    }
+
+    .annotation-rail .meta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      border-left: 1px solid rgba(176, 141, 87, 0.25);
+      padding-left: 10px;
+    }
+
+    .annotation-rail .meta-label {
+      color: rgba(243, 239, 234, 0.35);
+      font-size: 9px;
+    }
+
+    .annotation-rail .meta-value { color: rgba(243, 239, 234, 0.78); }
+
+    .frame-16-9 {
+      position: relative;
+      width: 100%;
+      max-width: 1440px;
+      aspect-ratio: 16 / 9;
+      background-color: #050406;
+      overflow: hidden;
+      border: 1px solid rgba(176, 141, 87, 0.18);
+      container-type: inline-size;
+    }
+
+    .frame-16-9 img.frame-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .grain::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.045;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+
+    .vignette::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at 62% 48%,
+        transparent 0%,
+        rgba(5, 4, 6, 0.18) 62%,
+        rgba(5, 4, 6, 0.62) 100%
+      );
+    }
+
+    .brass-divider {
+      width: 100%;
+      max-width: 1632px;
+      margin: 72px auto;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--brass-hairline) 12%,
+        var(--brass-hairline) 88%,
+        transparent 100%
+      );
+    }
+
+    .shutter-pane {
+      background: linear-gradient(
+        180deg,
+        rgba(11, 10, 12, 0.62) 0%,
+        rgba(11, 10, 12, 0.86) 100%
+      );
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-color: rgba(176, 141, 87, 0.22);
+    }
+
+    .vertical-index {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .spec-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 56px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(176, 141, 87, 0.22);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      line-height: 1.8;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(243, 239, 234, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <main class="board-container">
+    <header class="board-head">
+      <h1>VESPERA — FROM WITHIN</h1>
+      <div class="head-meta">
+        Hero entry / three states<br />
+        One camera · no scroll · 3.2s
+      </div>
+    </header>
+
+    <!-- FRAME 01 — INSIDE THE GLASS -->
+    <section class="frame-row" aria-label="Frame 01: Within">
+      <aside class="annotation-rail">
+        <div class="frame-id">01 / WITHIN</div>
+        <div class="meta-group">
+          <span class="meta-label">TIMECODE</span>
+          <span class="meta-value">0.0s</span>
+        </div>
+        <div class="meta-group">
+          <span class="meta-label">CAMERA SCALE</span>
+          <span class="meta-value">1.00 → 1.06</span>
+          <span class="meta-value" style="color: rgba(176, 141, 87, 0.7);">power3.inOut</span>
+        </div>
+        <div class="meta-group">
+          <span class="meta-label">LIGHT STATE</span>
+          <span class="meta-value">SUB-SURFACE CAUSTIC</span>
+        </div>
+        <div class="meta-group">
+          <span class="meta-label">AUDIO CUE</span>
+          <span class="meta-value">SUB-BASS RESONANCE</span>
+        </div>
+      </aside>
+
+      <div class="frame-16-9 grain">
+        <img class="frame-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4S_HrHxkJko7BFay1IzjstD5Fe9qvG5ZVCqjdzvWPoiCLEFVCaLjpU0OGn1gw4kx8CqeFS311C91uN4aOFFK7ZCyJLjdzygPIyU6Ej6HTmOBcaERhSLT49n1xsfbMCeI5u3Bu9gFXcWxI3DV-45Vr6GrQjEIL-vRx3DwGQp-KzvRCKUdSHbmSqhTEaeIgvu59fE0QRDRyG1bYLY2GMPfZV1WXCuEDBRPMjP8olrx8vX85YzN9BmWVsyT2odj-COM" alt="Frame 01 — abstract macro inside oxblood glass" />
+      </div>
+    </section>
+
+    <div class="brass-divider" role="separator"></div>
+
+    <!-- FRAME 02 — EMERGENCE -->
+    <section class="frame-row" aria-label="Frame 02: Emergence">
+      <aside class="annotation-rail">
+        <div class="frame-id">02 / EMERGENCE</div>
+        <div class="meta-group">
+          <span class="meta-label">TIMECODE</span>
+          <span class="meta-value">1.6s</span>
+        </div>
+        <div class="meta-group">
+          <span class="meta-label">CAMERA SCALE</span>
+          <span class="meta-value">1.90</span>
+          <span class="meta-value" style="color: rgba(176, 141, 87, 0.7);">power3.inOut</span>
+        </div>
+        <div class="meta-group">
+          <span class="meta-label">LIGHT STATE</span>
+          <span class="meta-value">WARM RIM + REFRACTION</span>
+        </div>
+        <div class="meta-group">
+          <span class="meta-label">AUDIO CUE</span>
+          <span class="meta-value">GLASS HARMONIC SWELL</span>
+        </div>
+      </aside>
+
+      <div class="frame-16-9 grain vignette">
+        <img class="frame-image" src="assets/hero-master.webp" alt="Frame 02 — the real VESPERA flacon emerging through the glass, cap and shoulders" style="object-position: 66% 30%; transform: scale(2.9); transform-origin: 67% 16%; filter: blur(0.4px);" />
+
+        <!-- Glass wall: blurred edges, warm rim, diagonal streak -->
+        <div style="position:absolute;inset:0;z-index:1;pointer-events:none;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);mask-image:linear-gradient(90deg,#000 0%,transparent 16%,transparent 84%,#000 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 16%,transparent 84%,#000 100%);"></div>
+        <div style="position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 85% at 66% 18%, rgba(212,180,117,0.10) 0%, transparent 38%, rgba(5,4,6,0.22) 72%, rgba(5,4,6,0.62) 100%);"></div>
+        <div style="position:absolute;inset:-20%;z-index:1;pointer-events:none;transform:rotate(-17deg);background:linear-gradient(90deg,transparent 42%,rgba(243,239,234,0.09) 48%,rgba(243,239,234,0.02) 52%,transparent 58%);filter:blur(7px);"></div>
+
+        <div class="shutter-pane" style="position:absolute;top:0;bottom:0;left:0;z-index:2;width:3.4%;border-right:1px solid rgba(176,141,87,0.25);"></div>
+        <div class="shutter-pane" style="position:absolute;top:0;bottom:0;right:0;z-index:2;width:3.4%;border-left:1px solid rgba(176,141,87,0.25);"></div>
+      </div>
+    </section>
+
+    <div class="brass-divider" role="separator"></div>
+
+    <!-- FRAME 03 — THE FLACON -->
+    <section class="frame-row" aria-label="Frame 03: The Flacon">
+      <aside class="annotation-rail">
+        <div class="frame-id">03 / THE FLACON</div>
+        <div class="meta-group">
+          <span class="meta-label">TIMECODE</span>
+          <span class="meta-value">3.2s</span>
+        </div>
+        <div class="meta-group">
+          <span class="meta-label">CAMERA SCALE</span>
+          <span class="meta-value">1.00 (SETTLED)</span>
+          <span class="meta-value" style="color: rgba(176, 141, 87, 0.7);">power3.inOut</span>
+        </div>
+        <div class="meta-group">
+          <span class="meta-label">LIGHT STATE</span>
+          <span class="meta-value">TOP-RIGHT SPOT + RIM</span>
+        </div>
+        <div class="meta-group">
+          <span class="meta-label">AUDIO CUE</span>
+          <span class="meta-value">SILENCE / ROOM TONE</span>
+        </div>
+      </aside>
+
+      <div class="frame-16-9 grain vignette">
+        <!-- Real VESPERA UNO still, moved down so the wordmark clears the cap -->
+        <img class="frame-image" src="assets/hero-master.webp" alt="Frame 03 — final hero composition with the real VESPERA UNO flacon" style="transform: translateY(6%);" />
+
+        <!-- Wordmark above the bottle, no blend, no clipping -->
+        <div class="font-display" style="position:absolute;top:4.2%;left:5%;z-index:3;pointer-events:none;font-size:8.05cqw;line-height:0.9;letter-spacing:0.07em;font-weight:400;color:#F3EFEA;">VESPERA</div>
+
+        <!-- Bottom left editorial block -->
+        <div style="position:absolute;bottom:8.5%;left:5%;z-index:3;display:flex;flex-direction:column;gap:0.83cqw;max-width:29.86cqw;">
+          <div class="font-mono-tech" style="font-size:0.69cqw;letter-spacing:0.28em;color:rgba(176,141,87,0.95);text-transform:uppercase;">
+            VESPERA UNO &middot; EAU DE PARFUM
+          </div>
+          <div class="font-body" style="font-size:1.46cqw;line-height:1.35;font-weight:300;color:#F3EFEA;letter-spacing:0.01em;">
+            Subtlety that commands the room.
+          </div>
+          <div style="margin-top:0.55cqw;display:inline-flex;align-items:center;gap:0.97cqw;width:fit-content;padding-bottom:0.42cqw;border-bottom:1px solid rgba(176,141,87,0.65);">
+            <span class="font-body" style="font-size:0.9cqw;letter-spacing:0.12em;text-transform:uppercase;color:#F3EFEA;font-weight:400;">Explore the fragrance</span>
+            <span style="color:#B08D57;font-size:0.97cqw;line-height:1;">&rarr;</span>
+          </div>
+        </div>
+
+        <!-- Bottom right vertical index — matches the real bottle -->
+        <div class="font-mono-tech vertical-index" style="position:absolute;bottom:8.5%;right:4.5%;z-index:3;font-size:0.69cqw;letter-spacing:0.24em;color:rgba(243,239,234,0.62);text-transform:uppercase;">
+          18% EDP / 12+ HRS
+        </div>
+
+        <!-- Shutters at the bottom edge, parted -->
+        <div class="shutter-pane" style="position:absolute;bottom:0;left:0;z-index:4;width:47.5%;height:1.53cqw;border-top:1px solid rgba(176,141,87,0.3);border-right:1px solid rgba(176,141,87,0.3);"></div>
+        <div class="shutter-pane" style="position:absolute;bottom:0;right:0;z-index:4;width:47.5%;height:1.53cqw;border-top:1px solid rgba(176,141,87,0.3);border-left:1px solid rgba(176,141,87,0.3);"></div>
+      </div>
+    </section>
+
+    <div class="spec-foot">
+      <span>Entry autoplays once · click / key skips · replay in header</span>
+      <span>Reduced motion: static 03</span>
+      <span>Same flacon 01 → 03</span>
+    </div>
+  </main>
+</body>
+</html>

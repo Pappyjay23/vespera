@@ -1,0 +1,908 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VESPERA â€” From Within | Film Treatment Board v3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=JetBrains+Mono:wght@300;400;500&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --obsidian: #0B0A0C;
+      --ivory: #F3EFEA;
+      --brass: #B08D57;
+      --brass-hairline: rgba(176, 141, 87, 0.35);
+    }
+
+    * { box-sizing: border-box; border-radius: 0 !important; }
+
+    body {
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      font-family: 'Manrope', sans-serif;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-display { font-family: 'Bodoni Moda', serif; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+    .font-body { font-family: 'Manrope', sans-serif; }
+
+    .board-container {
+      width: 100%;
+      max-width: 1728px;
+      margin: 0 auto;
+      padding: 72px 48px 112px 48px;
+      background-color: var(--obsidian);
+    }
+
+    .board-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      padding-bottom: 22px;
+      margin-bottom: 56px;
+      border-bottom: 1px solid var(--brass-hairline);
+    }
+
+    .board-head h1 {
+      margin: 0;
+      font-family: 'Bodoni Moda', serif;
+      font-weight: 400;
+      font-size: clamp(28px, 2.8vw, 40px);
+      line-height: 1;
+      letter-spacing: 0.09em;
+      color: var(--ivory);
+      white-space: nowrap;
+    }
+
+    .board-head .head-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      line-height: 1.7;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(243, 239, 234, 0.48);
+      text-align: right;
+      max-width: 320px;
+    }
+
+    .frame-row {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1440px);
+      gap: 32px;
+      align-items: start;
+      justify-content: center;
+    }
+
+    @media (min-width: 1728px) {
+      .frame-row { grid-template-columns: 160px 1440px; }
+    }
+
+    .annotation-rail {
+      padding-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      color: rgba(243, 239, 234, 0.55);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      line-height: 1.5;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .annotation-rail .frame-id {
+      color: var(--brass);
+      font-weight: 500;
+      letter-spacing: 0.18em;
+    }
+
+    .annotation-rail .meta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      border-left: 1px solid rgba(176, 141, 87, 0.25);
+      padding-left: 10px;
+    }
+
+    .annotation-rail .meta-label {
+      color: rgba(243, 239, 234, 0.35);
+      font-size: 9px;
+    }
+
+    .annotation-rail .meta-value { color: rgba(243, 239, 234, 0.78); }
+
+    .frame-16-9 {
+      position: relative;
+      width: 100%;
+      max-width: 1440px;
+      aspect-ratio: 16 / 9;
+      background-color: #050406;
+      overflow: hidden;
+      border: 1px solid rgba(176, 141, 87, 0.18);
+      container-type: inline-size;
+    }
+
+    .frame-16-9 img.frame-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .grain::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.045;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+
+    .vignette::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at 62% 48%,
+        transparent 0%,
+        rgba(5, 4, 6, 0.18) 62%,
+        rgba(5, 4, 6, 0.62) 100%
+      );
+    }
+
+    .brass-divider {
+      width: 100%;
+      max-width: 1632px;
+      margin: 72px auto;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--brass-hairline) 12%,
+        var(--brass-hairline) 88%,
+        transparent 100%
+      );
+    }
+
+    .shutter-pane {
+      background: linear-gradient(
+        180deg,
+        rgba(11, 10, 12, 0.62) 0%,
+        rgba(11, 10, 12, 0.86) 100%
+      );
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-color: rgba(176, 141, 87, 0.22);
+    }
+
+    .vertical-index {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .spec-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 56px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(176, 141, 87, 0.22);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      line-height: 1.8;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(243, 239, 234, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <main class="board-container">
+    <header class="board-head">
+      <h1>VESPERA â€” FROM WITHIN</h1>
+      <div class="head-meta">
+        Hero entry / three states<br />
+        Bottle study â€” clear glass / amber extrait<br />
+        One camera Â· no scroll Â· 3.2s
+      </div>
+    </header>
+
+    <!-- FRAME 01 â€” INSIDE THE GLASS -->
+    <section class="frame-row" aria-label="Frame 01: Within">
+      <aside class="annotation-rail">
+        <div class="frame-id">01 / WITHIN</div>
+        <div class="meta-group">
+          <span class="meta-label">TIMECODE</span>
+          <span class="meta-value">0.0s</span>
+        </div>
+        <div class="meta-group">
+          <span class="meta-label">CAMERA SCALE</span>
+          <span class="meta-value">1.00 â†’ 1.06</span>
+          <span class="meta-value" style="color: rgba(176, 141, 87, 0.7);">power3.inOut</span>
+        </div>
+        <div class="meta-group">
+          <span class="meta-label">LIGHT STATE</span>
+          <span class="meta-value">SUB-SURFACE CAUSTIC</span>
+        </div>
+        <div class="meta-group">
+          <span class="meta-label">AUDIO CUE</span>
+          <span class="meta-value">SUB-BASS RESONANCE</span>
+        </div>
+      </aside>
+
+      <div class="frame-16-9 grain">
+        <img class="frame-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4S_HrHxkJko7BFay1IzjstD5Fe9qvG5ZVCqjdzvWPoiCLEFVCaLjpU0OGn1gw4kx8CqeFS311C91uN4aOFFK7ZCyJLjdzygPIyU6Ej6HTmOBcaERhSLT49n1xsfbMCeI5u3Bu9gFXcWxI3DV-45Vr6GrQjEIL-vRx3DwGQp-KzvRCKUdSHbmSqhTEaeIgvu59fE0QRDRyG1bYLY2GMPfZV1WXCuEDBRPMjP8olrx8vX85YzN9BmWVsyT2odj-COM" alt="Frame 01 â€” abstract macro inside oxblood glass" />
+      </div>
+    </section>
+
+    <div class="brass-divider" role="separator"></div>
+
+    <!-- FRAME 02 â€” EMERGENCE -->
+    <section class="frame-row" aria-label="Frame 02: Emergence">
+      <aside class="annotation-rail">
+        <div class="frame-id">02 / EMERGENCE</div>
+        <div class="meta-group">
+          <span class="meta-label">TIMECODE</span>
+          <span class="meta-value">1.6s</span>
+        </div>
+        <div class="meta-group">
+          <span class="meta-label">CAMERA SCALE</span>
+          <span class="meta-value">1.90</span>
+          <span class="meta-value" style="color: rgba(176, 141, 87, 0.7);">power3.inOut</span>
+        </div>
+        <div class="meta-group">
+          <span class="meta-label">LIGHT STATE</span>
+          <span class="meta-value">CAUSTIC CARRY + GLASS ARC</span>
+        </div>
+        <div class="meta-group">
+          <span class="meta-label">AUDIO CUE</span>
+          <span class="meta-value">GLASS HARMONIC SWELL</span>
+        </div>
+      </aside>
+
+      <div class="frame-16-9 grain vignette" style="background:#050406;">
+        <img class="frame-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKgcv2L9piHkILuUjL5i6Xakpk-o-z2ygpI-QYxzm2Az4YtUebv3TpvjSX6yPAwLyQqLiwWo0crsfVGtLhUUUt5i0a97adyPkKo-0pzSyDLVVXxF3gN4zjXVwVFbwXAO7o_IrJUyAlt_Lm51x6EllR5dmQIwDHEhV_A4oeF7fIVk6Zuah6hpmkkZr1ZHIh5lxiaefNvfInJ2EWyl9m_nUeMDMmQgfn5qjmCOwPguZKnj8J3NzwP2S8GNGqjnqop24" alt="Frame 02 â€” the clear amber VESPERA flacon emerging through the glass, cap and shoulders" style="object-position:66% 18%;transform:scale(2.25);transform-origin:66% 18%;filter:brightness(1.12) contrast(1.08) saturate(1.1) blur(0.3px);" />
+
+        <!-- Caustic carry from 01, only at the edges -->
+        <div style="position:absolute;inset:0;z-index:1;pointer-events:none;background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuB4S_HrHxkJko7BFay1IzjstD5Fe9qvG5ZVCqjdzvWPoiCLEFVCaLjpU0OGn1gw4kx8CqeFS311C91uN4aOFFK7ZCyJLjdzygPIyU6Ej6HTmOBcaERhSLT49n1xsfbMCeI5u3Bu9gFXcWxI3DV-45Vr6GrQjEIL-vRx3DwGQp-KzvRCKUdSHbmSqhTEaeIgvu59fE0QRDRyG1bYLY2GMPfZV1WXCuEDBRPMjP8olrx8vX85YzN9BmWVsyT2odj-COM');background-size:cover;background-position:center;opacity:.34;mix-blend-mode:screen;mask-image:radial-gradient(78% 78% at 50% 48%, transparent 26%, #000 76%);-webkit-mask-image:radial-gradient(78% 78% at 50% 48%, transparent 26%, #000 76%);filter:saturate(1.2) blur(0.6px);"></div>
+
+        <!-- Warm liquid glow through the glass -->
+        <div style="position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(52% 46% at 50% 70%, rgba(212,132,42,.34) 0%, transparent 72%);mix-blend-mode:screen;"></div>
+
+        <!-- Curved glass wall arcs -->
+        <svg viewBox="0 0 1440 810" preserveAspectRatio="none" style="position:absolute;inset:0;z-index:2;pointer-events:none;">
+          <defs>
+            <linearGradient id="arc1" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#F3EFEA" stop-opacity="0"/>
+              <stop offset=".45" stop-color="#F3EFEA" stop-opacity=".38"/>
+              <stop offset="1" stop-color="#F3EFEA" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="arc2" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#D4842A" stop-opacity="0"/>
+              <stop offset=".5" stop-color="#D4842A" stop-opacity=".5"/>
+              <stop offset="1" stop-color="#D4842A" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M -140 735 C 250 90 900 40 1590 160" fill="none" stroke="url(#arc1)" stroke-width="1.5" opacity=".55" filter="blur(1.2px)"/>
+          <path d="M -80 810 C 380 330 1000 150 1530 260" fill="none" stroke="url(#arc2)" stroke-width="1" opacity=".5" filter="blur(1px)"/>
+          <path d="M -200 560 C 420 420 1000 400 1600 480" fill="none" stroke="#F3EFEA" stroke-width=".75" opacity=".12" filter="blur(1.4px)"/>
+        </svg>
+
+        <!-- Travelling specular sweep across the gold cap -->
+        <div style="position:absolute;top:10%;left:37%;width:24%;height:15%;z-index:2;pointer-events:none;transform:rotate(-12deg);background:linear-gradient(100deg,transparent 24%,rgba(255,244,220,.40) 46%,rgba(255,244,220,.08) 55%,transparent 70%);filter:blur(5px);mix-blend-mode:screen;"></div>
+
+        <!-- Suspended particles carried through the glass -->
+        <div style="position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.55;background-image:radial-gradient(circle at 22% 66%,rgba(255,214,150,.55) 0 1px,transparent 2px),radial-gradient(circle at 36% 38%,rgba(255,214,150,.35) 0 1px,transparent 2px),radial-gradient(circle at 63% 24%,rgba(255,214,150,.4) 0 1px,transparent 2px),radial-gradient(circle at 74% 58%,rgba(255,214,150,.3) 0 1.2px,transparent 2.4px),radial-gradient(circle at 58% 76%,rgba(255,214,150,.45) 0 1px,transparent 2px),radial-gradient(circle at 43% 84%,rgba(255,214,150,.25) 0 1px,transparent 2px);filter:blur(.5px);mix-blend-mode:screen;"></div>
+
+        <!-- Cool glass edge, warm rim, glass-wall blur -->
+        <div style="position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(60,90,120,.10) 0%,transparent 28%,transparent 72%,rgba(212,132,42,.12) 100%);"></div>
+        <div style="position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 100% at 50% 50%, transparent 46%, rgba(5,4,6,.38) 78%, rgba(5,4,6,.72) 100%);"></div>
+        <div style="position:absolute;inset:0;z-index:1;pointer-events:none;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);mask-image:linear-gradient(90deg,#000 0%,transparent 22%,transparent 78%,#000 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 22%,transparent 78%,#000 100%);"></div>
+
+        <div class="shutter-pane" style="position:absolute;top:0;bottom:0;left:0;z-index:2;width:3.4%;border-right:1px solid rgba(176,141,87,0.25);"></div>
+        <div class="shutter-pane" style="position:absolute;top:0;bottom:0;right:0;z-index:2;width:3.4%;border-left:1px solid rgba(176,141,87,0.25);"></div>
+      </div>
+    </section>
+
+    <div class="brass-divider" role="separator"></div>
+
+    <!-- FRAME 03 â€” THE FLACON -->
+    <section class="frame-row" aria-label="Frame 03: The Flacon">
+      <aside class="annotation-rail">
+        <div class="frame-id">03 / THE FLACON</div>
+        <div class="meta-group">
+          <span class="meta-label">TIMECODE</span>
+          <span class="meta-value">3.2s</span>
+        </div>
+        <div class="meta-group">
+          <span class="meta-label">CAMERA SCALE</span>
+          <span class="meta-value">1.00 (SETTLED)</span>
+          <span class="meta-value" style="color: rgba(176, 141, 87, 0.7);">power3.inOut</span>
+        </div>
+        <div class="meta-group">
+          <span class="meta-label">LIGHT STATE</span>
+          <span class="meta-value">BACKLIT AMBER + MIRROR</span>
+        </div>
+        <div class="meta-group">
+          <span class="meta-label">AUDIO CUE</span>
+          <span class="meta-value">SILENCE / ROOM TONE</span>
+        </div>
+      </aside>
+
+      <div class="frame-16-9 grain vignette">
+        <!-- Clear glass, amber extrait, gold cap, mirror plinth -->
+        <img class="frame-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKgcv2L9piHkILuUjL5i6Xakpk-o-z2ygpI-QYxzm2Az4YtUebv3TpvjSX6yPAwLyQqLiwWo0crsfVGtLhUUUt5i0a97adyPkKo-0pzSyDLVVXxF3gN4zjXVwVFbwXAO7o_IrJUyAlt_Lm51x6EllR5dmQIwDHEhV_A4oeF7fIVk6Zuah6hpmkkZr1ZHIh5lxiaefNvfInJ2EWyl9m_nUeMDMmQgfn5qjmCOwPguZKnj8J3NzwP2S8GNGqjnqop24" alt="Frame 03 â€” clear glass VESPERA flacon with amber extrait, backlit on a black mirror" style="object-position:62% 50%;" />
+        <div style="position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,4,6,.68) 0%,rgba(5,4,6,.28) 42%,transparent 66%);"></div>
+
+        <!-- Wordmark above the bottle, no blend, no clipping -->
+        <div class="font-display" style="position:absolute;top:4.2%;left:5%;z-index:3;pointer-events:none;font-size:9.6cqw;line-height:0.9;letter-spacing:0.07em;font-weight:400;color:#F3EFEA;">VESPERA</div>
+
+        <!-- Bottom left editorial block -->
+        <div style="position:absolute;bottom:8.5%;left:5%;z-index:3;display:flex;flex-direction:column;gap:0.83cqw;max-width:29.86cqw;">
+          <div class="font-mono-tech" style="font-size:0.69cqw;letter-spacing:0.28em;color:rgba(176,141,87,0.95);text-transform:uppercase;">
+            VESPERA UNO &middot; EXTRAIT DE PARFUM
+          </div>
+          <div class="font-body" style="font-size:1.46cqw;line-height:1.35;font-weight:300;color:#F3EFEA;letter-spacing:0.01em;">
+            Subtlety that commands the room.
+          </div>
+          <div style="margin-top:0.55cqw;display:inline-flex;align-items:center;gap:0.97cqw;width:fit-content;padding-bottom:0.42cqw;border-bottom:1px solid rgba(176,141,87,0.65);">
+            <span class="font-body" style="font-size:0.9cqw;letter-spacing:0.12em;text-transform:uppercase;color:#F3EFEA;font-weight:400;">Explore the fragrance</span>
+            <span style="color:#B08D57;font-size:0.97cqw;line-height:1;">&rarr;</span>
+          </div>
+        </div>
+
+        <!-- Bottom right vertical index â€” matches the real bottle -->
+        <div class="font-mono-tech vertical-index" style="position:absolute;bottom:8.5%;right:4.5%;z-index:3;font-size:0.69cqw;letter-spacing:0.24em;color:rgba(243,239,234,0.62);text-transform:uppercase;">
+          32% EXTRAIT / 12+ HRS
+        </div>
+
+        <!-- Shutters at the bottom edge, parted -->
+        <div class="shutter-pane" style="position:absolute;bottom:0;left:0;z-index:4;width:47.5%;height:1.53cqw;border-top:1px solid rgba(176,141,87,0.3);border-right:1px solid rgba(176,141,87,0.3);"></div>
+        <div class="shutter-pane" style="position:absolute;bottom:0;right:0;z-index:4;width:47.5%;height:1.53cqw;border-top:1px solid rgba(176,141,87,0.3);border-left:1px solid rgba(176,141,87,0.3);"></div>
+      </div>
+    </section>
+
+    <div class="spec-foot">
+      <span>Entry autoplays once Â· click / key skips Â· replay in header</span>
+      <span>Reduced motion: static 03</span>
+      <span>Same flacon 01 â†’ 03</span>
+    </div>
+  </main>
+<div style="max-width:1632px;margin:0 auto;padding:0 48px;"><div style="height:1px;background:rgba(176,141,87,.35);margin:64px 0 0;"></div></div>
+<style>
+
+    :root {
+      --obsidian: #0B0A0C;
+      --panel: #0E0D10;
+      --ivory: #F3EFEA;
+      --brass: #B08D57;
+      --brass-hairline: rgba(176, 141, 87, 0.32);
+      --amber: #D4842A;
+    }
+
+    * { box-sizing: border-box; border-radius: 0 !important; }
+
+    body {
+      background: var(--obsidian);
+      color: var(--ivory);
+      font-family: 'Manrope', sans-serif;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-display { font-family: 'Bodoni Moda', serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    .page {
+      width: 100%;
+      max-width: 1728px;
+      margin: 0 auto;
+      padding: 64px 48px 96px 48px;
+    }
+
+    .head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--brass-hairline);
+      margin-bottom: 40px;
+    }
+
+    .head h1 {
+      margin: 0;
+      font-family: 'Bodoni Moda', serif;
+      font-weight: 400;
+      font-size: clamp(28px, 2.8vw, 40px);
+      line-height: 1;
+      letter-spacing: 0.09em;
+      white-space: nowrap;
+    }
+
+    .head-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      line-height: 1.7;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(243, 239, 234, 0.48);
+      text-align: right;
+      max-width: 340px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .panel {
+      border: 1px solid rgba(176, 141, 87, 0.18);
+      background: linear-gradient(180deg, #100E12 0%, #0B0A0C 100%);
+      padding: 22px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      min-height: 760px;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(176, 141, 87, 0.2);
+      margin-bottom: 14px;
+    }
+
+    .panel-head .idx {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--brass);
+      text-transform: uppercase;
+    }
+
+    .panel-head .name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: rgba(243, 239, 234, 0.45);
+      text-transform: uppercase;
+    }
+
+    .drawing { flex: 1; display: flex; align-items: flex-start; justify-content: center; }
+    .drawing svg { width: 100%; height: auto; display: block; }
+
+    .caption {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(176, 141, 87, 0.18);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      line-height: 1.8;
+      letter-spacing: 0.12em;
+      color: rgba(243, 239, 234, 0.5);
+      text-transform: uppercase;
+    }
+
+    .caption strong {
+      color: rgba(243, 239, 234, 0.82);
+      font-weight: 400;
+    }
+
+    .detail-legend {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      line-height: 1.6;
+      letter-spacing: 0.1em;
+      color: rgba(243, 239, 234, 0.55);
+      text-transform: uppercase;
+    }
+
+    .detail-legend .row { display: flex; gap: 10px; align-items: baseline; }
+    .detail-legend .num { color: var(--brass); min-width: 18px; }
+
+    .materials {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) 1.4fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .swatch {
+      border: 1px solid rgba(176, 141, 87, 0.18);
+      background: #0E0D10;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .chip { width: 44px; height: 44px; border: 1px solid rgba(243, 239, 234, 0.18); flex: 0 0 auto; }
+    .chip.glass { background: linear-gradient(135deg, rgba(243,239,234,.30), rgba(243,239,234,.04) 40%, rgba(212,132,42,.12) 70%, rgba(243,239,234,.18)); }
+    .chip.amber { background: linear-gradient(180deg, #F0B45A, #D4842A 45%, #7A2A10); }
+    .chip.gold { background: linear-gradient(180deg, #F3E3C2, #D4B475 30%, #8A5A28 70%, #E8C98F); }
+
+    .swatch .label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      line-height: 1.7;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(243, 239, 234, 0.5);
+    }
+
+    .swatch .label strong {
+      display: block;
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: rgba(243, 239, 234, 0.9);
+      margin-bottom: 3px;
+      text-transform: none;
+    }
+
+    .notes {
+      border: 1px solid rgba(176, 141, 87, 0.18);
+      background: #0E0D10;
+      padding: 14px 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      line-height: 1.8;
+      letter-spacing: 0.1em;
+      color: rgba(243, 239, 234, 0.55);
+      text-transform: uppercase;
+    }
+
+    .notes .note-title { color: var(--brass); margin-bottom: 6px; }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(176, 141, 87, 0.22);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      line-height: 1.8;
+      letter-spacing: 0.16em;
+      color: rgba(243, 239, 234, 0.4);
+      text-transform: uppercase;
+    }
+
+    .dim-line { stroke: rgba(243, 239, 234, 0.35); stroke-width: 0.8; }
+    .dim-tick { stroke: rgba(243, 239, 234, 0.35); stroke-width: 0.8; }
+    .dim-text { fill: rgba(243, 239, 234, 0.45); font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.14em; }
+    .leader { stroke: rgba(176, 141, 87, 0.55); stroke-width: 0.8; stroke-dasharray: 2 3; }
+    .callout { fill: #0B0A0C; stroke: rgba(176, 141, 87, 0.8); stroke-width: 0.8; }
+    .callout-text { fill: rgba(243, 239, 234, 0.8); font-family: 'JetBrains Mono', monospace; font-size: 7px; letter-spacing: 0.08em; }
+  
+</style>
+
+  <!-- Shared gradients and symbols -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <linearGradient id="glassBody" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#F3EFEA" stop-opacity=".22"/>
+        <stop offset=".16" stop-color="#F3EFEA" stop-opacity=".05"/>
+        <stop offset=".5" stop-color="#D4842A" stop-opacity=".10"/>
+        <stop offset=".84" stop-color="#F3EFEA" stop-opacity=".05"/>
+        <stop offset="1" stop-color="#F3EFEA" stop-opacity=".18"/>
+      </linearGradient>
+      <linearGradient id="amber" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F0B45A"/>
+        <stop offset=".35" stop-color="#D4842A"/>
+        <stop offset=".75" stop-color="#8A3A12"/>
+        <stop offset="1" stop-color="#4A1608"/>
+      </linearGradient>
+      <linearGradient id="amberSide" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#C47A2A"/>
+        <stop offset=".4" stop-color="#8A3A12"/>
+        <stop offset="1" stop-color="#3A0E06"/>
+      </linearGradient>
+      <linearGradient id="glassSide" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#F3EFEA" stop-opacity=".14"/>
+        <stop offset=".5" stop-color="#D4842A" stop-opacity=".10"/>
+        <stop offset="1" stop-color="#F3EFEA" stop-opacity=".06"/>
+      </linearGradient>
+      <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F3E3C2"/>
+        <stop offset=".25" stop-color="#D4B475"/>
+        <stop offset=".55" stop-color="#A87C3E"/>
+        <stop offset=".8" stop-color="#E8C98F"/>
+        <stop offset="1" stop-color="#8A5A28"/>
+      </linearGradient>
+      <linearGradient id="goldSide" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#6F4A20"/>
+        <stop offset=".5" stop-color="#D4B475"/>
+        <stop offset="1" stop-color="#6F4A20"/>
+      </linearGradient>
+      <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#F3EFEA" stop-opacity=".55"/>
+        <stop offset=".12" stop-color="#F3EFEA" stop-opacity=".04"/>
+        <stop offset=".88" stop-color="#F3EFEA" stop-opacity=".04"/>
+        <stop offset="1" stop-color="#F3EFEA" stop-opacity=".40"/>
+      </linearGradient>
+      <radialGradient id="glow" cx=".5" cy=".55" r=".55">
+        <stop offset="0" stop-color="#F0B45A" stop-opacity=".38"/>
+        <stop offset="1" stop-color="#F0B45A" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <symbol id="flacon" viewBox="0 0 440 720">
+      <ellipse cx="220" cy="696" rx="128" ry="14" fill="url(#amber)" opacity=".16"/>
+
+      <!-- cap -->
+      <polygon points="120,36 320,36 332,56 108,56" fill="url(#gold)"/>
+      <polygon points="126,38 232,38 242,54 116,54" fill="#F3EFEA" opacity=".18"/>
+      <polygon points="108,56 332,56 332,210 108,210" fill="url(#gold)"/>
+      <line x1="150" y1="56" x2="150" y2="210" stroke="#6F4A20" stroke-opacity=".35" stroke-width="1"/>
+      <line x1="220" y1="56" x2="220" y2="210" stroke="#6F4A20" stroke-opacity=".22" stroke-width="1"/>
+      <line x1="290" y1="56" x2="290" y2="210" stroke="#6F4A20" stroke-opacity=".35" stroke-width="1"/>
+      <polygon points="110,58 136,56 136,210 110,210" fill="#F3EFEA" opacity=".15"/>
+      <polygon points="108,210 332,210 322,224 118,224" fill="#6F4A20"/>
+
+      <!-- collar + neck -->
+      <rect x="170" y="224" width="100" height="16" fill="url(#goldSide)"/>
+      <rect x="170" y="240" width="100" height="4" fill="#3A2A18"/>
+      <rect x="190" y="244" width="60" height="26" fill="url(#glassBody)" stroke="#F3EFEA" stroke-opacity=".18"/>
+      <rect x="190" y="244" width="60" height="8" fill="#F3EFEA" opacity=".08"/>
+
+      <!-- body -->
+      <path d="M 70 315 C 70 288 88 270 118 270 L 322 270 C 352 270 370 288 370 315 L 370 642 C 370 674 354 690 322 690 L 118 690 C 86 690 70 674 70 642 Z" fill="url(#glassBody)" stroke="#F3EFEA" stroke-opacity=".22" stroke-width="1.5"/>
+      <path d="M 70 315 C 70 288 88 270 118 270 L 150 270 L 150 315 C 150 288 132 286 118 286 L 100 286 C 82 286 84 305 84 315 Z" fill="#F3EFEA" opacity=".10"/>
+      <path d="M 118 270 L 150 315" stroke="#F3EFEA" stroke-opacity=".10"/>
+      <path d="M 322 270 L 290 315" stroke="#F3EFEA" stroke-opacity=".10"/>
+
+      <!-- inner glass -->
+      <path d="M 96 318 C 96 296 110 286 136 286 L 304 286 C 330 286 344 296 344 318 L 344 630 C 344 654 332 664 306 664 L 134 664 C 110 664 96 654 96 630 Z" fill="#0B0A0C" opacity=".35"/>
+
+      <!-- amber liquid -->
+      <path d="M 104 372 L 336 372 L 336 626 C 336 648 326 656 304 656 L 136 656 C 114 656 104 648 104 626 Z" fill="url(#amber)"/>
+      <path d="M 104 372 Q 160 364 220 372 T 336 372" fill="none" stroke="#F3EFEA" stroke-opacity=".35" stroke-width="1"/>
+      <ellipse cx="220" cy="530" rx="90" ry="120" fill="url(#glow)"/>
+
+      <!-- edges -->
+      <rect x="70" y="300" width="16" height="360" fill="url(#edge)" opacity=".55"/>
+      <rect x="312" y="300" width="16" height="360" fill="url(#edge)" opacity=".35"/>
+
+      <!-- base -->
+      <path d="M 70 642 C 70 674 86 690 118 690 L 322 690 C 354 690 370 674 370 642 L 370 654 C 370 680 354 696 322 696 L 118 696 C 86 696 70 680 70 654 Z" fill="#F3EFEA" opacity=".10"/>
+      <line x1="96" y1="638" x2="344" y2="638" stroke="#F3EFEA" stroke-opacity=".18"/>
+
+      <!-- etched mark -->
+      <text x="220" y="600" text-anchor="middle" font-family="'Bodoni Moda', serif" font-size="15" letter-spacing="5" fill="#F3EFEA" fill-opacity=".62">VESPERA</text>
+      <text x="220" y="616" text-anchor="middle" font-family="'Manrope', sans-serif" font-size="7" letter-spacing="3" fill="#F3EFEA" fill-opacity=".45">UNO</text>
+    </symbol>
+
+    <symbol id="flacon-profile" viewBox="0 0 300 720">
+      <ellipse cx="150" cy="696" rx="82" ry="12" fill="url(#amber)" opacity=".14"/>
+
+      <!-- cap in profile -->
+      <polygon points="90,36 210,36 220,56 80,56" fill="url(#gold)"/>
+      <polygon points="80,56 220,56 220,210 80,210" fill="url(#gold)"/>
+      <line x1="110" y1="56" x2="110" y2="210" stroke="#6F4A20" stroke-opacity=".3" stroke-width="1"/>
+      <line x1="150" y1="56" x2="150" y2="210" stroke="#6F4A20" stroke-opacity=".2" stroke-width="1"/>
+      <line x1="190" y1="56" x2="190" y2="210" stroke="#6F4A20" stroke-opacity=".3" stroke-width="1"/>
+      <polygon points="80,210 220,210 210,224 90,224" fill="#6F4A20"/>
+
+      <!-- collar + neck -->
+      <rect x="110" y="224" width="80" height="16" fill="url(#goldSide)"/>
+      <rect x="110" y="240" width="80" height="4" fill="#3A2A18"/>
+      <rect x="128" y="244" width="44" height="26" fill="url(#glassBody)" stroke="#F3EFEA" stroke-opacity=".18"/>
+
+      <!-- body in profile -->
+      <path d="M 40 315 C 40 288 52 270 76 270 L 224 270 C 248 270 260 288 260 315 L 260 642 C 260 674 248 690 224 690 L 76 690 C 52 690 40 674 40 642 Z" fill="url(#glassBody)" stroke="#F3EFEA" stroke-opacity=".22" stroke-width="1.5"/>
+      <path d="M 56 318 C 56 296 66 286 86 286 L 214 286 C 234 286 244 296 244 318 L 244 630 C 244 654 234 664 214 664 L 86 664 C 66 664 56 654 56 630 Z" fill="#0B0A0C" opacity=".35"/>
+      <path d="M 62 372 L 238 372 L 238 626 C 238 648 230 656 214 656 L 86 656 C 70 656 62 648 62 626 Z" fill="url(#amber)"/>
+      <path d="M 62 372 Q 100 364 150 372 T 238 372" fill="none" stroke="#F3EFEA" stroke-opacity=".3" stroke-width="1"/>
+      <rect x="40" y="300" width="12" height="360" fill="url(#edge)" opacity=".45"/>
+      <rect x="248" y="300" width="12" height="360" fill="url(#edge)" opacity=".3"/>
+      <line x1="56" y1="638" x2="244" y2="638" stroke="#F3EFEA" stroke-opacity=".18"/>
+    </symbol>
+
+    <symbol id="flacon-3q" viewBox="0 0 440 720">
+      <ellipse cx="215" cy="696" rx="146" ry="14" fill="url(#amber)" opacity=".16"/>
+
+      <!-- cap: top face, front face, side face -->
+      <polygon points="130,70 290,70 335,50 165,50" fill="url(#gold)"/>
+      <polygon points="130,70 290,70 290,210 130,210" fill="url(#gold)"/>
+      <polygon points="290,70 335,50 335,190 290,210" fill="#8A5A28"/>
+      <polygon points="165,52 290,52 325,68 140,68" fill="#F3EFEA" opacity=".14"/>
+      <line x1="170" y1="70" x2="170" y2="210" stroke="#6F4A20" stroke-opacity=".3" stroke-width="1"/>
+      <line x1="220" y1="70" x2="220" y2="210" stroke="#6F4A20" stroke-opacity=".2" stroke-width="1"/>
+      <line x1="260" y1="70" x2="260" y2="210" stroke="#6F4A20" stroke-opacity=".3" stroke-width="1"/>
+      <line x1="312" y1="92" x2="312" y2="196" stroke="#5A3A18" stroke-opacity=".5" stroke-width="1"/>
+      <polygon points="132,72 152,70 152,210 132,210" fill="#F3EFEA" opacity=".14"/>
+      <polygon points="130,210 290,210 302,224 142,224" fill="#6F4A20"/>
+      <polygon points="290,210 335,190 347,204 302,224" fill="#5A3A18"/>
+
+      <!-- collar + neck -->
+      <rect x="170" y="224" width="100" height="16" fill="url(#goldSide)"/>
+      <rect x="170" y="240" width="100" height="4" fill="#3A2A18"/>
+      <rect x="190" y="244" width="70" height="26" fill="url(#glassBody)" stroke="#F3EFEA" stroke-opacity=".16"/>
+
+      <!-- body: front face -->
+      <path d="M 70 315 C 70 288 88 270 118 270 L 300 270 L 300 690 L 118 690 C 86 690 70 674 70 642 Z" fill="url(#glassBody)" stroke="#F3EFEA" stroke-opacity=".22" stroke-width="1.5"/>
+      <!-- body: side face -->
+      <path d="M 300 285 L 360 305 L 360 675 L 300 690 Z" fill="url(#glassSide)" stroke="#F3EFEA" stroke-opacity=".18" stroke-width="1.2"/>
+      <!-- shoulder facet -->
+      <path d="M 118 270 L 150 315" stroke="#F3EFEA" stroke-opacity=".10"/>
+      <path d="M 300 270 L 340 295" stroke="#F3EFEA" stroke-opacity=".14"/>
+
+      <!-- inner glass front + side -->
+      <path d="M 96 318 C 96 296 110 286 136 286 L 300 286 L 300 664 L 136 664 C 110 664 96 654 96 630 Z" fill="#0B0A0C" opacity=".35"/>
+      <path d="M 300 300 L 344 318 L 344 650 L 300 664 Z" fill="#0B0A0C" opacity=".30"/>
+
+      <!-- amber liquid front + side -->
+      <path d="M 104 372 L 300 372 L 300 656 L 136 656 C 114 656 104 648 104 626 Z" fill="url(#amber)"/>
+      <path d="M 300 384 L 344 400 L 344 648 L 300 656 Z" fill="url(#amberSide)"/>
+      <path d="M 104 372 Q 200 364 300 372" fill="none" stroke="#F3EFEA" stroke-opacity=".35" stroke-width="1"/>
+      <path d="M 300 384 Q 322 390 344 400" fill="none" stroke="#F3EFEA" stroke-opacity=".22" stroke-width="1"/>
+
+      <!-- glass edges -->
+      <rect x="70" y="300" width="16" height="360" fill="url(#edge)" opacity=".55"/>
+      <rect x="344" y="318" width="16" height="330" fill="url(#edge)" opacity=".35"/>
+      <line x1="300" y1="286" x2="300" y2="664" stroke="#F3EFEA" stroke-opacity=".28" stroke-width="1.2"/>
+
+      <!-- base -->
+      <path d="M 70 642 C 70 674 86 690 118 690 L 300 690 L 300 664 L 96 664 C 82 664 70 654 70 642 Z" fill="#F3EFEA" opacity=".10"/>
+      <line x1="96" y1="638" x2="300" y2="638" stroke="#F3EFEA" stroke-opacity=".16"/>
+      <line x1="300" y1="638" x2="360" y2="650" stroke="#F3EFEA" stroke-opacity=".10"/>
+
+      <!-- etched mark on the front face -->
+      <text x="195" y="600" text-anchor="middle" font-family="'Bodoni Moda', serif" font-size="15" letter-spacing="5" fill="#F3EFEA" fill-opacity=".62">VESPERA</text>
+      <text x="195" y="616" text-anchor="middle" font-family="'Manrope', sans-serif" font-size="7" letter-spacing="3" fill="#F3EFEA" fill-opacity=".45">UNO</text>
+    </symbol>
+  </svg>
+
+  <main class="page">
+    <header class="head">
+      <h1>VESPERA â€” FLACON STUDY 01</h1>
+      <div class="head-meta">
+        Clear glass / amber extrait / brushed gold<br />
+        120 Ã— 54 Ã— 42 MM Â· Concept 01
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- FRONT -->
+      <section class="panel">
+        <div class="panel-head">
+          <span class="idx">01 / Front</span>
+          <span class="name">Elevation</span>
+        </div>
+        <div class="drawing">
+          <svg viewBox="0 0 440 760" role="img" aria-label="Front elevation of the VESPERA flacon">
+            <use href="#flacon" />
+            <line class="dim-line" x1="402" y1="36" x2="402" y2="690" />
+            <line class="dim-tick" x1="396" y1="36" x2="408" y2="36" />
+            <line class="dim-tick" x1="396" y1="690" x2="408" y2="690" />
+            <text class="dim-text" x="414" y="370" transform="rotate(-90 414 370)" text-anchor="middle">120 MM</text>
+            <line class="dim-line" x1="70" y1="730" x2="370" y2="730" />
+            <line class="dim-tick" x1="70" y1="724" x2="70" y2="736" />
+            <line class="dim-tick" x1="370" y1="724" x2="370" y2="736" />
+            <text class="dim-text" x="220" y="748" text-anchor="middle">54 MM</text>
+          </svg>
+        </div>
+        <div class="caption">
+          <strong>Clear glass body</strong><br />
+          6 MM wall Â· 12 MM base Â· 75% fill<br />
+          Etched wordmark Â· no paper label
+        </div>
+      </section>
+
+      <!-- THREE-QUARTER -->
+      <section class="panel">
+        <div class="panel-head">
+          <span class="idx">02 / Three-quarter</span>
+          <span class="name">Off-axis</span>
+        </div>
+        <div class="drawing">
+          <svg viewBox="0 0 440 760" role="img" aria-label="Three-quarter view of the VESPERA flacon">
+            <use href="#flacon-3q" />
+            <line class="dim-line" x1="402" y1="50" x2="402" y2="690" />
+            <line class="dim-tick" x1="396" y1="50" x2="408" y2="50" />
+            <line class="dim-tick" x1="396" y1="690" x2="408" y2="690" />
+            <text class="dim-text" x="414" y="370" transform="rotate(-90 414 370)" text-anchor="middle">120 MM</text>
+            <line class="dim-line" x1="70" y1="730" x2="360" y2="730" />
+            <line class="dim-tick" x1="70" y1="724" x2="70" y2="736" />
+            <line class="dim-tick" x1="360" y1="724" x2="360" y2="736" />
+            <text class="dim-text" x="215" y="748" text-anchor="middle">54 MM</text>
+            <line class="dim-line" x1="300" y1="706" x2="360" y2="720" />
+            <text class="dim-text" x="372" y="728">42 MM D</text>
+          </svg>
+        </div>
+        <div class="caption">
+          <strong>54 Ã— 42 MM footprint</strong><br />
+          Cap sits 3 MM inside the shoulder<br />
+          Heavy 12 MM base Â· soft 12 MM radius
+        </div>
+      </section>
+
+      <!-- DETAIL -->
+      <section class="panel">
+        <div class="panel-head">
+          <span class="idx">03 / Detail</span>
+          <span class="name">Cap + shoulder</span>
+        </div>
+        <div class="drawing">
+          <svg viewBox="40 10 360 420" role="img" aria-label="Detail of the VESPERA cap, collar and shoulder">
+            <use href="#flacon" />
+            <line class="leader" x1="250" y1="120" x2="320" y2="90" />
+            <circle class="callout" cx="320" cy="90" r="7" />
+            <text class="callout-text" x="320" y="92.5" text-anchor="middle">01</text>
+            <line class="leader" x1="285" y1="232" x2="350" y2="206" />
+            <circle class="callout" cx="350" cy="206" r="7" />
+            <text class="callout-text" x="350" y="208.5" text-anchor="middle">02</text>
+            <line class="leader" x1="350" y1="300" x2="400" y2="280" />
+            <circle class="callout" cx="400" cy="280" r="7" />
+            <text class="callout-text" x="400" y="282.5" text-anchor="middle">03</text>
+            <line class="leader" x1="330" y1="380" x2="395" y2="370" />
+            <circle class="callout" cx="395" cy="370" r="7" />
+            <text class="callout-text" x="395" y="372.5" text-anchor="middle">04</text>
+          </svg>
+        </div>
+        <div class="detail-legend">
+          <div class="row"><span class="num">01</span><span>Four-facet brushed brass cap, 32 MM tall</span></div>
+          <div class="row"><span class="num">02</span><span>Machined brass collar Â· 18 MM neck</span></div>
+          <div class="row"><span class="num">03</span><span>12 MM shoulder radius Â· soft glass transition</span></div>
+          <div class="row"><span class="num">04</span><span>6 MM glass wall Â· polished edge</span></div>
+        </div>
+
+        <div style="margin-top:18px;border:1px solid rgba(176,141,87,.18);aspect-ratio:4/3;overflow:hidden;">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKgcv2L9piHkILuUjL5i6Xakpk-o-z2ygpI-QYxzm2Az4YtUebv3TpvjSX6yPAwLyQqLiwWo0crsfVGtLhUUUt5i0a97adyPkKo-0pzSyDLVVXxF3gN4zjXVwVFbwXAO7o_IrJUyAlt_Lm51x6EllR5dmQIwDHEhV_A4oeF7fIVk6Zuah6hpmkkZr1ZHIh5lxiaefNvfInJ2EWyl9m_nUeMDMmQgfn5qjmCOwPguZKnj8J3NzwP2S8GNGqjnqop24" alt="Material reference â€” clear amber flacon under studio light" style="width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:.9;" />
+        </div>
+        <div class="caption" style="border-top:0;padding-top:0;margin-top:8px;">Material reference Â· Stitch hero</div>
+      </section>
+    </div>
+
+    <div class="materials">
+      <div class="swatch">
+        <div class="chip glass"></div>
+        <div class="label"><strong>Clear glass</strong>01 / 6 MM wall<br />polished edge</div>
+      </div>
+      <div class="swatch">
+        <div class="chip amber"></div>
+        <div class="label"><strong>Amber extrait</strong>02 / 75% fill<br />32% concentration</div>
+      </div>
+      <div class="swatch">
+        <div class="chip gold"></div>
+        <div class="label"><strong>Brushed brass</strong>03 / four facets<br />warm satin</div>
+      </div>
+      <div class="notes">
+        <div class="note-title">Design notes</div>
+        No paper label. The etched V / wordmark sits low on the body. The cap is the only metal; the glass is the volume. The base is heavy enough to ground the reflection.
+      </div>
+    </div>
+
+    <div class="foot">
+      <span>Flacon study 01 Â· concept only Â· final proportions to be confirmed</span>
+      <span>Next: 2K front / three-quarter / detail render</span>
+    </div>
+  </main>
+
+</body>
+</html>
+

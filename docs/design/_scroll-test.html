@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    html, body { margin: 0; background: #050406; overflow: hidden; }
+    iframe { display: block; border: 0; }
+  </style>
+</head>
+<body>
+  <iframe id="frame"></iframe>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var src = params.get("src") || "site-v1.html";
+      var w = parseInt(params.get("w") || "1440", 10);
+      var h = parseInt(params.get("h") || "900", 10);
+      var y = parseFloat(params.get("y") || "0");
+      var frame = document.getElementById("frame");
+      frame.style.width = w + "px";
+      frame.style.height = h + "px";
+      frame.addEventListener("load", function () {
+        var doc = frame.contentWindow.document;
+        doc.documentElement.style.scrollBehavior = "auto";
+        frame.contentWindow.scrollTo(0, y);
+      });
+      frame.src = src;
+    })();
+  </script>
+</body>
+</html>

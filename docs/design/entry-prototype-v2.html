@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VESPERA — Entry Prototype 01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=JetBrains+Mono:wght@300;400;500&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --obsidian: #0B0A0C;
+      --ink: #F3EFEA;
+      --brass: #B08D57;
+      --hairline: rgba(176, 141, 87, 0.26);
+      --amber: #D4842A;
+    }
+
+    * { box-sizing: border-box; border-radius: 0 !important; }
+    html, body { margin: 0; height: 100%; background: var(--obsidian); overflow: hidden; }
+    body { color: var(--ink); font-family: 'Manrope', sans-serif; -webkit-font-smoothing: antialiased; }
+    .display { font-family: 'Bodoni Moda', serif; }
+    a { color: inherit; text-decoration: none; }
+
+    /* HEADER */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      height: 72px;
+      background: linear-gradient(180deg, rgba(11, 10, 12, 0.92) 0%, rgba(11, 10, 12, 0.62) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(176, 141, 87, 0.2);
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+
+    .header-inner { width: 100%; max-width: 1440px; height: 100%; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+    .header-brand { font-family: 'Bodoni Moda', serif; font-size: 13px; letter-spacing: 0.26em; text-transform: uppercase; }
+    .header-nav { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 34px); }
+    .header-nav a { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243, 239, 234, 0.55); }
+    .header-nav a:hover { color: var(--brass); }
+    .header-actions { display: flex; align-items: center; gap: 18px; }
+    .header-actions .action { display: inline-flex; align-items: center; min-height: 44px; font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243, 239, 234, 0.5); background: transparent; border: 0; padding: 0; cursor: pointer; }
+    .header-actions .action:hover { color: var(--brass); }
+    .header-actions .action + .action { border-left: 1px solid rgba(176, 141, 87, 0.22); padding-left: 18px; }
+    .header-menu { display: none; }
+
+    /* HERO */
+    .hero { position: relative; height: 100svh; min-height: 640px; }
+    .hero-frame { position: relative; width: 100%; height: 100svh; min-height: 640px; background: #050406; overflow: hidden; container-type: inline-size; }
+    .hero-bg { position: absolute; inset: 0; background: radial-gradient(120% 100% at 76% 42%, #141B26 0%, #0B0A0C 58%, #08070A 100%); }
+    .hero-glow { position: absolute; inset: 0; background: radial-gradient(42% 55% at 78% 46%, rgba(212, 132, 42, 0.18) 0%, transparent 70%); }
+    .hero-image {
+      position: absolute; right: 0; top: 0; height: 100%; aspect-ratio: 896 / 1200; width: auto;
+      background-image: url('assets/stitch-hero.jpg'); background-size: cover; background-position: center;
+      z-index: 1;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
+      opacity: 0;
+      transform: scale(1.12);
+      filter: blur(6px);
+    }
+    .hero-fade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(5, 4, 6, 0.68) 0%, rgba(5, 4, 6, 0.26) 44%, transparent 68%); }
+    .hero-grain::after {
+      content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0.045; mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+
+    .hero-wordmark {
+      position: absolute; top: 14%; left: max(32px, 5vw); z-index: 3;
+      font-family: 'Bodoni Moda', serif; font-size: 9.6cqw; line-height: 0.9; letter-spacing: 0.07em; font-weight: 400; color: var(--ink);
+      opacity: 0; transform: translateY(18px); clip-path: inset(0 0 100% 0);
+    }
+
+    .bottle-etch { position: absolute; right: 24%; top: 57%; z-index: 3; pointer-events: none; text-align: center; font-family: 'Bodoni Moda', serif; font-size: 12px; letter-spacing: 0.32em; color: rgba(243, 239, 234, 0.26); text-shadow: 0 0 2px rgba(243, 239, 234, 0.16); opacity: 0; }
+    .bottle-etch span { display: block; margin-top: 2px; font-family: 'Manrope', sans-serif; font-size: 6px; letter-spacing: 0.3em; color: rgba(243, 239, 234, 0.18); }
+
+    .hero-copy { position: absolute; bottom: 10%; left: max(32px, 5vw); z-index: 3; display: flex; flex-direction: column; gap: 10px; max-width: 30cqw; opacity: 0; transform: translateY(12px); }
+    .hero-copy .overline { font-family: 'JetBrains Mono', monospace; font-size: 0.7cqw; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(176, 141, 87, 0.95); }
+    .hero-copy .line { font-size: 1.5cqw; line-height: 1.35; font-weight: 300; color: var(--ink); letter-spacing: 0.01em; }
+    .hero-copy .cta { display: inline-flex; align-items: center; gap: 14px; width: fit-content; min-height: 44px; padding: 10px 0 8px; border-bottom: 1px solid rgba(176, 141, 87, 0.65); font-size: 0.9cqw; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+    .hero-copy .cta .arrow { color: var(--brass); font-size: 1cqw; }
+    .hero-meta { display: none; }
+    .hero-index { position: absolute; bottom: 10%; right: max(28px, 4.5vw); z-index: 3; writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'JetBrains Mono', monospace; font-size: 0.7cqw; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(243, 239, 234, 0.55); opacity: 0; }
+    .hero-shutter { position: absolute; bottom: 0; z-index: 4; width: 47.5%; height: 1.5cqw; background: linear-gradient(180deg, rgba(11, 10, 12, 0.65) 0%, rgba(11, 10, 12, 0.9) 100%); backdrop-filter: blur(8px); transform: scaleX(0); }
+    .hero-shutter.left { left: 0; border-top: 1px solid rgba(176, 141, 87, 0.3); border-right: 1px solid rgba(176, 141, 87, 0.3); transform-origin: left; }
+    .hero-shutter.right { right: 0; border-top: 1px solid rgba(176, 141, 87, 0.3); border-left: 1px solid rgba(176, 141, 87, 0.3); transform-origin: right; }
+    .scroll-cue { position: absolute; left: 50%; bottom: 4.5%; z-index: 4; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 9px; font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(243, 239, 234, 0.42); opacity: 0; }
+    .scroll-cue span.line { width: 1px; height: 26px; background: linear-gradient(180deg, rgba(176, 141, 87, 0.65), transparent); }
+    .scroll-cue:hover { color: var(--brass); }
+
+    /* ENTRY OVERLAY */
+    .entry-overlay { position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; }
+    .entry-bg { position: absolute; inset: 0; background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB4S_HrHxkJko7BFay1IzjstD5Fe9qvG5ZVCqjdzvWPoiCLEFVCaLjpU0OGn1gw4kx8CqeFS311C91uN4aOFFK7ZCyJLjdzygPIyU6Ej6HTmOBcaERhSLT49n1xsfbMCeI5u3Bu9gFXcWxI3DV-45Vr6GrQjEIL-vRx3DwGQp-KzvRCKUdSHbmSqhTEaeIgvu59fE0QRDRyG1bYLY2GMPfZV1WXCuEDBRPMjP8olrx8vX85YzN9BmWVsyT2odj-COM'); background-size: cover; background-position: center; transform-origin: center; }
+    .entry-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 4, 6, 0.55) 0%, transparent 26%, transparent 58%, rgba(5, 4, 6, 0.94) 100%); }
+    .entry-content { position: absolute; left: max(32px, 6vw); right: max(32px, 6vw); bottom: 10%; z-index: 2; display: flex; flex-direction: column; gap: 10px; }
+    .entry-kicker { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--brass); }
+    .entry-title { font-family: 'Bodoni Moda', serif; font-size: 7.4cqw; line-height: 0.9; letter-spacing: 0.04em; }
+    .entry-progress { height: 1px; background: rgba(243, 239, 234, 0.18); margin-top: 12px; position: relative; }
+    .entry-progress span { position: absolute; left: 0; top: 0; height: 1px; width: 0; background: var(--brass); }
+    .entry-meta { display: flex; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(243, 239, 234, 0.45); }
+
+    /* CONTROLS */
+    .proto-controls { position: fixed; top: 84px; right: 24px; z-index: 60; display: flex; align-items: center; gap: 6px; padding: 6px; border: 1px solid rgba(176, 141, 87, 0.35); background: rgba(11, 10, 12, 0.82); backdrop-filter: blur(10px); }
+    .proto-controls button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--ink); font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+    .proto-controls button:hover { color: var(--brass); }
+    .proto-controls #replay { display: none; }
+    .proto-controls a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-left: 1px solid rgba(176, 141, 87, 0.25); color: rgba(243, 239, 234, 0.55); font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; }
+    .proto-controls a:hover { color: var(--brass); }
+    .proto-note { position: fixed; left: 24px; bottom: 16px; z-index: 60; font-family: 'JetBrains Mono', monospace; font-size: 7px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(243, 239, 234, 0.3); pointer-events: none; }
+
+    /* RUN / DONE STATES */
+    body.is-run .entry-bg { animation: entryZoom 3.2s cubic-bezier(0.6, 0.05, 0.2, 1) forwards; }
+    body.is-run .entry-overlay { animation: entryFade 3.2s cubic-bezier(0.6, 0.05, 0.2, 1) forwards; }
+    body.is-run .entry-content { animation: entryContent 3.2s ease forwards; }
+    body.is-run .entry-progress span { animation: progressFill 3.2s linear forwards; }
+    body.is-run .hero-image { animation: heroImageIn 1.8s cubic-bezier(0.16, 1, 0.3, 1) 1.2s forwards; }
+    body.is-run .hero-wordmark { animation: typeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.9s forwards; }
+    body.is-run .bottle-etch { animation: fadeIn 1s ease 2.2s forwards; }
+    body.is-run .hero-copy { animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 2.4s forwards; }
+    body.is-run .hero-index { animation: fadeUp 1s ease 2.6s forwards; }
+    body.is-run .scroll-cue { animation: fadeUp 1s ease 3s forwards; }
+    body.is-run .hero-shutter { animation: shutterIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 2.8s forwards; }
+    body.is-run .site-header { animation: headerIn 0.8s ease 2.8s forwards; }
+
+    body.is-done .entry-overlay { display: none; }
+    body.is-done .hero-image { opacity: 1; transform: none; filter: none; }
+    body.is-done .hero-wordmark { opacity: 1; transform: none; clip-path: none; }
+    body.is-done .bottle-etch,
+    body.is-done .hero-copy,
+    body.is-done .hero-index,
+    body.is-done .scroll-cue { opacity: 1; transform: none; }
+    body.is-done .hero-shutter { transform: scaleX(1); }
+    body.is-done .site-header { opacity: 1; transform: none; }
+    body.is-done .proto-controls #skip { display: none; }
+    body.is-done .proto-controls #replay { display: inline-flex; }
+
+    @keyframes entryZoom { 0% { transform: scale(1); } 55% { transform: scale(2.4); } 100% { transform: scale(3.4); } }
+    @keyframes entryFade { 0%, 62% { opacity: 1; visibility: visible; } 99% { opacity: 0; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
+    @keyframes entryContent { 0%, 32% { opacity: 1; transform: none; } 55%, 100% { opacity: 0; transform: translateY(-10px); } }
+    @keyframes progressFill { 0% { width: 0; } 100% { width: 100%; } }
+    @keyframes heroImageIn { 0% { opacity: 0; transform: scale(1.12); filter: blur(6px); } 100% { opacity: 1; transform: scale(1); filter: blur(0); } }
+    @keyframes typeIn { 0% { opacity: 0; transform: translateY(18px); clip-path: inset(0 0 100% 0); } 100% { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); } }
+    @keyframes fadeUp { 0% { opacity: 0; transform: translateY(12px); } 100% { opacity: 1; transform: none; } }
+    @keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes shutterIn { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+    @keyframes headerIn { 0% { opacity: 0; transform: translateY(-8px); } 100% { opacity: 1; transform: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      body.is-run .entry-overlay { animation: none; opacity: 0; visibility: hidden; }
+      body.is-run .entry-bg, body.is-run .entry-content, body.is-run .entry-progress span { animation: none; }
+      body.is-run .hero-image, body.is-run .hero-wordmark, body.is-run .bottle-etch, body.is-run .hero-copy, body.is-run .hero-index, body.is-run .scroll-cue, body.is-run .hero-shutter, body.is-run .site-header { animation: none; }
+      .hero-image, .hero-wordmark, .bottle-etch, .hero-copy, .hero-index, .scroll-cue, .site-header { opacity: 1; transform: none; clip-path: none; filter: none; }
+      .hero-shutter { transform: scaleX(1); }
+      .proto-controls #skip { display: none; }
+      .proto-controls #replay { display: inline-flex; }
+    }
+
+    @media (max-width: 1100px) {
+      .header-nav { display: none; }
+      .header-actions .header-menu { display: none; }
+    }
+
+    @media (max-width: 760px) {
+      .site-header { height: 56px; }
+      .header-inner { padding: 0 18px; }
+      .header-brand { font-size: 11px; }
+      .hero-image { right: 0; left: 0; width: 100%; height: 100%; aspect-ratio: auto; mask-image: none; -webkit-mask-image: none; background-position: center 26%; }
+      .hero-fade { background: linear-gradient(180deg, rgba(5, 4, 6, 0.6) 0%, transparent 28%, transparent 54%, rgba(5, 4, 6, 0.88) 100%); }
+      .hero-wordmark { top: 14%; left: 6cqw; font-size: 14cqw; }
+      .bottle-etch { right: auto; left: 50%; top: 50%; transform: translateX(-50%); font-size: 9px; }
+      .bottle-etch span { font-size: 5px; }
+      .hero-copy { left: 0; right: 0; bottom: 0; width: 100%; max-width: none; min-width: 0; height: 31%; padding: 6cqw 6.4cqw 7.4cqw; gap: 2.1cqw; background: rgba(11, 10, 12, 0.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid rgba(176, 141, 87, 0.34); z-index: 5; }
+      .hero-copy .overline { font-size: 2.35cqw; }
+      .hero-copy .line { font-size: 5.1cqw; line-height: 1.25; white-space: normal; overflow-wrap: break-word; min-width: 0; }
+      .hero-copy .cta { width: 100%; max-width: 100%; min-height: 11.28cqw; justify-content: space-between; gap: 3cqw; padding: 3.2cqw 0 2.4cqw; border-bottom: 0; border-top: 1px solid rgba(176, 141, 87, 0.3); font-size: 2.9cqw; }
+      .hero-copy .cta .arrow { font-size: 3.4cqw; }
+      .hero-meta { display: flex; width: 100%; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 2.1cqw; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(243, 239, 234, 0.4); }
+      .hero-index { display: none; }
+      .hero-shutter { height: 1.2cqw; }
+      .scroll-cue { display: none; }
+      .entry-content { left: 6cqw; right: 6cqw; bottom: 12%; }
+      .entry-title { font-size: 14cqw; }
+      .proto-controls { top: 66px; right: 12px; padding: 4px; }
+      .proto-controls button, .proto-controls a { min-height: 40px; padding: 0 9px; font-size: 7px; }
+      .proto-note { left: 12px; bottom: 10px; font-size: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="header-brand" href="site-v1.html#hero">VESPERA</a>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="site-v1.html#hero">The Flacon</a>
+        <a href="site-v1.html#three-acts">Three Acts</a>
+        <a href="site-v1.html#atelier">Atelier</a>
+        <a href="site-v1.html#first-light">First Light</a>
+      </nav>
+      <div class="header-actions">
+        <button class="action" type="button" onclick="run()">Replay</button>
+        <button class="action" type="button">Sound off</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-frame hero-grain">
+        <div class="hero-bg"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-image"></div>
+        <div class="hero-fade"></div>
+        <div class="hero-wordmark display">VESPERA</div>
+        <div class="bottle-etch display">VESPERA<span>UNO</span></div>
+        <div class="hero-copy">
+          <div class="overline">VESPERA UNO · EXTRAIT DE PARFUM</div>
+          <div class="line">Subtlety that commands the room.</div>
+          <a class="cta" href="site-v1.html#three-acts">Explore the fragrance <span class="arrow">→</span></a>
+          <div class="hero-meta"><span>32% Extrait</span><span>50 / 100 ML</span></div>
+        </div>
+        <div class="hero-index">32% EXTRAIT / 12+ HRS</div>
+        <div class="hero-shutter left"></div>
+        <div class="hero-shutter right"></div>
+        <a class="scroll-cue" href="site-v1.html#three-acts"><span>Scroll · The Three Acts</span><span class="line"></span></a>
+      </div>
+    </section>
+  </main>
+
+  <div class="entry-overlay" aria-hidden="true">
+    <div class="entry-bg"></div>
+    <div class="entry-shade"></div>
+    <div class="entry-content">
+      <div class="entry-kicker">00 / The Entrance</div>
+      <div class="entry-title display">Within.</div>
+      <div class="entry-progress"><span></span></div>
+      <div class="entry-meta"><span>With the glass · 0.0s</span><span>1 / 3</span></div>
+    </div>
+  </div>
+
+  <div class="proto-controls">
+    <button id="skip" type="button">Skip entry</button>
+    <button id="replay" type="button">Replay entry</button>
+    <a href="site-v1.html">Full page →</a>
+  </div>
+  <div class="proto-note">Entry prototype 01 · still-based zoom · final 2K pull-back pending</div>
+
+  <script>
+    (function () {
+      const body = document.body;
+      let timer;
+
+      function run() {
+        body.classList.remove("is-done");
+        body.classList.remove("is-run");
+        void body.offsetWidth;
+        body.classList.add("is-run");
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          body.classList.add("is-done");
+        }, 3250);
+      }
+
+      function skip() {
+        clearTimeout(timer);
+        body.classList.add("is-done");
+      }
+
+      document.getElementById("skip").addEventListener("click", skip);
+      document.getElementById("replay").addEventListener("click", function (event) {
+        event.preventDefault();
+        run();
+      });
+
+      window.addEventListener("load", run);
+    })();
+  </script>
+</body>
+</html>

@@ -2,7 +2,8 @@
 
 The Art of Being Remembered.
 
-VESPERA is a contemporary independent niche fragrance house. This repository contains the brand's website, built as an editorial, animation-led experience.
+VESPERA is a contemporary independent niche fragrance house. This
+repository contains the VESPERA UNO interactive editorial experience.
 
 ## Stack
 
@@ -10,8 +11,8 @@ VESPERA is a contemporary independent niche fragrance house. This repository con
 - React 19
 - TypeScript
 - Tailwind CSS v4
-- GSAP with ScrollTrigger and @gsap/react
-- React Icons
+- GSAP with ScrollTrigger, Flip and `@gsap/react`
+- Lenis smooth scroll
 - pnpm
 
 ## Getting Started
@@ -21,7 +22,7 @@ pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
@@ -32,7 +33,15 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Project Structure
 
-- `src/app` — routes, root layout and global styles
-- `src/lib` — shared utilities and centralized GSAP configuration
+- `src/app` — route, root layout, design tokens, favicon
+- `src/components/experience` — the interactive experience
+- `src/lib` — GSAP setup, frame loader, cover math, audio, content
+- `public/frames` — scroll-scrubbed WebP sequences
+- `public/stills` and `public/discovery` — stills and still WebP companions
+- `docs` — project direction, decisions and asset pipeline
 
-As the site grows, shared components belong in `src/components` (layout, ui, fragrance, animation), structured content in `src/data`, and site-level configuration in `src/config`.
+## Media
+
+The frame sequences and still WebP companions are generated from
+`raw-assets` with FFmpeg. See [docs/ASSETS.md](docs/ASSETS.md) for the
+exact commands.
