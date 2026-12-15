@@ -23,7 +23,3 @@ export function useMediaQuery(query: string) {
 export function useReducedMotion() {
   return useMediaQuery("(prefers-reduced-motion: reduce)");
 }
-
-export function useLivingAtmosphere() {
-  return useMediaQuery("(hover: hover) and (min-width: 1024px)");
-}

@@ -1,52 +1,36 @@
 # ASSETS
 
-The raw clips are 1280×720, 24fps, 5 seconds each. Concatenating them
-gives a 15-second source. The two output sequences are intentionally
-different frame rates and widths to keep mobile light.
+Served assets live in `public/`. Raw or unprocessed exports are never
+committed (`raw-assets/` is gitignored).
 
-## 1. Frame sequences
+## Entry (`public/entry/`)
 
-Run from the repository root with FFmpeg on `PATH`:
+| Use | Served file | Size | Notes |
+|---|---|---|---|
+| 01 — Out of Shadow | `01-out-of-shadow-2k.jpg` | 2688×1512 | Flow Keep-HD frame |
+| 02 — The Form (low tilt) | `02-low-tilt.jpg` | 2688×1512 | low-tilt frame |
+| 03 — The Craft | `03-the-craft-2k.jpg` | 2688×1512 | Flow Keep-HD frame |
+| Hero flacon | `hero-flacon-portrait.jpg` | 896×1200 | Stitch `vespera_master_bottle_34.jpg` portrait |
 
-```powershell
-# Desktop: 20fps, 1440px wide, WebP quality 82
-ffmpeg -y -i raw-assets/clip-a.mp4 -i raw-assets/clip-b.mp4 -i raw-assets/clip-c.mp4 `
-  -filter_complex "[0:v][1:v][2:v]concat=n=3:v=1:a=0,setsar=1,fps=20,scale=1440:810:flags=lanczos" `
-  -c:v libwebp -quality 82 -compression_level 6 -start_number 1 `
-  "public/frames/desktop/%04d.webp"
+- Next/Image serves q85 for film backdrops and q88 for the hero portrait.
+- Hero card is 288px below `sm` and 320px from `sm`; DPR 2 selects a 640w
+  candidate, covering the 320×427 card at 2× with room for the ±6/4px
+  pointer parallax.
+- Film frames are 2K masters (4K film stills remain a later pass). 03 is the
+  sharpness test under its 1.16 → 1.22 fade push.
+- Runtime loading: the hero portrait is preloaded via Next/Image. The inline
+  boot script preloads `01-out-of-shadow-2k.jpg` only when the film will
+  play; 02–03 load when the film mounts. A session-stored entry skips the
+  film; reduced motion opens the static hero without film images.
 
-# Mobile: 14fps, 720px wide, WebP quality 78
-ffmpeg -y -i raw-assets/clip-a.mp4 -i raw-assets/clip-b.mp4 -i raw-assets/clip-c.mp4 `
-  -filter_complex "[0:v][1:v][2:v]concat=n=3:v=1:a=0,setsar=1,fps=14,scale=720:405:flags=lanczos" `
-  -c:v libwebp -quality 78 -compression_level 6 -start_number 1 `
-  "public/frames/mobile/%04d.webp"
-```
+## Discovery (`public/discovery/`)
 
-Output: 300 desktop frames and 210 mobile frames, numbered `0001.webp`
-upward.
+To be populated when the Olfactory Pyramid section is implemented: three
+16:9 botanical plates from Stitch (Top: bergamot/peppercorn; Heart:
+iris/saffron; Base: amber/oud), served at their native 1376×768 and swapped
+for HD Flow renders later.
 
-## 2. Still WebP companions
+## Brand icon
 
-```powershell
-foreach ($file in (Get-ChildItem 'public/stills/*.jpg','public/discovery/*.jpg')) {
-  $out = [System.IO.Path]::ChangeExtension($file.FullName, '.webp')
-  ffmpeg -y -i $file.FullName -c:v libwebp -quality 82 -compression_level 6 $out
-}
-```
-
-The 2688×1512 JPEG originals remain untouched. WebP files sit beside
-them and are what the site references.
-
-## 3. Brand icon
-
-The favicon is a hand-authored SVG at `src/app/icon.svg`: a geometric V
-monogram in Burnished Brass on Obsidian Void. Next.js serves it at
-`/icon.svg`.
-
-## Runtime loading
-
-`src/lib/frames.ts` selects the mobile sequence below 768px. It decodes
-the first 25% before enabling `ENTER THE HOUR`, then streams the rest in
-the background. The canvas falls back to the nearest loaded frame while
-the sequence is incomplete. Reduced-motion visitors load no sequence at
-all and see `public/stills/hero-master.webp` instead.
+`src/app/icon.svg` is a hand-authored V monogram: Aureate Brass `#EEBF72`
+on Obsidian Deep `#0B0A0C`. Next.js serves it at `/icon.svg`.

@@ -3,16 +3,16 @@
 The Art of Being Remembered.
 
 VESPERA is a contemporary independent niche fragrance house. This
-repository contains the VESPERA UNO interactive editorial experience.
+repository contains the editorial single-page experience for VESPERA
+No. 01, built from the Stitch master: the cinematic entry, the Stitch hero,
+and the discovery story for the Olfactory Pyramid.
 
 ## Stack
 
-- Next.js 16 (App Router)
-- React 19
-- TypeScript
-- Tailwind CSS v4
-- GSAP with ScrollTrigger, Flip and `@gsap/react`
-- Lenis smooth scroll
+- Next.js 16 (App Router) + React 19 + TypeScript
+- Tailwind CSS v4 (colours + fonts in `globals.css`; utilities in JSX)
+- GSAP + `@gsap/react` + bundled SplitText / ScrollTrigger, Lenis
+- next/font: Bodoni Moda, Manrope, JetBrains Mono
 - pnpm
 
 ## Getting Started
@@ -22,7 +22,9 @@ pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000). The entry film plays
+once per session; use **Replay Film** to run it again, or open `/#top` to
+land on the settled hero.
 
 ## Scripts
 
@@ -33,15 +35,17 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Project Structure
 
-- `src/app` — route, root layout, design tokens, favicon
-- `src/components/experience` — the interactive experience
-- `src/lib` — GSAP setup, frame loader, cover math, audio, content
-- `public/frames` — scroll-scrubbed WebP sequences
-- `public/stills` and `public/discovery` — stills and still WebP companions
-- `docs` — project direction, decisions and asset pipeline
+- `src/app` — route, layout, design tokens, icon
+- `src/components/entry` — film, header, Stitch hero, cursor, smoke, grain
+- `src/components/shared` — shared icons
+- `src/lib` — content, entry state, GSAP setup, media hooks, soundscape
+- `public/` — served image assets (`entry/`, `discovery/`)
+- `docs/` — [PROJECT.md](docs/PROJECT.md) (decisions + standards) and
+  [ASSETS.md](docs/ASSETS.md) (current served assets)
 
-## Media
+## Conventions
 
-The frame sequences and still WebP companions are generated from
-`raw-assets` with FFmpeg. See [docs/ASSETS.md](docs/ASSETS.md) for the
-exact commands.
+File names are kebab-case (`cinematic-entry.tsx`, `living-hero.tsx`), with
+PascalCase component/type exports. Styling is Tailwind utilities in JSX;
+`src/app/globals.css` defines only the colour palette and fonts. Raw media
+is never committed. See [AGENTS.md](AGENTS.md) for the full working rules.

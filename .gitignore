@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw / unprocessed media (never commit; keep outside git or in raw-assets/)
+/raw-assets/

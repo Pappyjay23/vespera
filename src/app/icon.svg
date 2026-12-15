@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Vespera V monogram">
-  <rect width="64" height="64" fill="#0B0909"/>
-  <path d="M13 14h7.4L32 43.6 43.6 14H51L35.1 50h-6.2L13 14Z" fill="#C9A46B"/>
-  <path d="M27.2 50h9.6v2.6h-9.6z" fill="#C9A46B" opacity="0.55"/>
+  <rect width="64" height="64" fill="#0B0A0C"/>
+  <path d="M13 14h7.4L32 43.6 43.6 14H51L35.1 50h-6.2L13 14Z" fill="#EEBF72"/>
+  <path d="M27.2 50h9.6v2.6h-9.6z" fill="#EEBF72" opacity="0.55"/>
 </svg>

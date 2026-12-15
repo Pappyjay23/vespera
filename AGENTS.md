@@ -5,42 +5,71 @@ You implement. You do not redesign. If a creative decision is not
 documented, STOP and ask.
 
 ## Read first
-STATUS.md, docs/PROJECT.md, then the task doc (e.g. docs/SPIKE-01.md).
+`docs/PROJECT.md` (product, visual system, active decisions), then
+`docs/ASSETS.md`. The Stitch working copy is the visual reference.
 
 ## Stack
-Next.js App Router, TypeScript, Tailwind (check package.json: v4 uses
-@theme in globals.css; if v3, STOP and ask). GSAP + ScrollTrigger +
-@gsap/react (useGSAP), Lenis. Fonts via next/font: Bodoni Moda (display),
-Manrope (body/UI).
+Next.js App Router, TypeScript, Tailwind CSS v4, GSAP + `@gsap/react`
+(`useGSAP`) with bundled plugins (SplitText, ScrollTrigger), Lenis.
+Fonts via next/font: Bodoni Moda, Manrope, JetBrains Mono.
 
 ## Rules
-- Colour/type/motion tokens live in globals.css @theme. That file is the
-  design-system source of truth. No hardcoded colours, no arbitrary values
-  like bg-[#491B2C].
-- Spacing: even Tailwind steps only (8px system).
-- Static layout uses Tailwind. Scroll/timeline animation is GSAP only. No
-  Tailwind transition/animate classes on GSAP-controlled elements.
-- Animation in client components. Clean up on unmount. Animate transform
-  and opacity only.
-- Scroll-linked animation must be reversible. No snapping, no scroll
-  hijacking.
-- Reduced motion gets a composed static alternative, not a disabled page.
-- Typography is live text, never baked into images.
-- Mobile is designed, not shrunk.
-- No new dependencies without asking (SPIKE-01 may add gsap, @gsap/react,
-  lenis).
-- In spikes, placeholders are expected. Do not polish.
+- **Styling:** `src/app/globals.css` defines only the colour palette and
+  font families (`@theme` / `@theme inline`). Everything else is Tailwind
+  utilities in JSX, including responsive variants and token-based arbitrary
+  values. No custom CSS classes, no hardcoded hex colours in JSX, no
+  `suggestCanonicalClasses` warnings — use canonical utilities (`scheme-dark`,
+  `scrollbar-gutter-stable`, `aspect-3/4`, `size-*`, `**:cursor-none!`, etc.).
+- **File naming:** kebab-case for all source files (`cinematic-entry.tsx`,
+  `living-hero.tsx`, `icons.tsx`, `discovery-section.tsx`). Component and
+  type exports stay PascalCase (`CinematicEntry`, `DiscoverySection`);
+  hooks/variables camelCase. Next.js reserved filenames (`page.tsx`,
+  `layout.tsx`, `robots.ts`, `globals.css`, `icon.svg`) stay as-is.
+- **Assets:** only served files belong in `public/` (by topic folder). Raw
+  or unprocessed exports are never committed — `raw-assets/` is ignored.
+  Update `docs/ASSETS.md` whenever served assets change.
+- **Tailwind checks:** run a Tailwind 4 canonicalizer check over `src` when
+  touching class names; zero `suggestCanonicalClasses` diagnostics.
+- **Spacing:** even Tailwind steps only (8px system).
+- **Layout & motion:** static layout uses Tailwind. Timeline and
+  scroll-driven animation use GSAP only. Animate transform and opacity only
+  (no layout-property or filter animation). Animation lives in client
+  components, cleans up on unmount, and reverts SplitText instances.
+- **Hydration guards:** GSAP setups that depend on entry mode or reduced
+  motion check `document.documentElement.dataset.entry` and live
+  `matchMedia`, and treat reduced motion as a composed static alternative
+  (no tweens, native cursor, no smoke).
+- **Scroll:** ScrollTrigger animation is scrubbed, reversible, and never
+  snaps or hijacks scroll. Lenis runs only on fine-pointer desktop without
+  reduced motion; native scroll on touch and reduced motion. Pause
+  offscreen/hidden loops.
+- **GSAP plugins:** register once in `src/lib/gsap.ts`; the installed GSAP
+  3.15.1 already includes SplitText/ScrollTrigger under its no-charge
+  license. Do not add new dependencies without asking.
+- **Cursor & smoke:** custom cursor is fine-pointer non-reduced desktop only
+  with a native-cursor fallback; smoke stays behind hero content, reads
+  colours from CSS tokens, pauses when hidden, and is off in reduced motion.
+- **Accessibility:** live text only; 44px touch targets; Skip/heading focus
+  preserved; film is decorative (`aria-hidden`); no prohibited ARIA on
+  generic elements.
+- **Mobile is designed, not shrunk.** Verify 1440px, 390px, and 375px; no
+  horizontal overflow, no console errors/warnings, no layout shift.
+- **Docs:** keep `docs/PROJECT.md` and `docs/ASSETS.md` concise and current;
+  delete stale docs rather than keeping history. No STATUS.md.
 
 ## Upkeep (you do this, the user does not)
 At the end of every task:
-1. Update STATUS.md: Done, Next action, Open decisions, Spike notes.
-   Keep it under one screen.
-2. If the user stated a decision or preference in chat, add it to the
-   Decisions log in docs/PROJECT.md with a label and date.
+1. Update `docs/PROJECT.md` active decisions/deviations (dated entries only
+   for decisions that still apply) and keep it concise.
+2. Update `docs/ASSETS.md` if served assets changed.
 3. List any deviations from the spec. Never deviate silently.
+4. Leave no raw assets, stale docs, or old naming in the working tree.
 
 ## Done for every unit
-Works at 1440px and 390px, no console errors, no layout shift.
+`pnpm lint`, `pnpm exec tsc --noEmit`, and `pnpm run build` pass; works at
+1440px and 390px (plus 375px/tablet spot checks) with no console errors and
+no layout shift; Lighthouse Accessibility/Best Practices/SEO remain
+100/100/100.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

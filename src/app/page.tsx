@@ -1,9 +1,5 @@
-import { VesperaExperience } from "@/components/experience/VesperaExperience";
+import { CinematicEntry } from "@/components/entry/cinematic-entry";
 
 export default function Home() {
-  return (
-    <main className="relative bg-obsidian">
-      <VesperaExperience />
-    </main>
-  );
+  return <CinematicEntry />;
 }

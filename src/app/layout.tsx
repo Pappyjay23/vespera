@@ -1,34 +1,42 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Manrope } from "next/font/google";
-import "lenis/dist/lenis.css";
+import { Bodoni_Moda, JetBrains_Mono, Manrope } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const bodoni = Bodoni_Moda({
-  variable: "--font-bodoni",
+  variable: "--font-bodoni-face",
   subsets: ["latin"],
   style: ["normal", "italic"],
   display: "swap",
 });
 
 const manrope = Manrope({
-  variable: "--font-manrope",
+  variable: "--font-manrope-face",
   subsets: ["latin"],
   display: "swap",
 });
 
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jetbrains-face",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const entryBoot = `(function(){try{var root=document.documentElement;var mode="hero";try{var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;var seen=false;try{seen=sessionStorage.getItem("vespera.entry.seen")==="1";}catch(e){}var hash=window.location.hash&&window.location.hash!=="#";mode=reduced||seen||hash?"hero":"film";}catch(e){mode="hero";}root.dataset.entry=mode;if(mode==="film"){var link=document.createElement("link");link.rel="preload";link.as="image";link.href="/entry/01-out-of-shadow-2k.jpg";link.fetchPriority="high";document.head.appendChild(link);}}catch(e){document.documentElement.dataset.entry="hero";}})();`;
+
 export const metadata: Metadata = {
-  title: "VESPERA UNO — Quiet Magnetism",
+  title: "VESPERA — Eau de Parfum No. 01",
   description:
-    "An evening smoky-amber eau de parfum. Bergamot, Florentine iris, smoked amber resin. A presence that lingers.",
+    "Subtlety that commands the room. Calabrian bergamot, dark Florentine iris, and smoked amber resin—crafted to linger long after you leave.",
   applicationName: "VESPERA",
   appleWebApp: {
-    title: "VESPERA UNO",
+    title: "VESPERA",
     statusBarStyle: "black-translucent",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B0909",
+  themeColor: "#0B0A0C",
   colorScheme: "dark",
 };
 
@@ -36,9 +44,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${bodoni.variable} ${manrope.variable} h-full`}
+      suppressHydrationWarning
+      className={`group scheme-dark h-full max-w-full overflow-x-clip bg-obsidian-deep text-on-surface [scrollbar-color:var(--color-primary)_var(--color-obsidian-deep)] scrollbar-gutter-stable ${bodoni.variable} ${manrope.variable} ${jetbrains.variable}`}
     >
-      <body className="min-h-full bg-obsidian font-sans text-ink antialiased">
+      <body className="min-h-svh max-w-full overflow-x-clip bg-obsidian-deep font-manrope text-on-surface antialiased [-webkit-tap-highlight-color:transparent] selection:bg-primary selection:text-on-primary">
+        <Script
+          id="entry-boot"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: entryBoot }}
+        />
         {children}
       </body>
     </html>
