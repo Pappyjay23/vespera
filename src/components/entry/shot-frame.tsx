@@ -53,7 +53,7 @@ export function ShotBackdrop({
           alt=""
           fill
           sizes="100vw"
-          quality={85}
+          unoptimized
           preload={first}
           loading={first ? undefined : "eager"}
           className="object-cover"
@@ -120,7 +120,7 @@ function Body({ children }: { children: React.ReactNode }) {
   return (
     <p
       data-copy-line
-      className="overflow-hidden font-manrope text-sm/[22px] font-normal tracking-[0.15px] text-pretty text-on-surface-variant opacity-0"
+      className="overflow-hidden font-manrope text-[13px]/[22px] font-normal tracking-[0.15px] text-pretty text-on-surface-variant opacity-0"
     >
       <span data-copy-inner className="block">
         {children}

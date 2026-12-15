@@ -37,8 +37,9 @@ land on the settled hero.
 
 - `src/app` — route, layout, design tokens, icon
 - `src/components/entry` — film, header, Stitch hero, cursor, smoke, grain
+- `src/components/discovery` — pinned/stacked Olfactory Pyramid story
 - `src/components/shared` — shared icons
-- `src/lib` — content, entry state, GSAP setup, media hooks, soundscape
+- `src/lib` — content, entry state, GSAP setup, media hooks, soundscape, preload
 - `public/` — served image assets (`entry/`, `discovery/`)
 - `docs/` — [PROJECT.md](docs/PROJECT.md) (decisions + standards) and
   [ASSETS.md](docs/ASSETS.md) (current served assets)

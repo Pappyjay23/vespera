@@ -12,23 +12,33 @@ committed (`raw-assets/` is gitignored).
 | 03 — The Craft | `03-the-craft-2k.jpg` | 2688×1512 | Flow Keep-HD frame |
 | Hero flacon | `hero-flacon-portrait.jpg` | 896×1200 | Stitch `vespera_master_bottle_34.jpg` portrait |
 
-- Next/Image serves q85 for film backdrops and q88 for the hero portrait.
-- Hero card is 288px below `sm` and 320px from `sm`; DPR 2 selects a 640w
-  candidate, covering the 320×427 card at 2× with room for the ±6/4px
-  pointer parallax.
+- Film frames render `unoptimized` straight from `/entry/` (31 KB + 160 KB +
+  149 KB ≈ 340 KB total) so the boot preload URLs are the exact URLs the
+  film requests. On a film visit the boot script preloads all three: 01 high
+  priority, 02–03 low priority; 02–03 are decode-warmed while 01 plays.
+  Replays preload the three frames on Replay hover/focus/click. Session-seen
+  and reduced-motion visits load no film frames.
+- Hero portrait uses Next/Image q88 with `preload` (optimized `/_next/image`
+  preload link in the SSR head). DPR 2 selects a 640w candidate, covering the
+  320×427 card at 2× with room for the ±6/4px pointer parallax.
 - Film frames are 2K masters (4K film stills remain a later pass). 03 is the
   sharpness test under its 1.16 → 1.22 fade push.
-- Runtime loading: the hero portrait is preloaded via Next/Image. The inline
-  boot script preloads `01-out-of-shadow-2k.jpg` only when the film will
-  play; 02–03 load when the film mounts. A session-stored entry skips the
-  film; reduced motion opens the static hero without film images.
 
 ## Discovery (`public/discovery/`)
 
-To be populated when the Olfactory Pyramid section is implemented: three
-16:9 botanical plates from Stitch (Top: bergamot/peppercorn; Heart:
-iris/saffron; Base: amber/oud), served at their native 1376×768 and swapped
-for HD Flow renders later.
+| Use | Served file | Size | Notes |
+|---|---|---|---|
+| 01 — Top Notes | `note-top.jpg` | 1376×768 | bergamot + pink peppercorn plate |
+| 02 — Heart Notes | `note-heart.jpg` | 1376×768 | iris + saffron plate |
+| 03 — Base Notes | `note-base.jpg` | 1376×768 | amber resin + oud plate |
+
+- Served via Next/Image q85 from the native 1376×768 Stitch plates (HD Flow
+  swaps remain a later pass).
+- Loading is deprioritized so entrance imagery wins on slow networks:
+  desktop pinned plates are `fetchPriority="low"` (eager to avoid LCP
+  warnings when the handoff reveals act 01); mobile stacked cards are
+  `loading="lazy"` + `fetchPriority="low"`.
+- The anchored flacon reuses `hero-flacon-portrait.jpg`.
 
 ## Brand icon
 

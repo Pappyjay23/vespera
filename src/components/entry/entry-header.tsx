@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import type { RefObject } from "react";
 import { chapterLabels } from "@/lib/entry-content";
 import type { EntryMode } from "@/lib/entry-state";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { useReducedMotion } from "@/lib/media";
+import { preloadFilmFrames } from "@/lib/preload";
 import {
   Monogram,
   ReplayIcon,
@@ -61,10 +62,48 @@ export function EntryHeader({
   skipRef?: RefObject<HTMLButtonElement | null>;
 }) {
   const headerRef = useRef<HTMLElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
   const filmSlotRef = useRef<HTMLDivElement>(null);
   const heroSlotRef = useRef<HTMLDivElement>(null);
   const prevEntryRef = useRef<EntryMode | null>(null);
   const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    const backdrop = backdropRef.current;
+    if (!backdrop) return;
+
+    let visible: boolean | null = null;
+    let tween: gsap.core.Tween | null = null;
+
+    const apply = (on: boolean) => {
+      if (on === visible) return;
+      visible = on;
+      tween?.kill();
+      if (
+        reducedMotion ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        gsap.set(backdrop, { opacity: on ? 1 : 0 });
+        return;
+      }
+      tween = gsap.to(backdrop, {
+        opacity: on ? 1 : 0,
+        duration: 0.35,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
+    };
+
+    const onScroll = () => apply(window.scrollY > 16);
+
+    apply(window.scrollY > 16);
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      tween?.kill();
+    };
+  }, [reducedMotion]);
 
   useGSAP(
     () => {
@@ -207,7 +246,11 @@ export function EntryHeader({
         gsap.set(targets, { clearProps: "opacity,visibility,transform" });
       };
     },
-    { scope: headerRef, dependencies: [entry, reducedMotion] }
+    {
+      scope: headerRef,
+      dependencies: [entry, reducedMotion],
+      revertOnUpdate: true,
+    }
   );
 
   return (
@@ -215,6 +258,11 @@ export function EntryHeader({
       ref={headerRef}
       className="fixed inset-x-0 top-0 z-50 flex h-16 items-center bg-transparent md:h-24"
     >
+      <div
+        ref={backdropRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 border-b border-outline-variant/30 bg-obsidian-deep/70 opacity-0 backdrop-blur-md"
+      />
       <div className="relative mx-auto flex h-full w-full max-w-7xl items-center justify-between px-6 md:px-12">
         <span className="flex items-center gap-2 text-on-surface">
           <Monogram className="size-5 shrink-0 text-primary" />
@@ -274,10 +322,12 @@ export function EntryHeader({
                   <button
                     type="button"
                     onClick={onReplay}
+                    onPointerEnter={preloadFilmFrames}
+                    onFocus={preloadFilmFrames}
                     className={`inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-full border border-outline-variant px-4 py-1 text-on-surface transition-colors duration-200 ease-out hover:border-primary hover:text-primary md:min-h-9 ${focusRing}`}
                   >
                     <ReplayIcon className="size-3.5" />
-                    <span className="font-manrope text-[11px]/[16px] font-medium tracking-[1.8px] uppercase">
+                    <span className="font-manrope text-[10px] md:text-[11px]/[16px] font-medium tracking-[1.8px] uppercase">
                       Replay Film
                     </span>
                   </button>

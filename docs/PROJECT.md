@@ -86,39 +86,48 @@ shop. No payment, inventory, or checkout.
 - Header: one transparent height (96 desktop / 64 mobile), wordmark
   persistent; film→hero swaps film controls out while chapter labels mask
   rise and Sound/Replay fade up; Replay masks hero labels out before film
-  controls enter.
+  controls enter. A frosted backdrop layer (`bg-obsidian-deep/70
+  backdrop-blur-md` + `border-outline-variant/30` hairline) fades in by
+  opacity once the page scrolls past ~16px; transparent at top/film;
+  instant toggle in reduced motion.
 
-### 3. Next — Discovery: “The Unsealing: Three Chambers of Sillage”
-Starting from Stitch’s discovery screen (anchored flacon with shifting
-rim-light and telemetry, selector pills, Top/Heart/Base chamber cards with
-16:9 botanical plates behind dual smoked-glass shutters, copy, chips):
-- Pinned desktop scroll story: hero copy clears, the same flacon glides
-  from hero centre to the left examination stage, discovery title enters,
-  then three scroll acts unseal Top → Heart → Base while rim-light shifts
-  twilight gold → oxblood → warm amber and telemetry/time updates.
-- Pills jump to acts; Toggle Shutters re-seals/re-opens the active chamber;
-  active plate gets a fine-pointer radial spotlight. Lenis smooth scroll on
-  desktop non-reduced; native elsewhere.
-- Mobile: no pin — sticky compact flacon/rim-light/telemetry strip above
-  stacked auto-unsealing chamber cards.
-- Reduced motion: static stacked discovery, all chambers open.
-- Copy from Stitch discovery (cleaned); three Stitch botanical plates
-  (1376×768) used now, HD Flow swaps later.
-- Header: frosted backdrop layer (`bg-obsidian-deep/70 backdrop-blur-md`,
-  hairline) fades in by opacity after ~16px scroll; transparent at top/film.
+### 3. Discovery — “The Unsealing: Three Chambers of Sillage”
+- Pinned desktop story (fine pointer, ≥1280×760, non-reduced): on scroll
+  the hero copy clears, the same flacon glides from hero centre to the left
+  examination stage while the discovery eyebrow/title/intro enter; three
+  scrubbed scroll acts then unseal Top → Heart → Base through dual
+  smoked-glass shutters while the anchored flacon’s rim-light shifts
+  twilight gold → oxblood → warm amber and telemetry/time/pills update.
+- Pills jump to acts (keyboard arrows/Home/End) and Toggle Shutters
+  re-seals/re-opens the active chamber; the active plate gets a fine-pointer
+  radial spotlight. Lenis smooth scroll runs on desktop non-reduced only;
+  native elsewhere. ScrollTrigger is scrubbed, reversible, no snap/hijack.
+- Mobile / below-pin sizes: stacked discovery — header, sticky compact
+  flacon/rim-light/telemetry strip with pills, three chamber cards whose
+  shutters unseal on scroll (tappable Toggle Shutters, spotlight).
+- Reduced motion: static stacked discovery, all chambers open, no Shutters.
+- Hero smoke pauses while the hero is scrolled off the top; custom cursor
+  continues globally.
+- Copy from Stitch discovery (encoding cleaned); three Stitch botanical
+  plates (1376×768) served under `public/discovery/`.
 
 ## Active decisions
 - **2026-12-15 — Styling & naming:** `globals.css` is colours + fonts only;
   all styling is canonical Tailwind utilities in kebab-case JSX files; raw
   assets never committed; docs trimmed to PROJECT + ASSETS + README + AGENTS.
-- **2026-12-15 — Entry motion:** curtain rejected; light-bridge fade kept;
-  two-layer film backdrop/copy; SplitText word/letter masks; header
-  enter/exit polish; custom cursor + smoke trail/pulse (see Visual system).
+- **2026-12-15 — Entry motion & loading:** curtain rejected; light-bridge
+  fade kept; two-layer film backdrop/copy; SplitText word/letter masks;
+  header enter/exit polish; custom cursor + smoke trail/pulse. Film frames
+  serve unoptimized raw so boot preloads (01 high, 02–03 low) hit the exact
+  URLs; 02–03 decode-warm while 01 plays; Replay hover/focus/click preloads;
+  discovery plates are low-priority/lazy so entrance media wins on slow
+  networks.
 - **2026-12-15 — Assets:** film 02 is the low-tilt frame; 01/03 Keep-HD;
-  hero is the Stitch portrait; 4K film stills remain a later pass.
-- **2026-12-15 — Discovery direction approved:** pinned hero→discovery
-  handoff + 3 scroll acts, Lenis desktop, Stitch copy + existing 1376×768
-  plates, mobile sticky stage strip, pills + Toggle Shutters interactive.
+  hero is the Stitch portrait; discovery uses Stitch 1376×768 plates; 4K
+  film/discovery stills remain a later pass.
+- **2026-12-15 — Discovery implemented:** pinned hero→discovery handoff +
+  3 scroll acts, Lenis desktop, Stitch copy, mobile sticky stage strip,
+  pills + Toggle Shutters interactive, header scroll blur live.
 - **Earlier canon:** Eau de Parfum No. 01 supersedes Extrait 32% / “UNO”
   copy; the earlier full-bleed environmental hero is retired in favour of
   the Stitch framed portrait card.

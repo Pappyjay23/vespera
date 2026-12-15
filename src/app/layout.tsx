@@ -22,7 +22,7 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
-const entryBoot = `(function(){try{var root=document.documentElement;var mode="hero";try{var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;var seen=false;try{seen=sessionStorage.getItem("vespera.entry.seen")==="1";}catch(e){}var hash=window.location.hash&&window.location.hash!=="#";mode=reduced||seen||hash?"hero":"film";}catch(e){mode="hero";}root.dataset.entry=mode;if(mode==="film"){var link=document.createElement("link");link.rel="preload";link.as="image";link.href="/entry/01-out-of-shadow-2k.jpg";link.fetchPriority="high";document.head.appendChild(link);}}catch(e){document.documentElement.dataset.entry="hero";}})();`;
+const entryBoot = `(function(){try{var root=document.documentElement;var mode="hero";try{var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;var seen=false;try{seen=sessionStorage.getItem("vespera.entry.seen")==="1";}catch(e){}var hash=window.location.hash&&window.location.hash!=="#";mode=reduced||seen||hash?"hero":"film";}catch(e){mode="hero";}root.dataset.entry=mode;if(mode==="film"){var frames=[["/entry/01-out-of-shadow-2k.jpg","high"],["/entry/02-low-tilt.jpg","low"],["/entry/03-the-craft-2k.jpg","low"]];for(var i=0;i<frames.length;i++){var link=document.createElement("link");link.rel="preload";link.as="image";link.href=frames[i][0];link.setAttribute("fetchpriority",frames[i][1]);document.head.appendChild(link);}}}catch(e){document.documentElement.dataset.entry="hero";}})();`;
 
 export const metadata: Metadata = {
   title: "VESPERA — Eau de Parfum No. 01",
@@ -45,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`group scheme-dark h-full max-w-full overflow-x-clip bg-obsidian-deep text-on-surface [scrollbar-color:var(--color-primary)_var(--color-obsidian-deep)] scrollbar-gutter-stable ${bodoni.variable} ${manrope.variable} ${jetbrains.variable}`}
+      className={`group scheme-dark h-full max-w-full overflow-x-clip bg-obsidian-deep text-on-surface [scrollbar-color:var(--color-primary)_var(--color-obsidian-deep)] scrollbar-gutter-stable scrollbar-thin ${bodoni.variable} ${manrope.variable} ${jetbrains.variable}`}
     >
       <body className="min-h-svh max-w-full overflow-x-clip bg-obsidian-deep font-manrope text-on-surface antialiased [-webkit-tap-highlight-color:transparent] selection:bg-primary selection:text-on-primary">
         <Script

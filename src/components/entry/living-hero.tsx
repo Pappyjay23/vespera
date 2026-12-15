@@ -12,9 +12,11 @@ import { ArrowDownIcon } from "@/components/shared/icons";
 
 export function LivingHero({
   active,
+  smokeActive = true,
   headingRef,
 }: {
   active: boolean;
+  smokeActive?: boolean;
   headingRef: RefObject<HTMLHeadingElement | null>;
 }) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -123,7 +125,11 @@ export function LivingHero({
         gsap.set(targets, { clearProps: "opacity,visibility,transform" });
       };
     },
-    { scope: sectionRef, dependencies: [active, reducedMotion] }
+    {
+      scope: sectionRef,
+      dependencies: [active, reducedMotion],
+      revertOnUpdate: true,
+    }
   );
 
   useEffect(() => {
@@ -173,19 +179,24 @@ export function LivingHero({
   return (
     <section
       ref={sectionRef}
+      data-hero-section
       aria-labelledby="hero-heading"
       className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden border-b border-outline-variant/30 bg-obsidian-deep px-6 py-20 md:px-12 lg:min-h-[max(100svh,864px)]"
     >
       <div
         ref={spotlightRef}
+        data-hero-spotlight
         aria-hidden="true"
         className="pointer-events-none absolute top-0 left-1/2 h-170 w-[min(520px,80vw)] -translate-x-1/2 bg-radial-[at_50%_0%] from-primary/24 from-0% via-twilight-gold/8 via-45% to-transparent to-75% opacity-80"
       />
       <FilmGrain />
-      <CursorSmoke active={active} />
+      <CursorSmoke active={active && smokeActive} />
 
-      <div className="relative z-10 flex w-full flex-col items-center">
-        <div className="mb-8 flex items-center">
+      <div
+        data-hero-content
+        className="relative z-10 flex w-full flex-col items-center"
+      >
+        <div data-hero-badge className="mb-8 flex items-center">
           <span className="inline-flex items-center justify-center rounded-full border border-outline-variant bg-surface-container-low px-4 py-1 font-jetbrains text-[11px]/[16px] font-medium tracking-[1.8px] text-primary uppercase tabular-nums">
             <span className="inline-block overflow-hidden">
               <span data-hero-copy-inner className="block">
@@ -196,7 +207,10 @@ export function LivingHero({
         </div>
 
         <div className="grid w-full max-w-5xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          <div className="flex flex-col gap-4 text-left lg:col-span-4">
+          <div
+            data-hero-left
+            className="flex flex-col gap-4 text-left lg:col-span-4"
+          >
             <span className="inline-block overflow-hidden font-jetbrains text-[11px]/[16px] font-medium tracking-widest text-primary uppercase">
               <span data-hero-copy-inner className="block">
                 {heroContent.eyebrow}
@@ -247,7 +261,10 @@ export function LivingHero({
             </div>
           </div>
 
-          <div className="flex flex-col items-start gap-8 lg:col-span-4 lg:items-end">
+          <div
+            data-hero-right
+            className="flex flex-col items-start gap-8 lg:col-span-4 lg:items-end"
+          >
             {heroContent.specs.map((spec) => (
               <div
                 key={spec.label}

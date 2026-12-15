@@ -4,11 +4,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ENTRY_SESSION_KEY } from "@/lib/entry-content";
 import { setEntryState, useEntryState } from "@/lib/entry-state";
 import { useReducedMotion } from "@/lib/media";
+import { preloadFilmFrames } from "@/lib/preload";
 import { vesperaSound } from "@/lib/soundscape";
+import { DiscoveryStory } from "@/components/discovery/discovery-story";
 import { CustomCursor } from "./custom-cursor";
 import { EntryHeader } from "./entry-header";
 import { IntroSequence } from "./intro-sequence";
-import { LivingHero } from "./living-hero";
 
 export function CinematicEntry() {
   const { entry, film } = useEntryState();
@@ -62,6 +63,8 @@ export function CinematicEntry() {
     finishedRef.current = false;
     setSkipped(false);
     setRunId((id) => id + 1);
+    window.scrollTo(0, 0);
+    preloadFilmFrames();
     setEntryState({ entry: "film", film: true });
     vesperaSound.startFilm();
     requestAnimationFrame(() => {
@@ -125,7 +128,7 @@ export function CinematicEntry() {
       <CustomCursor />
 
       <main className="relative min-h-svh bg-obsidian-deep">
-        <LivingHero active={entry === "hero"} headingRef={headingRef} />
+        <DiscoveryStory active={entry === "hero"} headingRef={headingRef} />
 
         {film ? (
           <IntroSequence

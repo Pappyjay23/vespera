@@ -333,7 +333,11 @@ export function IntroSequence({
         gsap.set(root, { clearProps: "opacity,visibility" });
       };
     },
-    { scope: rootRef, dependencies: [runId, complete, reveal] }
+    {
+      scope: rootRef,
+      dependencies: [runId, complete, reveal],
+      revertOnUpdate: true,
+    }
   );
 
   useEffect(() => {
@@ -362,6 +366,14 @@ export function IntroSequence({
       const isMobile = window.matchMedia("(max-width: 767px)").matches;
       startedRef.current = true;
       timeline.timeScale(isMobile ? 1.2 : 1).play(0);
+
+      // Frames 02 and 03 are preloaded at low priority; warm their decode
+      // while frame 01 is on screen so the cuts stay smooth on slow devices.
+      for (const shot of introShots.slice(1)) {
+        const frame = new window.Image();
+        frame.src = shot.image;
+        void frame.decode?.().catch(() => undefined);
+      }
     };
 
     void start();
