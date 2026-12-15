@@ -6,6 +6,7 @@ import type { RefObject } from "react";
 import { heroContent } from "@/lib/entry-content";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { useMediaQuery, useReducedMotion } from "@/lib/media";
+import { navigateToSection } from "@/lib/navigation";
 import { CursorSmoke } from "./cursor-smoke";
 import { FilmGrain } from "./film-grain";
 import { ArrowDownIcon } from "@/components/shared/icons";
@@ -13,10 +14,12 @@ import { ArrowDownIcon } from "@/components/shared/icons";
 export function LivingHero({
   active,
   smokeActive = true,
+  ctaInteractive = true,
   headingRef,
 }: {
   active: boolean;
   smokeActive?: boolean;
+  ctaInteractive?: boolean;
   headingRef: RefObject<HTMLHeadingElement | null>;
 }) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -283,18 +286,24 @@ export function LivingHero({
               </div>
             ))}
 
-            <span
-              aria-disabled="true"
-              className="inline-block cursor-default overflow-hidden rounded-full"
+            <button
+              type="button"
+              onClick={() =>
+                navigateToSection({ section: "discovery" }, { reducedMotion })
+              }
+              tabIndex={ctaInteractive ? undefined : -1}
+              className={`group inline-block cursor-pointer overflow-hidden rounded-full focus-visible:ring-1 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-obsidian-deep focus-visible:outline-none ${
+                ctaInteractive ? "pointer-events-auto" : "pointer-events-none"
+              }`}
             >
               <span
                 data-hero-copy-inner
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-primary p-4 font-manrope text-xs/[18px] font-bold tracking-[1.4px] whitespace-nowrap text-on-primary uppercase"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-primary p-4 font-manrope text-xs/[18px] font-bold tracking-[1.4px] whitespace-nowrap text-on-primary uppercase transition-colors duration-200 ease-out group-hover:bg-primary-container"
               >
-                <ArrowDownIcon className="size-4" />
+                <ArrowDownIcon className="size-4 transition-transform duration-200 ease-out group-hover:translate-y-0.5" />
                 <span>{heroContent.cta}</span>
               </span>
-            </span>
+            </button>
           </div>
         </div>
       </div>

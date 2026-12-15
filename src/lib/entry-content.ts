@@ -44,10 +44,55 @@ export const sequenceSteps = [
   { id: "04", label: "Vespera" },
 ] as const;
 
-export const chapterLabels = [
-  "The Flacon",
-  "Olfactory Pyramid",
-  "The Craft",
+export type ChapterLink = {
+  id: "flacon" | "olfactory-pyramid" | "craft";
+  numeral: string;
+  label: string;
+  kicker: string;
+  previewKicker: string;
+  image: string;
+  alt: string;
+  enabled: boolean;
+  target:
+    | { section: "hero" }
+    | { section: "discovery"; act?: number }
+    | { section: "craft" };
+};
+
+export const chapterLinks: readonly ChapterLink[] = [
+  {
+    id: "flacon",
+    numeral: "01",
+    label: "The Flacon",
+    kicker: "Eau de Parfum · No. 01",
+    previewKicker: "Eau de Parfum",
+    image: "/entry/hero-flacon-portrait.jpg",
+    alt: "Vespera smoked-obsidian glass flacon in a dark studio",
+    enabled: true,
+    target: { section: "hero" },
+  },
+  {
+    id: "olfactory-pyramid",
+    numeral: "02",
+    label: "Olfactory Pyramid",
+    kicker: "Three Chambers of Sillage",
+    previewKicker: "Three Chambers",
+    image: "/discovery/note-top.jpg",
+    alt: "Calabrian bergamot zest and crushed pink peppercorn in twilight light",
+    enabled: true,
+    target: { section: "discovery" },
+  },
+  {
+    id: "craft",
+    numeral: "03",
+    label: "The Craft",
+    kicker: "Composed to Linger",
+    previewKicker: "Composed to Linger",
+    image: "/entry/03-the-craft-2k.jpg",
+    alt: "Macro detail of the Vespera flacon and brass cap",
+    enabled: false,
+    target: { section: "craft" },
+  },
 ] as const;
 
 export const heroContent = {

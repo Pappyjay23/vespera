@@ -53,7 +53,8 @@ export function DesktopDiscovery({
             </span>
             <h2
               id="discovery-heading"
-              className="font-bodoni text-4xl/[54px] font-normal tracking-[-0.75px] text-balance text-on-surface"
+              tabIndex={-1}
+              className="font-bodoni text-4xl/[54px] font-normal tracking-[-0.75px] text-balance text-on-surface focus:outline-none"
             >
               <span className="block overflow-hidden">
                 <span data-disc-heading className="inline-block">

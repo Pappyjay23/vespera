@@ -263,7 +263,7 @@ export function StackedDiscovery({ active }: { active: boolean }) {
       ref={rootRef}
       id="discovery"
       aria-labelledby="discovery-heading"
-      className="relative bg-obsidian-deep py-20 md:py-24"
+      className="relative scroll-mt-16 bg-obsidian-deep py-20 md:scroll-mt-24 md:py-24"
     >
       <div className="mx-auto w-full max-w-5xl px-6 md:px-8">
         <header className="border-b border-outline-variant/40 pb-8">
@@ -272,7 +272,8 @@ export function StackedDiscovery({ active }: { active: boolean }) {
           </span>
           <h2
             id="discovery-heading"
-            className="mt-2 font-bodoni text-4xl/[42px] font-medium tracking-[-0.5px] text-balance text-on-surface md:text-5xl/[54px] md:tracking-[-0.75px]"
+            tabIndex={-1}
+            className="mt-2 font-bodoni text-4xl/[42px] font-medium tracking-[-0.5px] text-balance text-on-surface focus:outline-none md:text-5xl/[54px] md:tracking-[-0.75px]"
           >
             {discoveryIntro.heading}
           </h2>

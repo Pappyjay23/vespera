@@ -6,6 +6,7 @@ import type { RefObject } from "react";
 import { discoveryChambers } from "@/lib/discovery-content";
 import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
 import { useMediaQuery, useReducedMotion } from "@/lib/media";
+import { registerNavigationHandler } from "@/lib/navigation";
 import { LivingHero } from "@/components/entry/living-hero";
 import { DesktopDiscovery } from "./desktop-discovery";
 import { StackedDiscovery } from "./stacked-discovery";
@@ -506,6 +507,31 @@ export function DiscoveryStory({
     []
   );
 
+  useEffect(() => {
+    if (!active) return;
+
+    return registerNavigationHandler((target) => {
+      if (target.section === "hero") {
+        if (!pinned) return false;
+        const lenis = lenisRef.current;
+        if (lenis) {
+          lenis.scrollTo(0, { duration: 1.4 });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        return true;
+      }
+
+      if (target.section === "discovery") {
+        if (!pinned) return false;
+        scrollToAct(target.act ?? 0);
+        return true;
+      }
+
+      return false;
+    });
+  }, [active, pinned, scrollToAct]);
+
   const toggleShutters = useCallback(() => {
     const stage = stageRef.current;
     if (!stage) return;
@@ -580,6 +606,7 @@ export function DiscoveryStory({
         <LivingHero
           active={active}
           smokeActive={atTop}
+          ctaInteractive={!pinned || atTop}
           headingRef={headingRef}
         />
       </div>

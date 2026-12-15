@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
-import { chapterLabels } from "@/lib/entry-content";
+import { chapterLinks } from "@/lib/entry-content";
 import type { EntryMode } from "@/lib/entry-state";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { useReducedMotion } from "@/lib/media";
+import { navigateToSection, type NavigationTarget } from "@/lib/navigation";
 import { preloadFilmFrames } from "@/lib/preload";
+import { DesktopNavPreview } from "./desktop-nav-preview";
+import { MobileMenu } from "./mobile-menu";
 import {
   Monogram,
   ReplayIcon,
@@ -44,6 +47,72 @@ function SoundToggle({
   );
 }
 
+function MenuTrigger({
+  open,
+  onToggle,
+  reducedMotion,
+  buttonRef,
+}: {
+  open: boolean;
+  onToggle: () => void;
+  reducedMotion: boolean;
+  buttonRef: RefObject<HTMLButtonElement | null>;
+}) {
+  const topLineRef = useRef<HTMLSpanElement>(null);
+  const bottomLineRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const top = topLineRef.current;
+    const bottom = bottomLineRef.current;
+    if (!top || !bottom) return;
+
+    const reduced =
+      reducedMotion ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const duration = reduced ? 0 : 0.35;
+    const ease = "power3.out";
+
+    gsap.to(top, {
+      y: open ? 3.5 : 0,
+      rotate: open ? 45 : 0,
+      duration,
+      ease,
+      overwrite: "auto",
+    });
+    gsap.to(bottom, {
+      y: open ? -3.5 : 0,
+      rotate: open ? -45 : 0,
+      duration,
+      ease,
+      overwrite: "auto",
+    });
+
+    return () => {
+      gsap.killTweensOf([top, bottom]);
+    };
+  }, [open, reducedMotion]);
+
+  return (
+    <button
+      ref={buttonRef}
+      type="button"
+      onClick={onToggle}
+      aria-expanded={open}
+      aria-controls="site-menu"
+      aria-label={open ? "Close menu" : "Open menu"}
+      className={`inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-outline-variant text-primary transition-colors duration-200 ease-out hover:border-primary lg:hidden ${focusRing}`}
+    >
+      <span
+        aria-hidden="true"
+        className="flex size-4 flex-col items-center justify-center gap-1.5"
+      >
+        <span ref={topLineRef} className="block h-px w-4 bg-current" />
+        <span ref={bottomLineRef} className="block h-px w-4 bg-current" />
+      </span>
+    </button>
+  );
+}
+
 export function EntryHeader({
   entry,
   onSkip,
@@ -65,7 +134,13 @@ export function EntryHeader({
   const backdropRef = useRef<HTMLDivElement>(null);
   const filmSlotRef = useRef<HTMLDivElement>(null);
   const heroSlotRef = useRef<HTMLDivElement>(null);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
+  const menuUnlockRef = useRef<(() => void) | null>(null);
   const prevEntryRef = useRef<EntryMode | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [previewId, setPreviewId] = useState<
+    (typeof chapterLinks)[number]["id"] | null
+  >(null);
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -253,90 +328,191 @@ export function EntryHeader({
     }
   );
 
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+
+  const handleNavigate = useCallback(
+    (target: NavigationTarget) => {
+      setPreviewId(null);
+      navigateToSection(target, { reducedMotion });
+    },
+    [reducedMotion]
+  );
+
+  const handleWordmark = useCallback(() => {
+    if (entry === "film") return;
+    if (menuOpen) {
+      setPreviewId(null);
+      menuUnlockRef.current?.();
+      setMenuOpen(false);
+      navigateToSection({ section: "hero" }, { reducedMotion });
+      return;
+    }
+    handleNavigate({ section: "hero" });
+  }, [entry, handleNavigate, menuOpen, reducedMotion]);
+
   return (
-    <header
-      ref={headerRef}
-      className="fixed inset-x-0 top-0 z-50 flex h-16 items-center bg-transparent md:h-24"
-    >
-      <div
-        ref={backdropRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 border-b border-outline-variant/30 bg-obsidian-deep/70 opacity-0 backdrop-blur-md"
-      />
-      <div className="relative mx-auto flex h-full w-full max-w-7xl items-center justify-between px-6 md:px-12">
-        <span className="flex items-center gap-2 text-on-surface">
-          <Monogram className="size-5 shrink-0 text-primary" />
-          <span className="font-bodoni text-base leading-6 font-medium tracking-widest uppercase">
-            Vespera
-          </span>
-        </span>
-
-        <div className="absolute inset-y-0 right-6 flex items-center md:right-12">
-          <div
-            ref={filmSlotRef}
-            data-slot="film"
-            className="invisible absolute top-1/2 right-0 w-max -translate-y-1/2 whitespace-nowrap group-data-[entry=film]:visible"
+    <>
+      <header
+        ref={headerRef}
+        className="fixed inset-x-0 top-0 z-50 flex h-16 items-center bg-transparent md:h-24"
+      >
+        <div
+          ref={backdropRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 border-b border-outline-variant/30 bg-obsidian-deep/70 opacity-0 backdrop-blur-md"
+        />
+        <div className="relative mx-auto flex h-full w-full max-w-7xl items-center justify-between px-6 md:px-12">
+          <button
+            type="button"
+            onClick={handleWordmark}
+            disabled={entry === "film"}
+            aria-label="Vespera — back to top"
+            className={`flex cursor-pointer items-center gap-2 rounded-xs text-on-surface transition-colors duration-200 ease-out hover:text-primary disabled:cursor-default disabled:hover:text-on-surface ${focusRing}`}
           >
-            <div className="flex items-center gap-2">
-              <div data-header-film-item className="inline-flex">
-                <SoundToggle soundOn={soundOn} onToggle={onToggleSound} />
+            <Monogram className="size-5 shrink-0 text-primary" />
+            <span className="font-bodoni text-base leading-6 font-medium tracking-widest uppercase">
+              Vespera
+            </span>
+          </button>
+
+          <div className="absolute inset-y-0 right-6 flex items-center md:right-12">
+            <div
+              ref={filmSlotRef}
+              data-slot="film"
+              className="invisible absolute top-1/2 right-0 w-max -translate-y-1/2 whitespace-nowrap group-data-[entry=film]:visible"
+            >
+              <div className="flex items-center gap-2">
+                <div data-header-film-item className="inline-flex">
+                  <SoundToggle soundOn={soundOn} onToggle={onToggleSound} />
+                </div>
+                <button
+                  ref={skipRef}
+                  type="button"
+                  data-header-film-item
+                  onClick={onSkip}
+                  className={`inline-flex min-h-11 cursor-pointer items-center font-jetbrains text-[11px]/[16px] font-medium tracking-[1.8px] text-on-surface-variant uppercase transition-colors duration-200 ease-out hover:text-primary ${focusRing}`}
+                >
+                  Skip Intro
+                </button>
               </div>
-              <button
-                ref={skipRef}
-                type="button"
-                data-header-film-item
-                onClick={onSkip}
-                className={`inline-flex min-h-11 cursor-pointer items-center font-jetbrains text-[11px]/[16px] font-medium tracking-[1.8px] text-on-surface-variant uppercase transition-colors duration-200 ease-out hover:text-primary ${focusRing}`}
-              >
-                Skip Intro
-              </button>
             </div>
-          </div>
 
-          <div
-            ref={heroSlotRef}
-            data-slot="hero"
-            className="visible absolute top-1/2 right-0 w-max -translate-y-1/2 whitespace-nowrap group-data-[entry=film]:invisible"
-          >
-            <div className="flex items-center gap-2">
-              <div className="mr-4 hidden items-center gap-8 lg:flex lg:gap-12">
-                {chapterLabels.map((label) => (
-                  <span
-                    key={label}
-                    className="inline-block overflow-hidden align-bottom"
-                  >
-                    <span
-                      data-header-nav
-                      className="inline-block font-manrope text-xs/[18px] font-medium tracking-[1.4px] text-on-surface-variant uppercase"
+            <div
+              ref={heroSlotRef}
+              data-slot="hero"
+              className="visible absolute top-1/2 right-0 w-max -translate-y-1/2 whitespace-nowrap group-data-[entry=film]:invisible"
+            >
+              <div className="flex items-center gap-2">
+                <div
+                  className="relative mr-4 hidden items-center gap-8 lg:flex lg:gap-12"
+                  onPointerLeave={() => setPreviewId(null)}
+                  onBlur={(event) => {
+                    if (
+                      !event.currentTarget.contains(
+                        event.relatedTarget as Node | null
+                      )
+                    ) {
+                      setPreviewId(null);
+                    }
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") setPreviewId(null);
+                  }}
+                >
+                  {chapterLinks.map((link) =>
+                    link.enabled ? (
+                      <button
+                        key={link.id}
+                        type="button"
+                        onClick={() => handleNavigate(link.target)}
+                        onPointerEnter={() => setPreviewId(link.id)}
+                        onFocus={() => setPreviewId(link.id)}
+                        className={`group block cursor-pointer rounded-xs ${focusRing}`}
+                      >
+                        <span className="block overflow-hidden">
+                          <span
+                            data-header-nav
+                            className="relative inline-block font-manrope text-xs/[18px] font-medium tracking-[1.4px] text-on-surface-variant uppercase transition-colors duration-200 ease-out after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 after:ease-out group-hover:text-on-surface group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100"
+                          >
+                            {link.label}
+                          </span>
+                        </span>
+                      </button>
+                    ) : (
+                      <span
+                        key={link.id}
+                        title="The Craft — coming soon"
+                        className="inline-flex items-baseline gap-1.5"
+                      >
+                        <span className="block overflow-hidden">
+                          <span
+                            data-header-nav
+                            className="inline-block font-manrope text-xs/[18px] font-medium tracking-[1.4px] text-outline uppercase"
+                          >
+                            {link.label}
+                          </span>
+                        </span>
+                        <span className="block overflow-hidden">
+                          <span
+                            data-header-nav
+                            className="inline-block font-jetbrains text-[9px]/[12px] font-medium tracking-[1.2px] text-outline uppercase"
+                          >
+                            Soon
+                          </span>
+                        </span>
+                      </span>
+                    )
+                  )}
+
+                  <DesktopNavPreview
+                    activeId={previewId}
+                    ready={entry === "hero"}
+                  />
+                </div>
+
+                <div data-header-controls className="flex items-center gap-2">
+                  <SoundToggle soundOn={soundOn} onToggle={onToggleSound} />
+
+                  {replayEnabled ? (
+                    <button
+                      type="button"
+                      onClick={onReplay}
+                      onPointerEnter={preloadFilmFrames}
+                      onFocus={preloadFilmFrames}
+                      className={`hidden min-h-9 cursor-pointer items-center gap-1 rounded-full border border-outline-variant px-4 py-1 text-on-surface transition-colors duration-200 ease-out hover:border-primary hover:text-primary lg:inline-flex ${focusRing}`}
                     >
-                      {label}
-                    </span>
-                  </span>
-                ))}
-              </div>
+                      <ReplayIcon className="size-3.5" />
+                      <span className="font-manrope text-[11px]/[16px] font-medium tracking-[1.8px] uppercase">
+                        Replay Film
+                      </span>
+                    </button>
+                  ) : null}
 
-              <div data-header-controls className="flex items-center gap-2">
-                <SoundToggle soundOn={soundOn} onToggle={onToggleSound} />
-
-                {replayEnabled ? (
-                  <button
-                    type="button"
-                    onClick={onReplay}
-                    onPointerEnter={preloadFilmFrames}
-                    onFocus={preloadFilmFrames}
-                    className={`inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-full border border-outline-variant px-4 py-1 text-on-surface transition-colors duration-200 ease-out hover:border-primary hover:text-primary md:min-h-9 ${focusRing}`}
-                  >
-                    <ReplayIcon className="size-3.5" />
-                    <span className="font-manrope text-[10px] md:text-[11px]/[16px] font-medium tracking-[1.8px] uppercase">
-                      Replay Film
-                    </span>
-                  </button>
-                ) : null}
+                  <MenuTrigger
+                    open={menuOpen}
+                    onToggle={() => {
+                      setPreviewId(null);
+                      setMenuOpen((open) => !open);
+                    }}
+                    reducedMotion={reducedMotion}
+                    buttonRef={menuTriggerRef}
+                  />
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
+
+      <MobileMenu
+        open={menuOpen}
+        onClose={closeMenu}
+        onReplay={onReplay}
+        replayEnabled={replayEnabled}
+        imagesReady={entry === "hero"}
+        triggerRef={menuTriggerRef}
+        unlockRef={menuUnlockRef}
+      />
+    </>
   );
 }

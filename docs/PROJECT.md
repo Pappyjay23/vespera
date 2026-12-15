@@ -75,21 +75,34 @@ shop. No payment, inventory, or checkout.
 - Obsidian stage, top-down spotlight cone, badge `Eau de Parfum · No. 01`
   top-centre, 12-column triptych: left editorial statement + “Vespera”,
   centred framed 3:4 portrait flacon (288px → 320px) with warm glow, right
-  Concentration `Eau de Parfum` / Longevity `12+ Hours` and the inert
-  “Explore the Fragrance Notes” Stitch pill.
+  Concentration `Eau de Parfum` / Longevity `12+ Hours` and the functional
+  “Explore the Fragrance Notes” Stitch pill (scrolls to discovery / Top Notes
+  on pinned desktop, discovery heading on stacked layouts; hidden from
+  pointer/tab while the pinned hero layer is scrolled off).
 - Mobile stacks badge → statement → card → specs → CTA; stage min-height
   `max(100svh, 864px)` at `lg` (Stitch 860 snapped to the 8px system).
 - Reveal: SplitText character rise on “Vespera” (`aria-label` on `h1`,
   visual chars hidden), masked line rises for the rest, spotlight sweep,
   card fade/scale; subtle desktop card parallax (±6/4px). No parent scale
   on text.
-- Header: one transparent height (96 desktop / 64 mobile), wordmark
-  persistent; film→hero swaps film controls out while chapter labels mask
-  rise and Sound/Replay fade up; Replay masks hero labels out before film
-  controls enter. A frosted backdrop layer (`bg-obsidian-deep/70
-  backdrop-blur-md` + `border-outline-variant/30` hairline) fades in by
-  opacity once the page scrolls past ~16px; transparent at top/film;
-  instant toggle in reduced motion.
+- Header: one transparent height (96 desktop / 64 mobile), wordmark button
+  (back to top, disabled during film); film→hero swaps film controls out
+  while chapter labels mask rise and Sound/Replay fade up; Replay masks hero
+  labels out before film controls enter. A frosted backdrop layer
+  (`bg-obsidian-deep/70 backdrop-blur-md` + `border-outline-variant/30`
+  hairline) fades in by opacity once the page scrolls past ~16px; transparent
+  at top/film; instant toggle in reduced motion.
+- Navigation: desktop inline links (`The Flacon` → back to top, `Olfactory
+  Pyramid` → discovery / Top act centre on pinned desktop) are real buttons
+  with a centred editorial image preview card on hover/focus; `The Craft`
+  stays a muted `Soon` placeholder until its section exists. Navigation uses
+  Lenis on pinned desktop and native smooth scroll elsewhere, jumps instantly
+  in reduced motion, and moves focus to the destination heading. Below `lg`
+  the inline nav and header Replay give way to a 44px brass-line Menu trigger
+  (morphing to an X) opening the full-screen GSAP “Index” overlay: numbered
+  Bodoni rows, static editorial thumbnails, hairlines, footer with Replay
+  Film, scroll lock + `main` inert, focus trap, Escape/close-on-desktop, and
+  an instant static open/close in reduced motion.
 
 ### 3. Discovery — “The Unsealing: Three Chambers of Sillage”
 - Pinned desktop story (fine pointer, ≥1280×760, non-reduced): on scroll
@@ -128,6 +141,10 @@ shop. No payment, inventory, or checkout.
 - **2026-12-15 — Discovery implemented:** pinned hero→discovery handoff +
   3 scroll acts, Lenis desktop, Stitch copy, mobile sticky stage strip,
   pills + Toggle Shutters interactive, header scroll blur live.
+- **2026-12-15 — Navigation pass:** header nav, hero CTA, and wordmark are
+  functional; desktop nav gets an anchored hover/focus preview card; below
+  `lg` Replay moves into the GSAP “Index” menu overlay; `The Craft` is a
+  non-navigating `Soon` placeholder until the section is built.
 - **Earlier canon:** Eau de Parfum No. 01 supersedes Extrait 32% / “UNO”
   copy; the earlier full-bleed environmental hero is retired in favour of
   the Stitch framed portrait card.
@@ -142,6 +159,10 @@ shop. No payment, inventory, or checkout.
   2×2 below `md`.
 - Custom cursor + smoke layer + periodic hero smoke pulse are additions not
   in Stitch.
+- Mobile header pairs Sound with a Menu trigger; Replay Film lives in the
+  Index overlay footer. Desktop nav adds an anchored preview card on
+  hover/focus beyond the minimal Stitch header. `The Craft` carries a `Soon`
+  marker until its section is built.
 - Film copy is decorative (`aria-hidden`); accessible narrative lives in
   hero, header, and discovery.
 - Video POC remains blocked on OpenCode API billing; the entry is stills
