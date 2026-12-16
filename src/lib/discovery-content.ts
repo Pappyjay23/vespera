@@ -17,10 +17,10 @@ export type DiscoveryChamber = {
 };
 
 export const discoveryIntro = {
-  eyebrow: "The Olfactory Pyramid",
-  heading: "Three Chambers of Sillage",
+  eyebrow: "The Scents",
+  heading: "How the Scent Unfolds",
   intro:
-    "Scroll or select any chamber to part the smoked-glass shutters and shift the studio rim-light across Vespera’s three temporal acts.",
+    "Vespera opens bright, softens into florals and settles into a warm, woody base. Choose a stage to see how it unfolds.",
 } as const;
 
 export const discoveryChambers: readonly DiscoveryChamber[] = [
@@ -30,17 +30,17 @@ export const discoveryChambers: readonly DiscoveryChamber[] = [
     tabLabel: "01 Top",
     stageName: "Top Notes",
     time: "0–15 Mins",
-    kicker: "First Impression",
+    kicker: "Bright Opening",
     titleLines: ["Calabrian Bergamot &", "Crushed Pink Peppercorn"],
     title: "Calabrian Bergamot & Crushed Pink Peppercorn",
-    body: "An electric twilight opening: cold-pressed Calabrian bergamot rind fractured by crushed pink peppercorn. Crisp, luminous, and restrained—inviting curiosity before the velvet core arrives.",
+    body: "A bright, crisp opening of Calabrian bergamot and pink peppercorn. Fresh and sparkling, it draws you in before the scent softens.",
     chips: [
       { label: "Calabrian Bergamot", primary: true },
       { label: "Pink Peppercorn" },
-      { label: "Twilight Neroli" },
+      { label: "Neroli" },
     ],
     image: "/discovery/note-top.jpg",
-    alt: "Macro still life of Calabrian bergamot zest and crushed pink peppercorns in cool twilight gold light",
+    alt: "Calabrian bergamot zest and pink peppercorn on dark slate in cool golden light",
     shutterNumber: "01",
   },
   {
@@ -49,17 +49,17 @@ export const discoveryChambers: readonly DiscoveryChamber[] = [
     tabLabel: "02 Heart",
     stageName: "Heart Notes",
     time: "15 Mins–3 Hrs",
-    kicker: "The Velvet Core",
-    titleLines: ["Dark Florentine Iris &", "Crimson Saffron"],
-    title: "Dark Florentine Iris & Crimson Saffron",
-    body: "As the citrus settles, Vespera deepens into nocturnal oxblood warmth: buttery Florentine iris pallida threaded with spiced crimson saffron for a tactile, skin-warming presence.",
+    kicker: "Soft Floral Heart",
+    titleLines: ["Florentine Iris &", "Saffron"],
+    title: "Florentine Iris & Saffron",
+    body: "As the citrus fades, Florentine iris and saffron bring a soft, warm floral heart that feels smooth and rich on skin.",
     chips: [
-      { label: "Dark Florentine Iris", primary: true },
-      { label: "Crimson Saffron" },
-      { label: "Velvet Orris" },
+      { label: "Florentine Iris", primary: true },
+      { label: "Saffron" },
+      { label: "Orris" },
     ],
     image: "/discovery/note-heart.jpg",
-    alt: "Macro still life of dark Florentine iris petals and crimson saffron threads in deep oxblood studio light",
+    alt: "Florentine iris petals and crimson saffron threads on dark slate",
     shutterNumber: "02",
   },
   {
@@ -68,17 +68,17 @@ export const discoveryChambers: readonly DiscoveryChamber[] = [
     tabLabel: "03 Base",
     stageName: "Base Notes",
     time: "3–12+ Hrs",
-    kicker: "The Lingering Trail",
+    kicker: "Warm Woody Base",
     titleLines: ["Smoked Amber Resin &", "Aged Oud Wood"],
     title: "Smoked Amber Resin & Aged Oud Wood",
-    body: "The unmistakable signature: golden smoked amber resin and charred aged oud wood that fuse with skin chemistry, leaving a quiet, magnetic sillage long after you leave the room.",
+    body: "Golden amber resin and aged oud wood settle into a warm, woody base that lingers for hours—leaving a quiet trail long after you leave.",
     chips: [
       { label: "Smoked Amber Resin", primary: true },
-      { label: "Aged Oud Wood" },
-      { label: "Labdanum" },
+      { label: "Aged Oud", primary: false },
+      { label: "Labdanum", primary: false },
     ],
     image: "/discovery/note-base.jpg",
-    alt: "Macro still life of golden smoked amber resin and charred aged oud wood on dark slate with drifting smoke",
+    alt: "Golden amber resin and aged oud wood on dark slate with drifting smoke",
     shutterNumber: "03",
   },
 ] as const;

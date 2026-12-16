@@ -404,12 +404,12 @@ export function MobileMenu({
           </nav>
 
           <div data-menu-footer className="mt-auto pt-10 opacity-0 md:pt-12">
-            <div className="flex items-center justify-between gap-4 border-t border-outline-variant/35 pt-5">
+            <div className="flex items-center justify-between gap-3 border-t border-outline-variant/35 pt-5">
               <div className="flex flex-col gap-1">
-                <span className="font-jetbrains text-[11px]/[16px] font-medium tracking-[1.8px] text-on-surface uppercase">
+                <span className="font-jetbrains text-[10px]/[14px] font-medium tracking-[1.5px] whitespace-nowrap text-on-surface uppercase sm:text-[11px]/[16px] sm:tracking-[1.8px]">
                   50 ML · Eau de Parfum
                 </span>
-                <span className="font-jetbrains text-[10px]/[14px] font-medium tracking-[1.6px] text-outline uppercase">
+                <span className="font-jetbrains text-[10px]/[14px] font-medium tracking-[1.5px] whitespace-nowrap text-outline uppercase sm:tracking-[1.6px]">
                   Vespera No. 01
                 </span>
               </div>
@@ -419,10 +419,10 @@ export function MobileMenu({
                   type="button"
                   data-menu-replay
                   onClick={handleReplay}
-                  className={`inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-outline-variant px-4 py-1 text-on-surface transition-colors duration-200 ease-out hover:border-primary hover:text-primary ${focusRing}`}
+                  className={`inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-outline-variant px-3 py-1 text-on-surface transition-colors duration-200 ease-out hover:border-primary hover:text-primary sm:px-4 ${focusRing}`}
                 >
                   <ReplayIcon className="size-3.5" />
-                  <span className="font-manrope text-[11px]/[16px] font-medium tracking-[1.8px] uppercase">
+                  <span className="font-manrope text-[10px]/[16px] font-medium tracking-[1.5px] uppercase sm:text-[11px]/[16px] sm:tracking-[1.8px]">
                     Replay Film
                   </span>
                 </button>

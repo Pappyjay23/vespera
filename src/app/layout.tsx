@@ -27,7 +27,7 @@ const entryBoot = `(function(){try{var root=document.documentElement;var mode="h
 export const metadata: Metadata = {
   title: "VESPERA — Eau de Parfum No. 01",
   description:
-    "Subtlety that commands the room. Calabrian bergamot, dark Florentine iris, and smoked amber resin—crafted to linger long after you leave.",
+    "Subtlety that commands the room. A warm, woody eau de parfum with bergamot, pink peppercorn, iris, saffron and aged oud.",
   applicationName: "VESPERA",
   appleWebApp: {
     title: "VESPERA",

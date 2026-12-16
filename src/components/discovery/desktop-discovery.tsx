@@ -124,7 +124,7 @@ export function DesktopDiscovery({
 
                   <div
                     role="tablist"
-                    aria-label="Olfactory chambers"
+                    aria-label="Scent notes"
                     className="mt-4 grid grid-cols-3 gap-2"
                     onKeyDown={(event) => {
                       let next = activeAct;
@@ -224,10 +224,10 @@ export function DesktopDiscovery({
                       <button
                         type="button"
                         onClick={onToggleShutters}
-                        aria-label={`Toggle shutters for ${chamber.stageName}`}
+                        aria-label={`Show / Hide Image for ${chamber.stageName}`}
                         className={`inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border border-outline-variant px-4 py-1 font-jetbrains text-[11px]/[16px] font-medium tracking-[1.8px] text-on-surface-variant uppercase transition-colors duration-200 ease-out hover:border-primary hover:text-primary ${focusRing}`}
                       >
-                        Toggle Shutters
+                        Show / Hide Image
                       </button>
                     </header>
 

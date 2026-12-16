@@ -441,7 +441,7 @@ export function EntryHeader({
                     ) : (
                       <span
                         key={link.id}
-                        title="The Craft — coming soon"
+                        title={`${link.label} — coming soon`}
                         className="inline-flex items-baseline gap-1.5"
                       >
                         <span className="block overflow-hidden">

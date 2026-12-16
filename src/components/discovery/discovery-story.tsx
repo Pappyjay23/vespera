@@ -6,7 +6,7 @@ import type { RefObject } from "react";
 import { discoveryChambers } from "@/lib/discovery-content";
 import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
 import { useMediaQuery, useReducedMotion } from "@/lib/media";
-import { registerNavigationHandler } from "@/lib/navigation";
+import { registerLenis, registerNavigationHandler } from "@/lib/navigation";
 import { LivingHero } from "@/components/entry/living-hero";
 import { DesktopDiscovery } from "./desktop-discovery";
 import { StackedDiscovery } from "./stacked-discovery";
@@ -73,6 +73,7 @@ export function DiscoveryStory({
       smoothWheel: true,
     });
     lenisRef.current = lenis;
+    const unregisterLenis = registerLenis(lenis);
 
     const onLenisScroll = () => ScrollTrigger.update();
     lenis.on("scroll", onLenisScroll);
@@ -90,6 +91,7 @@ export function DiscoveryStory({
       lenis.off("scroll", onLenisScroll);
       gsap.ticker.remove(tick);
       gsap.ticker.lagSmoothing(500, 33);
+      unregisterLenis();
       lenis.destroy();
       lenisRef.current = null;
     };

@@ -1,19 +1,33 @@
-export type SectionId = "hero" | "discovery" | "craft";
+import type Lenis from "lenis";
+
+export type SectionId = "hero" | "discovery" | "making";
 
 export type NavigationTarget =
   | { section: "hero" }
   | { section: "discovery"; act?: number }
-  | { section: "craft" };
+  | { section: "making" };
 
 type NavigationHandler = (target: NavigationTarget) => boolean;
 
 let handler: NavigationHandler | null = null;
+let lenisInstance: Lenis | null = null;
 
 export function registerNavigationHandler(next: NavigationHandler) {
   handler = next;
   return () => {
     if (handler === next) handler = null;
   };
+}
+
+export function registerLenis(instance: Lenis) {
+  lenisInstance = instance;
+  return () => {
+    if (lenisInstance === instance) lenisInstance = null;
+  };
+}
+
+export function getLenis() {
+  return lenisInstance;
 }
 
 const stackedChamberIds = [
@@ -35,13 +49,22 @@ function focusHeading(section: SectionId) {
       ? "#hero-heading"
       : section === "discovery"
         ? "#discovery-heading"
-        : null;
-  if (!selector) return;
+        : "#making-heading";
 
   requestAnimationFrame(() => {
     const heading = document.querySelector<HTMLElement>(selector);
     heading?.focus({ preventScroll: true });
   });
+}
+
+function anchorDocumentTop(element: HTMLElement) {
+  const spacer = element.closest<HTMLElement>(".pin-spacer");
+  const anchor = spacer ?? element;
+  const margin = Number.parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
+  return Math.max(
+    0,
+    anchor.getBoundingClientRect().top + window.scrollY - margin
+  );
 }
 
 export function navigateToSection(
@@ -57,18 +80,24 @@ export function navigateToSection(
   if (!handled) {
     if (target.section === "hero") {
       window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    } else if (target.section === "making") {
+      const element = document.querySelector<HTMLElement>("#making");
+      if (!element) return;
+      const top = anchorDocumentTop(element);
+      const lenis = getLenis();
+      if (lenis && !reduced) {
+        lenis.scrollTo(top, { duration: 1.4 });
+      } else {
+        window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
+      }
     } else {
       let selector: string | null = null;
 
-      if (target.section === "discovery") {
-        if (typeof target.act === "number") {
-          const id = stackedChamberIds[target.act];
-          selector = id && document.getElementById(id) ? `#${id}` : "#discovery";
-        } else {
-          selector = "#discovery";
-        }
-      } else if (target.section === "craft") {
-        selector = "#craft";
+      if (typeof target.act === "number") {
+        const id = stackedChamberIds[target.act];
+        selector = id && document.getElementById(id) ? `#${id}` : "#discovery";
+      } else {
+        selector = "#discovery";
       }
 
       if (!selector) return;
@@ -82,6 +111,5 @@ export function navigateToSection(
     }
   }
 
-  if (target.section === "craft") return;
   focusHeading(target.section);
 }

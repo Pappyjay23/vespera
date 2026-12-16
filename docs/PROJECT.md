@@ -15,13 +15,12 @@ shop. No payment, inventory, or checkout.
 - Notes: Calabrian bergamot, pink peppercorn / Florentine iris, saffron /
   smoked amber resin, aged oud.
 - Format: 50 ML; printed VESPERA / EAU DE PARFUM label.
-- Working copy for the Olfactory Pyramid follows Stitch’s discovery screen
-  (Top / Heart / Base chambers, times, descriptions, chips) with its
-  encoding artifacts cleaned.
+- Making facts in use: made in small batches in Grasse; macerated twelve
+  weeks in dark glass; Eau de Parfum; smoked glass with a weighted brass cap.
 
 ## Visual system
-- Stitch `Vespera — Fragrance Experience` is the visual standard (project
-  `4169440687616547296`).
+- Stitch `Vespera — Fragrance Experience` is the visual reference (project
+  `4169440687616547296`); later sections extend it where documented.
 - Ground Obsidian Deep `#0B0A0C`; Primary Aureate Brass `#EEBF72`; on-surface
   `#E6E1E4`; on-surface variant `#D2C4B3`; outline variant `#4E4538`;
   oxblood `#8C1D2D`; twilight gold `#D4B475`.
@@ -41,7 +40,7 @@ shop. No payment, inventory, or checkout.
 - Motion: GSAP + `@gsap/react` (`useGSAP`), transform/opacity only, cleaned
   up on unmount. GSAP 3.15.1’s bundled SplitText is used for editorial copy
   entrances/exits. ScrollTrigger and Lenis (already installed) power the
-  scroll story; Lenis runs only on fine-pointer desktop without reduced
+  scroll stories; Lenis runs only on fine-pointer desktop without reduced
   motion. Scroll animation is reversible with no snapping or hijacking.
 - Reduced motion gets a composed static alternative (native cursor, no
   film, no tweens, no smoke).
@@ -50,6 +49,9 @@ shop. No payment, inventory, or checkout.
 - Smoke: one Canvas 2D layer behind hero content — pointer trail on
   fine-pointer desktop, periodic plume pulse every ~7s on desktop and mobile;
   paused offscreen/hidden; off in reduced motion.
+- Copy voice: plain, concrete English first. Section names and descriptions
+  say what the visitor will see; an evocative brand line can sit above plain
+  supporting copy but never replaces it.
 
 ## Experience
 
@@ -58,7 +60,7 @@ shop. No payment, inventory, or checkout.
   02 bottom-left editorial note with brass rule on the low-tilt frame, 03
   right-aligned glass callout card.
 - Four-step bottom rail (`01 · Out of Shadow`, `02 · The Form`,
-  `03 · The Craft`, `04 · Vespera`): active brass 2px top rule, completed
+  `03 · The Finish`, `04 · Vespera`): active brass 2px top rule, completed
   brass/40, upcoming outline-variant/40; 2×2 grid below `md`.
 - Backdrop layers (image/scrims/grain) and copy layers are siblings so
   dissolves and camera pushes never composite through text. SplitText
@@ -71,14 +73,17 @@ shop. No payment, inventory, or checkout.
 - Progressive Web Audio soundscape (default off) with glass/brass/swell
   cues and hero bed.
 
-### 2. Hero — Stitch main hero
+### 2. Hero — The Fragrance
 - Obsidian stage, top-down spotlight cone, badge `Eau de Parfum · No. 01`
-  top-centre, 12-column triptych: left editorial statement + “Vespera”,
-  centred framed 3:4 portrait flacon (288px → 320px) with warm glow, right
+  top-centre, 12-column triptych: left plain statement + “Vespera”,
+  centred framed 3:4 portrait bottle (288px → 320px) with warm glow, right
   Concentration `Eau de Parfum` / Longevity `12+ Hours` and the functional
-  “Explore the Fragrance Notes” Stitch pill (scrolls to discovery / Top Notes
-  on pinned desktop, discovery heading on stacked layouts; hidden from
+  “Explore the Fragrance Notes” pill (scrolls to discovery / Top Notes on
+  pinned desktop, discovery heading on stacked layouts; hidden from
   pointer/tab while the pinned hero layer is scrolled off).
+- Body copy: “Subtlety that commands the room. A warm, woody eau de parfum
+  with bergamot, pink peppercorn, iris, saffron and aged oud, in smoked
+  glass.” Eyebrow `-The Brand-` and typography remain user-owned.
 - Mobile stacks badge → statement → card → specs → CTA; stage min-height
   `max(100svh, 864px)` at `lg` (Stitch 860 snapped to the 8px system).
 - Reveal: SplitText character rise on “Vespera” (`aria-label` on `h1`,
@@ -92,37 +97,64 @@ shop. No payment, inventory, or checkout.
   (`bg-obsidian-deep/70 backdrop-blur-md` + `border-outline-variant/30`
   hairline) fades in by opacity once the page scrolls past ~16px; transparent
   at top/film; instant toggle in reduced motion.
-- Navigation: desktop inline links (`The Flacon` → back to top, `Olfactory
-  Pyramid` → discovery / Top act centre on pinned desktop) are real buttons
-  with a centred editorial image preview card on hover/focus; `The Craft`
-  stays a muted `Soon` placeholder until its section exists. Navigation uses
-  Lenis on pinned desktop and native smooth scroll elsewhere, jumps instantly
-  in reduced motion, and moves focus to the destination heading. Below `lg`
-  the inline nav and header Replay give way to a 44px brass-line Menu trigger
-  (morphing to an X) opening the full-screen GSAP “Index” overlay: numbered
-  Bodoni rows, static editorial thumbnails, hairlines, footer with Replay
-  Film, scroll lock + `main` inert, focus trap, Escape/close-on-desktop, and
-  an instant static open/close in reduced motion.
+- Navigation: desktop inline links (`The Fragrance` → back to top,
+  `The Scents` → discovery / Top Notes on pinned desktop, `The Making` →
+  the Making section start) are real buttons with a centred editorial image
+  preview card on hover/focus. Navigation shares one Lenis instance on
+  pinned desktop via `lib/navigation.ts`, uses native smooth scroll
+  elsewhere, jumps instantly in reduced motion, and moves focus to the
+  destination heading. Below `lg` the inline nav and Replay give way to a
+  44px brass-line Menu trigger (morphing to an X) opening the full-screen
+  GSAP “Index” overlay: numbered Bodoni rows with current labels, static
+  editorial thumbnails, hairlines, footer with Replay Film, scroll lock +
+  `main` inert, focus trap, Escape/close-on-desktop, and an instant static
+  open/close in reduced motion. `How to Wear` is not in the nav yet.
 
-### 3. Discovery — “The Unsealing: Three Chambers of Sillage”
+### 3. The Scents — “How the Scent Unfolds”
 - Pinned desktop story (fine pointer, ≥1280×760, non-reduced): on scroll
-  the hero copy clears, the same flacon glides from hero centre to the left
-  examination stage while the discovery eyebrow/title/intro enter; three
-  scrubbed scroll acts then unseal Top → Heart → Base through dual
-  smoked-glass shutters while the anchored flacon’s rim-light shifts
-  twilight gold → oxblood → warm amber and telemetry/time/pills update.
-- Pills jump to acts (keyboard arrows/Home/End) and Toggle Shutters
-  re-seals/re-opens the active chamber; the active plate gets a fine-pointer
+  the hero copy clears, the same bottle glides from hero centre to the left
+  examination stage while the eyebrow/title/intro enter; three scrubbed
+  scroll acts then reveal Top → Heart → Base behind sliding smoked-glass
+  panels while the anchored bottle’s rim-light shifts twilight gold →
+  oxblood → warm amber and time/pills update.
+- Pills jump to stages (keyboard arrows/Home/End) and `Show / Hide Image`
+  re-covers/re-reveals the active image; the active plate gets a fine-pointer
   radial spotlight. Lenis smooth scroll runs on desktop non-reduced only;
   native elsewhere. ScrollTrigger is scrubbed, reversible, no snap/hijack.
+- Copy rewritten in plain English from Stitch’s discovery copy: top / heart /
+  base notes, times, simple ingredient names and chips.
 - Mobile / below-pin sizes: stacked discovery — header, sticky compact
-  flacon/rim-light/telemetry strip with pills, three chamber cards whose
-  shutters unseal on scroll (tappable Toggle Shutters, spotlight).
-- Reduced motion: static stacked discovery, all chambers open, no Shutters.
+  bottle/rim-light/telemetry strip with pills, three note cards whose images
+  uncover on scroll (tappable `Show / Hide Image`, spotlight).
+- Reduced motion: static stacked discovery, all notes open, no panel covers.
 - Hero smoke pauses while the hero is scrolled off the top; custom cursor
   continues globally.
-- Copy from Stitch discovery (encoding cleaned); three Stitch botanical
-  plates (1376×768) served under `public/discovery/`.
+- Three Stitch botanical plates (1376×768) served under `public/discovery/`.
+
+### 4. The Making — “From ingredients to flacon.”
+- Pinned desktop timeline (same fine-pointer ≥1280×760 condition, scrubbed
+  and reversible, no snap): one viewport stage held for four viewport heights
+  with four stages — `01 Ingredients → 02 Blend → 03 Macerate → 04 Bottle`.
+- Left column: numbered stage eyebrow, Bodoni title, plain description and
+  mono spec pill (`Raw Materials`, `One Accord`, `12 Weeks`, `50 ML`),
+  animated with GSAP SplitText word masks, inner body masks, brass rule
+  scaleX and pill fades. Right column: 16:9 specimen frame with vertical
+  plate wipes, inner image scale drift and four crossfading ambient glows
+  (twilight gold → brass → oxblood/amber → amber/brass) picking up the
+  Base Notes warmth.
+- Bottom rail: continuous brass process thread spanning four clickable stage
+  nodes; progress fill scrubs via `scaleX`, an amber bead travels the thread,
+  active dot/label crossfade, clicking a node scrolls (Lenis) to that stage.
+- Images: three new editorial process stills served under `public/craft/`
+  (`01-ingredients.jpg`, `02-blend.jpg`, `03-macerate.jpg`) plus the existing
+  bottle macro `03-the-craft-2k.jpg` for Bottle. Desktop pinned plates are
+  eager + low priority; stacked images are lazy + low priority.
+- Stacked (mobile / below-pin / reduced): header, vertical brass timeline
+  line that fills on scrub, four editorial stage blocks with masked reveals
+  that reverse when scrolling back above; reduced motion shows all four
+  static with no tweens (full brass line, no scrub).
+- Navigation link `The Making` is enabled; clicking scrolls through the
+  pinned sections to the Making start regardless of current scroll position.
 
 ## Active decisions
 - **2026-12-15 — Styling & naming:** `globals.css` is colours + fonts only;
@@ -133,25 +165,32 @@ shop. No payment, inventory, or checkout.
   header enter/exit polish; custom cursor + smoke trail/pulse. Film frames
   serve unoptimized raw so boot preloads (01 high, 02–03 low) hit the exact
   URLs; 02–03 decode-warm while 01 plays; Replay hover/focus/click preloads;
-  discovery plates are low-priority/lazy so entrance media wins on slow
+  discovery/craft plates are low-priority so entrance media wins on slow
   networks.
 - **2026-12-15 — Assets:** film 02 is the low-tilt frame; 01/03 Keep-HD;
   hero is the Stitch portrait; discovery uses Stitch 1376×768 plates; 4K
   film/discovery stills remain a later pass.
 - **2026-12-15 — Discovery implemented:** pinned hero→discovery handoff +
-  3 scroll acts, Lenis desktop, Stitch copy, mobile sticky stage strip,
-  pills + Toggle Shutters interactive, header scroll blur live.
+  3 scroll acts, Lenis desktop, mobile sticky stage strip, pills + Show / Hide
+  Image interactive, header scroll blur live.
 - **2026-12-15 — Navigation pass:** header nav, hero CTA, and wordmark are
   functional; desktop nav gets an anchored hover/focus preview card; below
-  `lg` Replay moves into the GSAP “Index” menu overlay; `The Craft` is a
-  non-navigating `Soon` placeholder until the section is built.
+  `lg` Replay moves into the GSAP “Index” menu overlay.
+- **2026-12-16 — The Making + plain naming/copy:** chapter names shortened
+  and made concrete — `The Fragrance`, `The Scents`, `The Making`, future
+  `How to Wear`; plain-language copy pass across hero, discovery, film rail
+  step 3 (`The Finish`), nav/menu/preview and metadata. The Making uses a
+  four-stage pinned scroll timeline (Ingredients, Blend, Macerate, Bottle)
+  with three supplied raw stills served under `public/craft/` and the
+  existing bottle macro for Bottle; Stitch’s “32% Extrait” line is replaced
+  with Eau de Parfum canon.
 - **Earlier canon:** Eau de Parfum No. 01 supersedes Extrait 32% / “UNO”
   copy; the earlier full-bleed environmental hero is retired in favour of
   the Stitch framed portrait card.
 
 ## Deviations from Stitch working copy
 - Film 01 drops its body line for the whisper; rail labels use our beat
-  names (Out of Shadow / The Form / The Craft / Vespera) instead of
+  names (Out of Shadow / The Form / The Finish / Vespera) instead of
   Spotlight / Rim Outline / Macro Cap / Amber Core; film 02 uses the
   low-tilt asset.
 - Compact header type and controls; mobile uses 24px side margins against
@@ -161,18 +200,22 @@ shop. No payment, inventory, or checkout.
   in Stitch.
 - Mobile header pairs Sound with a Menu trigger; Replay Film lives in the
   Index overlay footer. Desktop nav adds an anchored preview card on
-  hover/focus beyond the minimal Stitch header. `The Craft` carries a `Soon`
-  marker until its section is built.
+  hover/focus beyond the minimal Stitch header.
+- Section naming and copy are plain English rather than Stitch’s abstract
+  chapter labels; Stitch’s Craft section is expanded into The Making’s
+  four-stage image timeline and its Extrait line is corrected to Eau de
+  Parfum canon.
+- The Scents controls are labelled plainly (`Show / Hide Image`) rather than
+  “Toggle Shutters”.
 - Film copy is decorative (`aria-hidden`); accessible narrative lives in
-  hero, header, and discovery.
+  hero, header, discovery and The Making.
 - Video POC remains blocked on OpenCode API billing; the entry is stills
   with camera moves, not video.
-- The Stitch Atelier “32% Extrait” line conflicts with Eau de Parfum canon
-  and must be revised when The Craft is built.
+- No footer or How to Wear section yet.
 
 ## Quality rules
 - TypeScript, lint, and production build pass.
-- Verify 1440px, 390px, 375px (plus 912/1024/1280 for layout checks) with no
+- Verify 1440px, 390px, 375px (plus 1024/1280 for layout checks) with no
   horizontal overflow, no console errors/warnings, no layout shift.
 - 44px minimum touch targets; desktop Replay/sound visuals 36px.
 - Tailwind `suggestCanonicalClasses` scan at zero.

@@ -4,9 +4,9 @@ The Art of Being Remembered.
 
 VESPERA is a contemporary independent niche fragrance house. This
 repository contains the editorial single-page experience for VESPERA
-No. 01, built from the Stitch master: the cinematic entry, the Stitch hero,
-the discovery story for the Olfactory Pyramid, and a responsive navigation
-index with a GSAP menu for smaller screens.
+No. 01, built from the Stitch master: the cinematic entry, the hero,
+the scent notes discovery story, a four-stage making timeline, and a
+responsive navigation index with a GSAP menu for smaller screens.
 
 ## Stack
 
@@ -38,10 +38,11 @@ land on the settled hero.
 
 - `src/app` — route, layout, design tokens, icon
 - `src/components/entry` — film, header + Index menu, Stitch hero, cursor, smoke, grain
-- `src/components/discovery` — pinned/stacked Olfactory Pyramid story
+- `src/components/discovery` — pinned/stacked scent notes story
+- `src/components/making` — pinned/stacked making timeline
 - `src/components/shared` — shared icons
 - `src/lib` — content, entry state, navigation, GSAP setup, media hooks, soundscape, preload
-- `public/` — served image assets (`entry/`, `discovery/`)
+- `public/` — served image assets (`entry/`, `discovery/`, `craft/`)
 - `docs/` — [PROJECT.md](docs/PROJECT.md) (decisions + standards) and
   [ASSETS.md](docs/ASSETS.md) (current served assets)
 
