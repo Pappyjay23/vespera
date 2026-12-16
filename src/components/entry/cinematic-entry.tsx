@@ -7,6 +7,7 @@ import { useReducedMotion } from "@/lib/media";
 import { preloadFilmFrames } from "@/lib/preload";
 import { vesperaSound } from "@/lib/soundscape";
 import { DiscoveryStory } from "@/components/discovery/discovery-story";
+import { SiteFooter } from "@/components/footer/site-footer";
 import { HowToWear } from "@/components/wear/how-to-wear";
 import { MakingStory } from "@/components/making/making-story";
 import { CustomCursor } from "./custom-cursor";
@@ -144,6 +145,12 @@ export function CinematicEntry() {
           />
         ) : null}
       </main>
+
+      <SiteFooter
+        active={entry === "hero"}
+        onReplay={handleReplay}
+        replayEnabled={!reducedMotion}
+      />
     </>
   );
 }

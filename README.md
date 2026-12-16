@@ -6,7 +6,8 @@ VESPERA is a contemporary independent niche fragrance house. This
 repository contains the editorial single-page experience for VESPERA
 No. 01, built from the Stitch master: the cinematic entry, the hero,
 the scent notes discovery story, a four-stage making timeline, a pulse-point
-How to Wear chapter with a coming-soon acquire toast, and a responsive
+How to Wear chapter with a coming-soon acquire toast, a closing footer with
+a brass seal, chapter index and animated wordmark, and a responsive
 navigation index with a GSAP menu for smaller screens.
 
 ## Stack
@@ -43,6 +44,7 @@ land on the settled hero.
 - `src/components/discovery` — pinned/stacked scent notes story
 - `src/components/making` — pinned/stacked making timeline
 - `src/components/wear` — How to Wear pulse map + Acquire panel
+- `src/components/footer` — closing sign-off with seal, chapter index + wordmark
 - `src/components/shared` — shared icons + toaster
 - `src/lib` — content, entry state, navigation, GSAP setup, media hooks, soundscape, preload
 - `public/` — served image assets (`entry/`, `discovery/`, `craft/`, `wear/`)

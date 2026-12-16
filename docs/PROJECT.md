@@ -113,7 +113,7 @@ shop. No payment, inventory, or checkout.
   GSAP “Index” overlay: numbered Bodoni rows with current labels, static
   editorial thumbnails, hairlines, footer with Replay Film, scroll lock +
   `main` inert, focus trap, Escape/close-on-desktop, and an instant static
-  open/close in reduced motion. `How to Wear` is not in the nav yet.
+  open/close in reduced motion.
 
 ### 3. The Scents — “How the Scent Unfolds”
 - Pinned desktop story (fine pointer, ≥1280×760, non-reduced): on scroll
@@ -199,6 +199,57 @@ shop. No payment, inventory, or checkout.
   `py-3` below `md` so all four rows and the Replay footer fit within
   375×667 without scrolling.
 
+### 6. Footer — “The Sillage Sign-off”
+- Concept-only closing colophon rendered as a `<footer>` after `<main>` in
+  `CinematicEntry` (`src/components/footer/site-footer.tsx`, copy/ledger in
+  `src/lib/footer-content.ts`). No social, contact, newsletter or legal links
+  and no new imagery or dependencies; content is the statement, chapter
+  index, ledger, cropped wordmark and microbar.
+- **Seam + brass wax seal:** hairline rule (`outline-variant/40`) across the
+  footer top, with a centred circular seal button straddling the seam
+  (`-mt-14`/`md:-mt-16`, 112px/128px; 44px+ target). Ring text is JetBrains
+  Mono `VESPERA · EAU DE PARFUM · 50 ML · MADE IN GRASSE ·` on an SVG
+  circle around the inner ring and brass `ArrowUpIcon`; rotating ring scrubs
+  `-20° → 130°` with footer scroll progress. `aria-label`/`title` “Back to
+  top”; click navigates to the hero via `navigateToSection` and focuses
+  `#hero-heading`.
+- **Statement + The Chapters split** (`lg:grid-cols-[5fr_6fr]`): left —
+  mono eyebrow `Vespera No. 01 · Eau de Parfum`, two-line Bodoni statement
+  “Subtlety that commands the room.”, plain Manrope composition paragraph,
+  and quiet text actions `Replay Film` (existing `onReplay`, hidden in
+  reduced motion) and `Acquire` with mono `Coming soon` cue (reuses the
+  Sonner `vespera-acquire` toast copy/id). Right — `The Chapters` index
+  (`01 — 04`) built from enabled `chapterLinks`: mono numeral, Bodoni label,
+  a 56×40 / 64×48 preview thumbnail (`lg+`, Next/Image q75 lazy low priority,
+  hidden until active) and `ArrowUpRightIcon`. Hover/focus slides the label
+  8px, turns it brass, draws a `scaleX` underline and GSAP-crossfades each
+  chapter’s own image (0.36s in / 0.22s out; reduced motion swaps opacity
+  instantly with no tween). Clicking navigates via `navigateToSection` and
+  focuses the destination heading. Hover/focus styles use named Tailwind
+  groups (`group/row`, `group/action`, `group/seal`, `group/totop`) so the
+  root `html.group` entry-state class cannot trigger them.
+- **Ledger strip:** bordered mono band `50 ML · Eau de Parfum · 12+ Hours ·
+  Made in Grasse · Macerated 12 Weeks` (wraps to two lines on mobile).
+- **Wordmark stage:** full-bleed `overflow-hidden` band with two ember glow
+  layers behind it (warm amber/oxblood radial + brass radial) and
+  `FilmGrain`. Giant Bodoni italic `Vespera` `clamp(5rem,24vw,22rem)` with
+  `leading-[0.8]`, baseline/descender cropped by the stage bottom;
+  `aria-hidden` visual type (brand name remains in the microbar). SplitText
+  chars rise `yPercent 118 → 0` on stage enter (reversible), while the
+  wrapper drifts `10% → -4%`, glows scrub y/scale/opacity and the seal ring
+  rotates on scrub.
+- **Microbar:** `© 2026 Vespera · A concept fragrance experience`, centred
+  italic `The Art of Being Remembered` (`lg+`), and a text `Back to top`
+  button with `ArrowUpIcon` (44px target).
+- **Motion & reduced motion:** footer stays in normal flow (no fixed curtain)
+  so it works at every width/height and preserves focus order. `useGSAP`
+  scoped to the footer with `active` + live reduced-motion checks,
+  `revertOnUpdate`, SplitText revert, and trigger/timeline cleanup; intro
+  timeline runs on `top 80%` and reverses on leave-back. Reduced motion
+  renders a static composition — plain wordmark, static glow/seal ring,
+  thumbnails toggle by class only, no tweens — with Acquire and chapter
+  navigation still functional.
+
 ## Active decisions
 - **2026-12-15 — Styling & naming:** `globals.css` is colours + fonts only;
   all styling is canonical Tailwind utilities in kebab-case JSX files; raw
@@ -233,6 +284,16 @@ shop. No payment, inventory, or checkout.
   `sonner` added as a dependency; fourth nav/menu/preview entry; supplied
   portrait selected (`pulse-portrait-1.jpg`, optimized to 1600×2000) with
   hotspots tuned to pose.
+- **2026-12-16 — Footer sign-off:** “Sillage Sign-off” closing colophon
+  combines a brass wax-seal back-to-top straddling the top seam, statement +
+  chapter index with hover/focus thumbnails (existing chapter images only),
+  mono ledger, cropped Bodoni italic wordmark with ember glow and a
+  microbar. Normal scroll flow with layered scrub reveal chosen over a fixed
+  curtain for viewport height/focus robustness; no large photo in the footer
+  because existing imagery belongs to its chapters; concept-only actions
+  (no social/contact/newsletter/legal links), Acquire reuses the Sonner
+  coming-soon toast, Replay Film reuses the existing handler and hides in
+  reduced motion; `footer-content.ts` holds copy.
 - **Earlier canon:** Eau de Parfum No. 01 supersedes Extrait 32% / “UNO”
   copy; the earlier full-bleed environmental hero is retired in favour of
   the Stitch framed portrait card.
@@ -263,7 +324,11 @@ shop. No payment, inventory, or checkout.
 - How to Wear uses the supplied editorial portrait rather than Stitch imagery.
 - Video/image generation via OpenCode API remains blocked on empty balance;
   the entry is stills with camera moves, not video.
-- No footer yet; the custom footer is the next chapter.
+- The footer is an addition beyond Stitch: brass wax seal back-to-top,
+  chapter index with hover/focus thumbnails, ledger, cropped italic wordmark
+  with ember glow and microbar. It is concept-only (no external links,
+  social, newsletter or legal pages), keeps chapter imagery as small
+  thumbnails, and stays in normal flow rather than a fixed reveal.
 
 ## Quality rules
 - TypeScript, lint, and production build pass.

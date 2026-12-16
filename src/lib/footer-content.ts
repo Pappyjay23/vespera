@@ -1,0 +1,23 @@
+export const footerContent = {
+  eyebrow: "Vespera No. 01 · Eau de Parfum",
+  statementLines: ["Subtlety that", "commands the room."],
+  body: "A warm, woody eau de parfum in smoked glass — bergamot and pink peppercorn, Florentine iris and saffron, smoked amber resin and aged oud.",
+  ledger: [
+    "50 ML",
+    "Eau de Parfum",
+    "12+ Hours",
+    "Made in Grasse",
+    "Macerated 12 Weeks",
+  ],
+  indexLabel: "The Chapters",
+  indexRange: "01 — 04",
+  wordmark: "Vespera",
+  signature: "The Art of Being Remembered",
+  copyright: "© 2026 Vespera · A concept fragrance experience",
+  backToTop: "Back to top",
+  replay: "Replay Film",
+  acquireCta: "Acquire",
+  acquireNote: "Coming soon",
+  sealLabel: "Back to top",
+  sealText: "VESPERA · EAU DE PARFUM · 50 ML · MADE IN GRASSE ·",
+} as const;
