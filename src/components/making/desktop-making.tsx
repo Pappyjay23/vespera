@@ -72,7 +72,7 @@ export function DesktopMaking({
                     </span>
                   </span>
                 </h3>
-                <p className="mt-4 max-w-md overflow-hidden font-manrope text-[15px]/[26px] font-normal tracking-[0.15px] text-pretty text-on-surface-variant">
+                <p className="mt-4 max-w-md overflow-hidden font-manrope text-[14px]/[26px] font-normal tracking-[0.15px] text-pretty text-on-surface-variant">
                   <span data-making-body className="block">
                     {stage.body}
                   </span>

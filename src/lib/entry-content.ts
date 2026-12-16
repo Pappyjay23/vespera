@@ -45,7 +45,7 @@ export const sequenceSteps = [
 ] as const;
 
 export type ChapterLink = {
-  id: "fragrance" | "scents" | "making";
+  id: "fragrance" | "scents" | "making" | "wear";
   numeral: string;
   label: string;
   kicker: string;
@@ -56,7 +56,8 @@ export type ChapterLink = {
   target:
     | { section: "hero" }
     | { section: "discovery"; act?: number }
-    | { section: "making" };
+    | { section: "making" }
+    | { section: "wear" };
 };
 
 export const chapterLinks: readonly ChapterLink[] = [
@@ -92,6 +93,17 @@ export const chapterLinks: readonly ChapterLink[] = [
     alt: "Raw perfume ingredients on dark slate, including bergamot peel, pink peppercorn, iris petals, saffron and amber resin",
     enabled: true,
     target: { section: "making" },
+  },
+  {
+    id: "wear",
+    numeral: "04",
+    label: "How to Wear",
+    kicker: "Pulse Points · 12+ Hours",
+    previewKicker: "Pulse Points",
+    image: "/wear/pulse-portrait-editorial.jpg",
+    alt: "Close-up editorial portrait of a model’s neck and ear, with one hand resting on the opposite collarbone in warm amber light",
+    enabled: true,
+    target: { section: "wear" },
   },
 ] as const;
 

@@ -1,11 +1,12 @@
 import type Lenis from "lenis";
 
-export type SectionId = "hero" | "discovery" | "making";
+export type SectionId = "hero" | "discovery" | "making" | "wear";
 
 export type NavigationTarget =
   | { section: "hero" }
   | { section: "discovery"; act?: number }
-  | { section: "making" };
+  | { section: "making" }
+  | { section: "wear" };
 
 type NavigationHandler = (target: NavigationTarget) => boolean;
 
@@ -49,7 +50,9 @@ function focusHeading(section: SectionId) {
       ? "#hero-heading"
       : section === "discovery"
         ? "#discovery-heading"
-        : "#making-heading";
+        : section === "making"
+          ? "#making-heading"
+          : "#wear-heading";
 
   requestAnimationFrame(() => {
     const heading = document.querySelector<HTMLElement>(selector);
@@ -60,11 +63,25 @@ function focusHeading(section: SectionId) {
 function anchorDocumentTop(element: HTMLElement) {
   const spacer = element.closest<HTMLElement>(".pin-spacer");
   const anchor = spacer ?? element;
-  const margin = Number.parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
+  const margin =
+    Number.parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
   return Math.max(
     0,
     anchor.getBoundingClientRect().top + window.scrollY - margin
   );
+}
+
+function scrollToAnchor(selector: string, reduced: boolean) {
+  const element = document.querySelector<HTMLElement>(selector);
+  if (!element) return false;
+  const top = anchorDocumentTop(element);
+  const lenis = getLenis();
+  if (lenis && !reduced) {
+    lenis.scrollTo(top, { duration: 1.4 });
+  } else {
+    window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
+  }
+  return true;
 }
 
 export function navigateToSection(
@@ -81,15 +98,9 @@ export function navigateToSection(
     if (target.section === "hero") {
       window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
     } else if (target.section === "making") {
-      const element = document.querySelector<HTMLElement>("#making");
-      if (!element) return;
-      const top = anchorDocumentTop(element);
-      const lenis = getLenis();
-      if (lenis && !reduced) {
-        lenis.scrollTo(top, { duration: 1.4 });
-      } else {
-        window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
-      }
+      if (!scrollToAnchor("#making", reduced)) return;
+    } else if (target.section === "wear") {
+      if (!scrollToAnchor("#wear", reduced)) return;
     } else {
       let selector: string | null = null;
 

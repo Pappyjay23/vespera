@@ -376,7 +376,7 @@ export function MobileMenu({
                 <div className="overflow-hidden">
                   <div
                     data-menu-row-inner
-                    className="flex items-center gap-4 py-4 md:py-5"
+                    className="flex items-center gap-4 py-3 md:py-5"
                   >
                     {link.enabled ? (
                       <button

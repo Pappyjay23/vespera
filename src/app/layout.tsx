@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, JetBrains_Mono, Manrope } from "next/font/google";
 import Script from "next/script";
+import { SiteToaster } from "@/components/shared/site-toaster";
 import "./globals.css";
 
 const bodoni = Bodoni_Moda({
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: entryBoot }}
         />
         {children}
+        <SiteToaster />
       </body>
     </html>
   );

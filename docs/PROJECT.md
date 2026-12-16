@@ -42,8 +42,13 @@ shop. No payment, inventory, or checkout.
   entrances/exits. ScrollTrigger and Lenis (already installed) power the
   scroll stories; Lenis runs only on fine-pointer desktop without reduced
   motion. Scroll animation is reversible with no snapping or hijacking.
+- Toasts: Sonner (`sonner`) with `unstyled` and custom Tailwind classes
+  (obsidian surface, outline-variant hairline, Monogram icon, Bodoni/Manrope
+  type); Sonner’s bundled CSS already disables transitions/animations under
+  `prefers-reduced-motion`.
 - Reduced motion gets a composed static alternative (native cursor, no
-  film, no tweens, no smoke).
+  film, no tweens, no smoke; How to Wear renders all three points as a
+  static list).
 - Custom cursor: off-white dot + lagging ring (difference blend) on
   fine-pointer non-reduced desktop only; native cursor elsewhere.
 - Smoke: one Canvas 2D layer behind hero content — pointer trail on
@@ -156,6 +161,44 @@ shop. No payment, inventory, or checkout.
 - Navigation link `The Making` is enabled; clicking scrolls through the
   pinned sections to the Making start regardless of current scroll position.
 
+### 5. How to Wear — “Three points. One or two sprays.”
+- Quiet editorial closing chapter (no pin): eyebrow `How to Wear · Pulse
+  Points`, two-line Bodoni heading, plain intro on the right, portrait in a
+  4:5 frame on the right, detail column on the left. ScrollTrigger plays the
+  entry once on entering and reverses when scrolling back above: heading
+  line masks, intro mask, portrait opacity/scale + inner image 1.06 → 1,
+  leader lines scaleX, hotspot dots scale/fade, detail and acquire panels
+  rise in.
+- **Pulse Point Map:** three accessible tabs overlaid on the portrait —
+  `01 Neck`, `02 Wrists`, `03 Behind the Ears` — with 44px hit areas, thin
+  brass leader lines and mono label pills. Active tab expands its dot,
+  brightens its line/label, triggers a one-shot brass ring burst and swaps
+  the detail panel through two-phase masked GSAP transitions: kicker/title/
+  body exit upward (~0.38s), then the new copy rises from below through
+  overflow masks in a layout effect (title ~0.78s expo, body/kicker delayed
+  stagger); rapid clicks keep the latest pending point (`01 / 03 · kicker`,
+  Bodoni title, plain instruction). Arrow keys/Home/End move between tabs
+  with roving tabindex; labels stay inside the frame at 390/375.
+- Portrait image is `/wear/pulse-portrait-editorial.jpg` (1600×2000 editorial portrait
+  from `raw-assets/wear/pulse-portrait-1.jpg`; hotspot coordinates: neck
+  53%/35%, wrists 44%/82%, ears 67%/9%). Section image is eager + low
+  priority; menu/preview thumbnails are lazy + low priority q75.
+- Reduced motion: static composition — portrait with static labelled markers
+  (no tab controls/buttons and no tweens) plus all three detail blocks and
+  the spec ledger visible; Acquire remains functional.
+- **Closing Acquire panel** inside How to Wear: compact product lockup
+  (hero bottle thumbnail, `Vespera No. 01`, `Eau de Parfum · 50 ML`,
+  launching-soon copy) and brass `Acquire` button with `Coming soon` cue;
+  no price, no cart/checkout (concept experience). Clicking Acquire fires a
+  custom Sonner toast (`Vespera No. 01 is coming soon.` / `50 ML Eau de
+  Parfum will be available to acquire shortly.`) with Monogram icon; same
+  id prevents stacking, auto-dismisses, and is styled with Tailwind tokens.
+- Fourth chapter link `How to Wear` is enabled in header nav, desktop
+  preview card and mobile Index menu; scrolling uses the shared Lenis
+  instance/native fallback and focuses `#wear-heading`. Mobile menu rows use
+  `py-3` below `md` so all four rows and the Replay footer fit within
+  375×667 without scrolling.
+
 ## Active decisions
 - **2026-12-15 — Styling & naming:** `globals.css` is colours + fonts only;
   all styling is canonical Tailwind utilities in kebab-case JSX files; raw
@@ -184,6 +227,12 @@ shop. No payment, inventory, or checkout.
   with three supplied raw stills served under `public/craft/` and the
   existing bottle macro for Bottle; Stitch’s “32% Extrait” line is replaced
   with Eau de Parfum canon.
+- **2026-12-16 — How to Wear + Acquire toast:** quiet portrait Pulse Point
+  Map (Neck / Wrists / Behind the Ears tabs), plain ritual copy, static
+  reduced-motion list, closing Acquire panel with Sonner coming-soon toast;
+  `sonner` added as a dependency; fourth nav/menu/preview entry; supplied
+  portrait selected (`pulse-portrait-1.jpg`, optimized to 1600×2000) with
+  hotspots tuned to pose.
 - **Earlier canon:** Eau de Parfum No. 01 supersedes Extrait 32% / “UNO”
   copy; the earlier full-bleed environmental hero is retired in favour of
   the Stitch framed portrait card.
@@ -209,9 +258,12 @@ shop. No payment, inventory, or checkout.
   “Toggle Shutters”.
 - Film copy is decorative (`aria-hidden`); accessible narrative lives in
   hero, header, discovery and The Making.
-- Video POC remains blocked on OpenCode API billing; the entry is stills
-  with camera moves, not video.
-- No footer or How to Wear section yet.
+- How to Wear, its Pulse Point Map and the closing Acquire/Sonner toast are
+  additions beyond Stitch; no price, cart or checkout.
+- How to Wear uses the supplied editorial portrait rather than Stitch imagery.
+- Video/image generation via OpenCode API remains blocked on empty balance;
+  the entry is stills with camera moves, not video.
+- No footer yet; the custom footer is the next chapter.
 
 ## Quality rules
 - TypeScript, lint, and production build pass.

@@ -61,6 +61,21 @@ committed (`raw-assets/` is gitignored).
 - Stage 04 reuses the existing 16:9 bottle macro so all four specimen plates
   share the same frame ratio and the finished bottle stays unchanged.
 
+## Wear (`public/wear/`)
+
+| Use | Served file | Size | Notes |
+|---|---|---|---|
+| How to Wear portrait | `pulse-portrait-editorial.jpg` | 1600×2000 | editorial close-crop portrait with neck, ear and hand on collarbone; 231 KB |
+
+- Optimized with ffmpeg (Lanczos, q3, metadata stripped) from the supplied
+  `raw-assets/wear/pulse-portrait-1.jpg` (1790×2240); variant 1 selected for
+  the clearer profile/ear and warm side light. Raw sources stay ignored in
+  `raw-assets/wear/`.
+- Served via Next/Image q85, eager + low priority in the section (avoids LCP
+  warnings); menu thumbnail and desktop preview thumbnail use q75, lazy, low
+  priority. Hotspot coordinates in `how-to-wear.tsx` are tuned to this crop
+  (neck 53%/35%, wrists 44%/82%, ears 67%/9%).
+
 ## Brand icon
 
 `src/app/icon.svg` is a hand-authored V monogram: Aureate Brass `#EEBF72`

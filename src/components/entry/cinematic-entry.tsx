@@ -7,6 +7,7 @@ import { useReducedMotion } from "@/lib/media";
 import { preloadFilmFrames } from "@/lib/preload";
 import { vesperaSound } from "@/lib/soundscape";
 import { DiscoveryStory } from "@/components/discovery/discovery-story";
+import { HowToWear } from "@/components/wear/how-to-wear";
 import { MakingStory } from "@/components/making/making-story";
 import { CustomCursor } from "./custom-cursor";
 import { EntryHeader } from "./entry-header";
@@ -131,6 +132,7 @@ export function CinematicEntry() {
       <main className="relative min-h-svh bg-obsidian-deep">
         <DiscoveryStory active={entry === "hero"} headingRef={headingRef} />
         <MakingStory active={entry === "hero"} />
+        <HowToWear active={entry === "hero"} />
 
         {film ? (
           <IntroSequence
