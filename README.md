@@ -5,6 +5,8 @@
 
 An editorial single-page fragrance experience for **VESPERA No. 01** — a concept niche fragrance house — built as a front-end and motion showcase.
 
+[Live Demo](https://vespera-vp.vercel.app/) · Built by [Peace Jinadu-Paul](https://github.com/Pappyjay23).
+
 ![VESPERA hero: the smoked-glass No. 01 flacon centered between the brand statement and Eau de Parfum / 12+ Hours specs, with a brass Explore the Fragrance Notes button](docs/screenshots/hero-desktop.jpg)
 
 ## At a glance
@@ -80,7 +82,3 @@ Open [http://localhost:3000](http://localhost:3000). The entry film plays once p
 ## Design & Engineering Notes
 
 The interaction model, accessibility and motion rules, and active decisions are documented in [docs/PROJECT.md](docs/PROJECT.md). Served media specs live in [docs/ASSETS.md](docs/ASSETS.md).
-
----
-
-Built by [Peace Jinadu-Paul](https://github.com/Pappyjay23).
