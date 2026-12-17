@@ -80,3 +80,15 @@ committed (`raw-assets/` is gitignored).
 
 `src/app/icon.svg` is a hand-authored V monogram: Aureate Brass `#EEBF72`
 on Obsidian Deep `#0B0A0C`. Next.js serves it at `/icon.svg`.
+
+## Social preview (`public/og/`)
+
+| Use | Served file | Size | Notes |
+|---|---|---|---|
+| Open Graph / Twitter card | `vespera-og.jpg` | 1200×630 | obsidian card with brass V monogram, Bodoni `Vespera` wordmark, italic tagline, mono ledger and the hero flacon portrait; 86 KB |
+
+- Built from the site’s loaded Bodoni Moda / Manrope / JetBrains Mono fonts,
+  `src/app/icon.svg` and `/entry/hero-flacon-portrait.jpg`, captured at 2×
+  and downscaled with ffmpeg (Lanczos, q2, metadata stripped).
+- Referenced by `openGraph.images` and `twitter.images` in
+  `src/app/layout.tsx` with `metadataBase` `https://vespera-vp.vercel.app`.

@@ -25,11 +25,42 @@ const jetbrains = JetBrains_Mono({
 
 const entryBoot = `(function(){try{var root=document.documentElement;var mode="hero";try{var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;var seen=false;try{seen=sessionStorage.getItem("vespera.entry.seen")==="1";}catch(e){}var hash=window.location.hash&&window.location.hash!=="#";mode=reduced||seen||hash?"hero":"film";}catch(e){mode="hero";}root.dataset.entry=mode;if(mode==="film"){var frames=[["/entry/01-out-of-shadow-2k.jpg","high"],["/entry/02-low-tilt.jpg","low"],["/entry/03-the-craft-2k.jpg","low"]];for(var i=0;i<frames.length;i++){var link=document.createElement("link");link.rel="preload";link.as="image";link.href=frames[i][0];link.setAttribute("fetchpriority",frames[i][1]);document.head.appendChild(link);}}}catch(e){document.documentElement.dataset.entry="hero";}})();`;
 
+const siteTitle = "VESPERA — Eau de Parfum No. 01";
+const siteDescription =
+  "Subtlety that commands the room. A warm, woody eau de parfum with bergamot, pink peppercorn, iris, saffron and aged oud.";
+const ogImageAlt =
+  "VESPERA No. 01 Eau de Parfum — a smoked-glass fragrance flacon with a weighted brass cap on obsidian, with warm amber light";
+
 export const metadata: Metadata = {
-  title: "VESPERA — Eau de Parfum No. 01",
-  description:
-    "Subtlety that commands the room. A warm, woody eau de parfum with bergamot, pink peppercorn, iris, saffron and aged oud.",
+  metadataBase: new URL("https://vespera-vp.vercel.app"),
+  title: siteTitle,
+  description: siteDescription,
   applicationName: "VESPERA",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "VESPERA",
+    locale: "en_US",
+    title: siteTitle,
+    description: siteDescription,
+    images: [
+      {
+        url: "/og/vespera-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: ogImageAlt,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: ["/og/vespera-og.jpg"],
+  },
   appleWebApp: {
     title: "VESPERA",
     statusBarStyle: "black-translucent",

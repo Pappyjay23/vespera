@@ -294,6 +294,13 @@ shop. No payment, inventory, or checkout.
   (no social/contact/newsletter/legal links), Acquire reuses the Sonner
   coming-soon toast, Replay Film reuses the existing handler and hides in
   reduced motion; `footer-content.ts` holds copy.
+- **2026-12-17 — Deployment metadata & social preview:** live at
+  `https://vespera-vp.vercel.app/` (repo About website + README Live Demo
+  link). Root `metadata` sets `metadataBase`, canonical `/`, shared
+  `siteTitle`/`siteDescription`, `openGraph` (`website`, `siteName`,
+  `locale: en_US`, `/og/vespera-og.jpg` 1200×630 with width/height/alt) and
+  `twitter` `summary_large_image`; the new `public/og/vespera-og.jpg` card is
+  documented in `docs/ASSETS.md`.
 - **Earlier canon:** Eau de Parfum No. 01 supersedes Extrait 32% / “UNO”
   copy; the earlier full-bleed environmental hero is retired in favour of
   the Stitch framed portrait card.
