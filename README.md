@@ -1,10 +1,9 @@
-# VESPERA
-
-**The Art of Being Remembered.**
+<div align="center">
+  <h1>VESPERA</h1>
+  <p><strong>The Art of Being Remembered.</strong></p>
+</div>
 
 An editorial single-page fragrance experience for **VESPERA No. 01** — a concept niche fragrance house — built as a front-end and motion showcase.
-
-Built by [Peace Jinadu-Paul](https://github.com/Pappyjay23).
 
 ![VESPERA hero: the smoked-glass No. 01 flacon centered between the brand statement and Eau de Parfum / 12+ Hours specs, with a brass Explore the Fragrance Notes button](docs/screenshots/hero-desktop.jpg)
 
@@ -81,10 +80,6 @@ Open [http://localhost:3000](http://localhost:3000). The entry film plays once p
 ## Design & Engineering Notes
 
 The interaction model, accessibility and motion rules, and active decisions are documented in [docs/PROJECT.md](docs/PROJECT.md). Served media specs live in [docs/ASSETS.md](docs/ASSETS.md).
-
-## Concept Note
-
-VESPERA is a concept fragrance house built for portfolio purposes. The experience has no pricing, cart, checkout, or backend; the Acquire action confirms that No. 01 is coming soon.
 
 ---
 
