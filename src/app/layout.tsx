@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, JetBrains_Mono, Manrope } from "next/font/google";
-import Script from "next/script";
 import { SiteToaster } from "@/components/shared/site-toaster";
 import "./globals.css";
 
@@ -80,11 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`group scheme-dark h-full max-w-full overflow-x-clip bg-obsidian-deep text-on-surface [scrollbar-color:var(--color-primary)_var(--color-obsidian-deep)] scrollbar-gutter-stable scrollbar-thin ${bodoni.variable} ${manrope.variable} ${jetbrains.variable}`}
     >
       <body className="min-h-svh max-w-full overflow-x-clip bg-obsidian-deep font-manrope text-on-surface antialiased [-webkit-tap-highlight-color:transparent] selection:bg-primary selection:text-on-primary">
-        <Script
-          id="entry-boot"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: entryBoot }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: entryBoot }} />
         {children}
         <SiteToaster />
       </body>

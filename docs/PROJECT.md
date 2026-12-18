@@ -74,7 +74,9 @@ shop. No payment, inventory, or checkout.
 - End handoff: 2.2s light-bridge fade at 10.9s — 03 backdrop pushes
   1.16 → 1.22 while the brass bridge bloom swells and dissipates; rail step
   04 lights as it fades. Total ~13.1s desktop / ~10.9s mobile; Skip fades in
-  0.35s; direct hero loads (session seen / hash) skip the film.
+  0.35s; direct hero loads (session seen / hash) skip the film. Entry mode
+  is set by a synchronous inline boot script at the start of `<body>`, so the
+  SSR home screen never paints before the film on a first visit.
 - Progressive Web Audio soundscape (default off) with glass/brass/swell
   cues and hero bed.
 
@@ -251,6 +253,13 @@ shop. No payment, inventory, or checkout.
   navigation still functional.
 
 ## Active decisions
+- **2026-12-18 — Pre-paint entry boot:** root layout runs `entryBoot` as a
+  plain inline `<script>` as the first element in `<body>` instead of
+  `next/script` `strategy="beforeInteractive"`. In the production build
+  Next 16 queues `beforeInteractive` through `self.__next_s`, so the SSR hero
+  could paint before `data-entry="film"` applied. The inline script sets
+  `data-entry` and film preloads synchronously before home markup paints;
+  existing overlay/header CSS is unchanged.
 - **2026-12-15 — Styling & naming:** `globals.css` is colours + fonts only;
   all styling is canonical Tailwind utilities in kebab-case JSX files; raw
   assets never committed; docs trimmed to PROJECT + ASSETS + README + AGENTS.
