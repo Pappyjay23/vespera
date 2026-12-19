@@ -20,11 +20,12 @@ An editorial single-page fragrance experience for **VESPERA No. 01** — a conce
 
 VESPERA No. 01 is a warm, woody eau de parfum in smoked glass, presented through a dark, brass-accented editorial world: Bodoni Moda display type, mono spec labels, botanical note plates, and restrained gold-on-obsidian motion.
 
-The experience opens with a three-shot cinematic film, settles into the fragrance hero, then moves through the remaining chapters — **The Scents**, **The Making**, **How to Wear** — and a closing sign-off footer, each with its own interaction model, mobile layout, and reduced-motion alternative.
+The experience opens with a three-shot cinematic film, settles into the fragrance hero, then moves through the remaining chapters — **The Scents**, **The Making**, **How to Wear** — and a closing sign-off footer, each with its own interaction model, mobile layout, and reduced-motion alternative. Unmatched URLs land on a quiet typographic not-found stage with a single way back.
 
 ## Engineering highlights
 
-- **Cinematic entry with state-aware boot** — A three-shot film sequence with rail progression, Web Audio soundscape, Skip, and Replay. An inline boot script sets the entry mode before paint, preloads the correct first frame, skips the film for returning sessions or reduced-motion users, and hands off to the hero through a light-bridge fade.
+- **Cinematic entry with state-aware boot** — A three-shot film sequence with rail progression, Web Audio soundscape, Skip, and Replay. An inline boot script sets the entry mode before paint, limits film mode to the home path, preloads the correct first frame, skips the film for returning sessions or reduced-motion users, and hands off to the hero through a light-bridge fade.
+- **Custom 404 with real status and clean metadata** — Root `not-found.tsx` renders a Server Component stage with a small GSAP client wrapper, static reduced-motion fallback, `noindex` plus 404 status, nulled inherited canonical/OG/Twitter tags, and no film preloads on non-home routes.
 - **Pinned scroll storytelling that degrades gracefully** — The Scents and The Making are scrubbed, reversible ScrollTrigger timelines driven by a shared Lenis instance on fine-pointer desktop (≥1280×760), with no snapping or scroll hijacking. Stacked layouts, native scroll, and composed static scenes take over on touch, smaller viewports, and reduced motion.
 - **Accessible interactions, not just visuals** — The Pulse Point Map is a real tab interface with roving tabindex, arrow/Home/End keys, 44px hit areas, and two-phase masked transitions. The mobile Index overlay traps focus, sets the page inert, and closes on Escape. Navigating through pinned sections lands on the destination heading with focus moved.
 - **Motion engineered for performance** — Animations touch transform and opacity only, SplitText instances are reverted and ScrollTrigger/Lenis setup is cleaned up with `useGSAP`, and offscreen or hidden loops pause. A Canvas 2D smoke layer adds a pointer trail on fine-pointer desktop and a periodic plume across devices (paused offscreen/hidden), while the custom cursor stays desktop-only. Reduced motion gets native cursor, no film, no smoke, and static alternatives across every chapter.
@@ -68,12 +69,13 @@ Open [http://localhost:3000](http://localhost:3000). The entry film plays once p
 
 ## Project Structure
 
-- `src/app` — route, layout, design tokens, icon
+- `src/app` — home route, custom not-found route, layout, design tokens, icon
 - `src/components/entry` — film, header + Index menu, Stitch hero, cursor, smoke, grain
 - `src/components/discovery` — pinned/stacked scent notes story
 - `src/components/making` — pinned/stacked making timeline
 - `src/components/wear` — How to Wear pulse map + Acquire panel
 - `src/components/footer` — closing sign-off with seal, chapter index + wordmark
+- `src/components/not-found` — GSAP reveal wrapper for the typographic 404
 - `src/components/shared` — shared icons + toaster
 - `src/lib` — content, entry state, navigation, GSAP setup, media hooks, soundscape, preload
 - `public/` — served image assets (`entry/`, `discovery/`, `craft/`, `wear/`)

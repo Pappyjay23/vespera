@@ -252,7 +252,46 @@ shop. No payment, inventory, or checkout.
   thumbnails toggle by class only, no tweens — with Acquire and chapter
   navigation still functional.
 
+### 7. Not Found — “Nothing here but shadow.”
+- Root `src/app/not-found.tsx` (Server Component) handles unmatched URLs and
+  `notFound()` calls in the single root layout; `src/lib/not-found-content.ts`
+  holds copy and a small `"use client"` `NotFoundReveal`
+  (`src/components/not-found/not-found-reveal.tsx`) owns GSAP only. No
+  experimental `global-not-found` (single root layout).
+- Quiet typographic stage: minimal top bar wordmark link to `/` (44px target),
+  mono `404 · Page Not Found` pill, two-line Bodoni heading “Nothing here /
+  but shadow.” (second line italic), plain Manrope body (“The page you’re
+  looking for doesn’t exist or has moved. Return to Vespera to explore the
+  fragrance.”), brass `Return to Vespera` pill CTA with `ArrowRightIcon`
+  (50px target) and quiet copyright microbar (balances to two lines on
+  mobile); ember radial glow, subtle brass top radial and `FilmGrain` behind
+  `z-10` content. No shared header/menu/sound/Replay/footer, custom cursor,
+  smoke, imagery or new assets/dependencies.
+- Motion: masked eyebrow/CTA rises, SplitText char rises on both heading lines
+  (`aria-label` on `h1`, visual children `aria-hidden`), body fade/rise and
+  one-shot ember glow opacity/scale settle (1.8s); transform/opacity only, no
+  loop; `useGSAP` scoped to the wrapper with `useReducedMotion` + live
+  `matchMedia` guard, `revertOnUpdate`, SplitText revert and tween/prop
+  cleanup. Reduced motion renders the static composition with no split or
+  tweens.
+- Links: both home links use `Link` with `prefetch={false}`; navigating home
+  from the 404 is a full document load, so `/` boots normally (first visit
+  film; returning/reduced/hash hero).
+- Metadata: unique `Page not found — VESPERA` title/description with
+  inherited `alternates`/`openGraph`/`twitter` nulled; Next returns HTTP 404
+  and injects `noindex`.
+
 ## Active decisions
+- **2026-12-19 — Custom 404 + home-only film boot:** root
+  `src/app/not-found.tsx` replaces the default 404 with a quiet typographic
+  stage (minimal wordmark bar, single Return CTA, mono microbar; no shared
+  chrome, cursor/smoke or imagery) plus a small client `NotFoundReveal` GSAP
+  entrance and static reduced motion. `entryBoot` now enters film mode only
+  on the home pathname (normalized trailing slash), so unknown URLs boot as
+  `hero` with no film frame preloads; clicking home from the 404 triggers a
+  full document load so home boots normally. `not-found` metadata nulls
+  inherited canonical/OG/Twitter fields and relies on Next’s automatic
+  `noindex` + 404 status. `ArrowRightIcon` added to shared icons for the CTA.
 - **2026-12-18 — Pre-paint entry boot:** root layout runs `entryBoot` as a
   plain inline `<script>` as the first element in `<body>` instead of
   `next/script` `strategy="beforeInteractive"`. In the production build
@@ -345,6 +384,9 @@ shop. No payment, inventory, or checkout.
   with ember glow and microbar. It is concept-only (no external links,
   social, newsletter or legal pages), keeps chapter imagery as small
   thumbnails, and stays in normal flow rather than a fixed reveal.
+- The Not Found page is an addition beyond Stitch: a quiet typographic
+  interstitial with minimal chrome, a single Return CTA and no
+  cursor/smoke/shared header/footer.
 
 ## Quality rules
 - TypeScript, lint, and production build pass.
